@@ -1,0 +1,6 @@
+#!/bin/bash
+# Fast Python tests before a commit. Enable once per clone: git config core.hooksPath scripts/hooks
+cd "$(git rev-parse --show-toplevel)/publications/scripts" || exit 1
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+PY=python3; [ -x .venv/bin/python ] && PY=.venv/bin/python
+"$PY" -m pytest -m "not slow" --tb=short -q -x -n auto

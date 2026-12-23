@@ -1,0 +1,134 @@
+# Swarm Expansion: completeness and closure findings, input to the model re-assessment.
+#
+# Produced 2026-12-23 while planning the construction film and following up its gaps
+# (film/PHASING.md, CI-32 to CI-42 in src/lib/explore/CONSENSUS-ISSUES.md).
+# Updated the same day with the emitter result (rq-2-36): link, relay and factory figures below use it.
+# Findings are claims for the models to test, not decisions. Same format as reconciliation/phase-0/findings.yaml.
+
+phase: phase-2
+title: Swarm Expansion
+spec_generation: 'Consensus documents dated 2026-02, synthesised from Claude Opus 4.x, Gemini 3 Pro and GPT-5.2'
+items:
+  bom-2-1: collector-satellites
+  bom-2-2: maintenance-drones
+  bom-2-3: manufacturing-expansion
+  bom-2-4: power-relay-stations        # provisional (D-06): no specification yet, proposal.md only
+  bom-2-5: ground-receiving-stations   # provisional (D-06)
+
+phase_asks:
+  - 'Specify bom-2-4 and bom-2-5 from scratch, or say why they should not exist. They are in the BOM provisionally; the figures are first sizings by the project, not by a panel.'
+  - 'One power table from sunlight to grid, with a source for every stage, and the collectors, relays, stations and factories needed for 100 GW and 1 TW. The BOM now has relays and stations for 1 TW but collectors for about half of that.'
+  - 'Where models still disagree, keep both positions with their reasoning; do not force a single answer.'
+
+findings:
+  - id: P2-F01
+    kind: closure
+    severity: blocking
+    items: [bom-2-1]
+    title: '100,000 collectors deliver about 0.5 TW, not 1 TW'
+    evidence:
+      - 'content.ts: ~9.5 TW gross (corrected to 4.9 TW on 2026-12-23, CI-32)'
+      - 'publications/scripts/power_link_model.py: laser to relay to microwave, 8.2 / 10.1 / 12.3% (P10/P50/P90) with the collector optics of membrane_emitter_model.py'
+      - 'rq-2-20: 15-30% end to end; rq-1-11: 2.7-10.6%'
+    analysis: >
+      1 TW needs about 160,000-250,000 units of the reference design (median about 200,000). Most stage ranges are judgement.
+    question: >
+      Give your own stage-by-stage efficiency with sources. Then set the unit count for 100 GW and 1 TW.
+
+  - id: P2-F02
+    kind: gap
+    severity: blocking
+    items: [bom-2-1, bom-2-4, bom-2-5]
+    title: 'No item carries the power to Earth'
+    evidence:
+      - 'Phase 2 objectives: 1 TW delivered, ~1,000 ground stations'
+      - 'rq-2-20: stations cost $2-5T; whole Phase 2 BOM is $0.375T'
+    analysis: >
+      Provisional items bom-2-4 (relays, ~100 of 10 GW with a 6.5 km light receiver, ~8 Mt at assumed areal masses; ~6 Mt with 20-30 GW relays) and bom-2-5 (ground stations, 4 km for 1 GW at 230 W/m2).
+    question: >
+      Specify both items. Is there an architecture that avoids multi-kilometre light receivers in orbit?
+
+  - id: P2-F03
+    kind: closure
+    severity: blocking
+    items: [bom-2-3]
+    title: 'Five factories have no stated end number, and wear sets a high floor'
+    evidence:
+      - 'BOM: 5 self-replicating facilities, 12-month cycle; consensus 18-24 months'
+      - 'consensus: 2,000-5,000 m2/day of film per node; collector life 10-25 years'
+      - 'publications/scripts/swarm_buildup_model.py: ~700 (470-1,070) factories just to replace worn collectors at 1 TW'
+    analysis: >
+      With 320 factories 1 TW is never reached within 150 years; with 1,280 the median is year 34 and 7% never reach it; with 2,560 year 29. The separate emitter sheet is not counted: if factories make it as fast as film, 1,280 give year 40 and 19% never.
+    question: >
+      State the fleet size, the copying policy and factory life. What limits copying: parts from Earth, ore, or quality?
+
+  - id: P2-F04
+    kind: gap
+    severity: major
+    items: [bom-2-1]
+    title: 'The collector has no transmitter, and needs a separate sheet for it'
+    evidence:
+      - 'collector-satellites consensus: collectors output DC only, separate transmission'
+      - 'rq-2-6 (power export interface) open; DC cables cannot span 10-50 km spacing'
+      - 'publications/scripts/membrane_emitter_model.py: lasers on the flexing film fail (beam quality near 0); stiff 5 cm tiles with a pilot beam keep 80-93%'
+      - 'At 0.7 AU Earth is on the shaded side of a Sun-facing sheet 25% of the time (CI-42)'
+    analysis: >
+      With no transmitter on the collector, an aggregator adds a second conversion and drops the link to ~3%. Lasers fixed to the back give ~4.7%. A separate emitter sheet of about 120 m that turns on its own gives ~10%, at about 17 t per collector (assumed 1.5 kg/m2) against 4-25 t for the collector itself.
+    question: >
+      Is a separate turning emitter the right part, and is it scope of bom-2-1 or an item of its own? Give the mass, cost, efficiency, temperature and pointing budget of the choice.
+
+  - id: P2-F05
+    kind: contradiction
+    severity: minor
+    items: [bom-2-1]
+    title: 'Phase label of Earth delivery'
+    evidence:
+      - 'rq-1-11: "Phase 3+", ~10,000+ units'
+      - 'rq-2-20 and Phase 2 objectives: 100 GW at ~10,000 units, in Phase 2'
+    analysis: >
+      Same unit count, different label (CI-34).
+    question: >
+      Confirm Phase 2, and restate thresholds in delivered power, not units.
+
+  - id: P2-F06
+    kind: contradiction
+    severity: major
+    items: [bom-2-1, bom-2-2]
+    title: 'Collector mass per area spans about 3,000 times, and one figure is below bare film'
+    evidence:
+      - 'collector-satellites: Claude 850 g/m2, Gemini 0.29 g/m2, GPT 500 g/m2 (CI-21)'
+      - 'A bare 1 um polyimide film is about 1.4 g/m2'
+      - 'maintenance-drones: no power or throughput figure (CI-13)'
+    analysis: >
+      Mass sets the feedstock demand, the factory output and the share of the emitter sheet in the total.
+    question: >
+      Give a mass budget per m2 for the 50,000 m2 reference collector, layer by layer, with the emitter sheet separate.
+
+  - id: P2-F07
+    kind: contradiction
+    severity: major
+    items: [bom-2-1, bom-2-4]
+    title: 'For power to Earth, arrays in geostationary orbit beat the swarm; the link also leaves out heat and two stages'
+    evidence:
+      - 'publications/scripts/earth_power_options.py (rq-2-37): swarm 45-82 W to the grid per m2 of film, arrays that follow the Sun 153-224'
+      - 'Cost per delivered watt: swarm $7.4-16, geostationary $4.8-8.4, best desert solar with storage $5.2-6.8 (CI-44)'
+      - 'NASA OTPS 2024 chain: DC-DC conversion 90%, antenna 90%; neither is in our link (CI-45)'
+    analysis: >
+      The laser step keeps 15-24% of the electricity and would have to keep 56-63% after heat to tie. Most masses are assumed.
+    question: >
+      Check the comparison and its inputs. Would you build geostationary arrays first (the proposed bet in rq-2-37), and what is the swarm then for?
+
+  - id: P2-F08
+    kind: gap
+    severity: major
+    items: [bom-2-1, bom-2-3]
+    title: 'Emitter mounting, beam safety, first replication and Earth-made factory parts are in no specification'
+    evidence:
+      - 'An emitter sheet 87 m behind the film is hidden from Earth 49% of the time (CI-46)'
+      - 'All lasers on one spot at Earth: some 40-280 kW/m2 (CI-47)'
+      - 'Copying factories are needed from the first years of Phase 2; the first replication milestone is in Phase 3a (CI-48)'
+      - '1,300 factories of 2,500 t at 94% closure need ~195,000 t of parts from Earth (CI-49)'
+    analysis: >
+      Each of these can stop Phase 2, and none has an owner among the items.
+    question: >
+      Say for each which item carries it, what it costs, and what has to be shown before Phase 2 starts.
