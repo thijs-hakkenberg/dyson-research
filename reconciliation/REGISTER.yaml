@@ -97,28 +97,28 @@ actions:
     title: 'Real motion of the collector and emitter sheets known, against the 50-100 nm allowance'
     sources: [P2-F04, CI-41, CI-42]
     route: simulation
-    state: todo
+    state: doing
     rq: [rq-1-47, rq-2-36]
     items: [bom-2-1]
     next: 'Low-order model of a 240 m sheet and a 120 m sheet with stiff tiles: vibration, wrinkles, share of bending that reaches a tile'
-    updated: '2026-12-23'
+    updated: '2026-12-24'
   - id: A-011
     title: 'Relay mass, relay size and every link stage rest on cited inputs'
     sources: [P2-F01, P2-F02, CI-33, CI-36, CI-45]
     route: literature
-    state: todo
+    state: doing
     rq: [rq-2-33, rq-2-23]
     items: [bom-2-4]
     next: 'Collect published kg/m2 for light receivers, radiators and microwave panels; replace the assumed 1, 3 and 6 in power_link_model.py and earth_power_options.py; add the two missing stages and heat to the former'
-    updated: '2026-12-23'
+    updated: '2026-12-24'
   - id: A-012
     title: 'Start date of Phase 1 and calendar start of Phase 0, with yearly spend'
     sources: [P1-F04, CI-35, CI-15, CI-53]
     route: simulation
-    state: todo
+    state: doing
     rq: [rq-1-52, rq-0-63]
     next: 'Build a schedule network of the Phase 0 gates and Phase 1 work; report peak yearly spend for the three start options, and for a smaller 0A in which the pathfinder and qualification wait for the desk studies'
-    updated: '2026-12-23'
+    updated: '2026-12-24'
   - id: A-013
     title: 'Number and date of lunar drivers follow from material demand'
     sources: [P1-F03, CI-38]
@@ -223,10 +223,10 @@ actions:
     title: 'The nine answers without support are rerun with the fixed seeding, or withdrawn'
     sources: [AUDIT, CI-51]
     route: simulation
-    state: todo
+    state: doing
     rq: [rq-2-7, rq-1-6, rq-1-2, rq-1-37, rq-1-39, rq-1-24, rq-2-17, rq-1-19, rq-1-36]
     next: 'Rerun depots, spacing and station-keeping first, with a steering swarm; store the output with the question. Correct the L4/L5 value in the orbit simulator'
-    updated: '2026-12-23'
+    updated: '2026-12-24'
   - id: A-025
     title: 'One emitter layout: beside the collector, tiles that steer, heat and all loss stages in one model'
     sources: [AUDIT, CI-45, CI-46]
@@ -299,4 +299,12 @@ actions:
     route: edit
     state: todo
     next: 'Step every member channel in packet_level_tdma.py, rerun its figures, recompute the slot-structure table'
+    updated: '2026-12-24'
+  - id: A-035
+    title: 'The removed account details are gone from GitHub''s cached commits and pull-request references too'
+    sources: [AUDIT]
+    route: external
+    state: waiting
+    waits_on: owner
+    next: 'The owner asks GitHub Support to remove the cached commits and old pull-request references of the dyson repository'
     updated: '2026-12-24'

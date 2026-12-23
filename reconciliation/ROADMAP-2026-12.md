@@ -1,4 +1,4 @@
-# Simulation and research roadmap (2026-12-23)
+# Simulation and research roadmap (2026-12-23, updated 2026-12-24)
 
 Of 190 research questions, 25 are answered and 165 are open or under investigation. Nine went back from answered
 to investigating on 2026-12-23, because their simulator does not produce their tables (CI-51).
@@ -14,6 +14,20 @@ Work that answers a review finding has an entry in `REGISTER.yaml` (the A-number
 
 The grouping is a judgement from each question's title and type. It is not a promise that a model
 settles the question alone. The full list is at the end.
+
+## First batch, started 2026-12-24
+
+Four studies run side by side. None needs another's result, and together they cover what could end or reorder the plan.
+
+| Study | Action | Question | The result that would change the plan |
+|---|---|---|---|
+| Motion of the emitter sheet and the collector | A-010 | rq-1-47, rq-2-36 | a tile's path error above 100 nm in most runs: the laser route ends |
+| Link and relay with sourced inputs, then the route comparison again | A-011, first half of A-023 | rq-2-33, rq-2-23, rq-2-37 | a sourced mass or loss that moves a ratio in rq-2-37 by more than 1.5 times |
+| Schedule network with yearly spend | A-012 | rq-1-52, rq-0-63 | starting Phase 1 at year 4 costs more per year than it is worth |
+| Swarm that steers: spacing, station-keeping, depots | A-024 | rq-1-6, rq-1-2, rq-1-37, rq-2-7 | 2 km spacing is unsafe even with steering, or the depot count is far from the plan |
+
+A study ends when the reviewer has reproduced it, not when its author reports. Next after these: A-034, A-029 and A-033
+(reruns for Papers 02, 01 and 05), A-009 on the schedule's dates, and A-014.
 
 ## Wave 1: can the plan work at all?
 
@@ -33,7 +47,7 @@ link beyond 1.2 below.
 not, and the emitter should be a separate turning sheet of about 120 m. Details in rq-2-36.
 It gives the tolerance: 50 nm of path error costs 8% of the beam, 100 nm 29%, 141 nm half.
 
-**Next is 1.2** (A-010), now for two sheets: the 240 m collector and the 120 m emitter with stiff tiles. It must
+**Running now: 1.2** (A-010), for two sheets: the 240 m collector and the 120 m emitter with stiff tiles. It must
 show that less than about 1% of the film's bending reaches a tile. 1.3 (A-011) can run beside it and already uses
 the 6.5 km receiver and the 8–13% link. 1.4 is A-012.
 
@@ -80,7 +94,7 @@ run supports the 2 km spacing, the number of depots or the coordinator shift len
 |---|---|---|---|
 | 4.1 | rq-2-30, rq-2-29 cascades | Debris growth over centuries, including mining streams | swarm density at which it runs away |
 | 4.2 | rq-2-31 planets | Drift of the swarm over 100 years | upkeep speed per unit per year |
-| 4.3 | rq-2-22, 2-21, 2-27 control | Link rate and shared estimation with delay | least bandwidth that keeps spacing safe |
+| 4.3 | rq-2-22, 2-21, 2-27 control | Link rate and shared estimation with delay | least bandwidth that keeps spacing safe. Known from the ns-3 runs of 2026-12-24: 100 units reporting every 10 s need 35 kbps for one round of retries, 30 kbps fails, and a second round does not fit |
 | 4.4 | rq-1-48 deployment | Scheduler for more than 100,000 units | gain over simple rules |
 | 4.5 | rq-1-13, rq-2-9 heat | Collectors and drones inside 1 AU | closest safe orbit |
 
@@ -101,11 +115,12 @@ rq-1-49, rq-2-19, rq-2-26.
 ## Left from the December 2026 audit, in order of importance
 
 1. A-023 sourced inputs and an outside engineer for the route comparison.
-2. A-024 rerun the nine unsupported answers. Three of them reach the plan.
+2. A-024 rerun the nine unsupported answers. Three of them reach the plan. Started 2026-12-24.
 3. A-004 and A-005 the model panel, now with a physical Phase 1 collector (CI-43), beam safety, replication and
    Earth-made factory parts.
 4. A-026 the met falsifier of D-02, and A-012 with a smaller 0A.
-5. A-029 to A-033 one check per paper. No paper goes out before its check.
+5. A-029 and A-031 to A-033, one check per paper. No paper goes out before its check. Paper 02 is done (A-030): its
+   ns-3 validation had never run. The real run supports the design point and overturned three other figures (A-034).
 6. A-027 automatic tests, a tagged release, a second administrator. A-028 citations.
 7. A-025 one emitter layout, only if the laser route stays.
 
@@ -126,7 +141,11 @@ rq-1-49, rq-2-19, rq-2-26.
 1. A result that breaks a bet in `PLAN-2026-12.md` changes the plan the same week.
 2. Every assumed input carries its source or the word "assumed" in the script.
 3. New simulators, data and literature also go to the dyson-research repository.
-4. After each wave: update question status, findings files, explorer and, if a number was public,
+4. A result counts when its output is stored and the code that made it runs. Paper 02 had neither, and nobody noticed
+   for months: build and run archived code before citing it.
+5. Say what a check shares with the thing it checks. The first ns-3 scenario repeated the paper's own formula.
+6. In a random model, never let an extra random step depend on the outcome. That fault gave 37% instead of 68% misses.
+7. After each wave: update question status, findings files, explorer and, if a number was public,
    the page that stated it.
 
 ## All open questions by group
