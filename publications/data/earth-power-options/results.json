@@ -1,0 +1,956 @@
+{
+ "routes": {
+  "swarm": {
+   "w_per_m2": [
+    44.64476050708283,
+    60.803188957551896,
+    81.67859770523158
+   ],
+   "kg_per_w": [
+    0.01607438363204544,
+    0.020755740700246418,
+    0.02715281047303553
+   ],
+   "usd_per_w": [
+    7.4382033551849105,
+    10.5293389004881,
+    15.882707465895116
+   ],
+   "usd_per_mwh": [
+    79.6102687876695,
+    114.67214335350452,
+    174.4627214428334
+   ]
+  },
+  "geo_fixed": {
+   "w_per_m2": [
+    86.05440728669302,
+    105.5987929886319,
+    126.71244509389781
+   ],
+   "kg_per_w": [
+    0.006814337774244199,
+    0.008797220164551568,
+    0.011327239968302654
+   ],
+   "usd_per_w": [
+    5.019993304798501,
+    6.485162760859562,
+    8.646959155494073
+   ],
+   "usd_per_mwh": [
+    53.23328212132992,
+    70.60318579645352,
+    95.49576620451948
+   ]
+  },
+  "geo_tracking": {
+   "w_per_m2": [
+    153.32352808968818,
+    187.86638945443954,
+    224.1828095706729
+   ],
+   "kg_per_w": [
+    0.006360693283161803,
+    0.00822122008235308,
+    0.010619431119599895
+   ],
+   "usd_per_w": [
+    4.809985944196679,
+    6.259309362224298,
+    8.409589667629444
+   ],
+   "usd_per_mwh": [
+    50.625597585450855,
+    67.83149927273166,
+    92.40355920444847
+   ]
+  },
+  "ground_best": {
+   "usd_per_w": [
+    5.1926052690830025,
+    6.0499955154636975,
+    6.8490722662261785
+   ],
+   "usd_per_mwh": [
+    52.59912027307016,
+    61.91639479914724,
+    71.65227386434748
+   ]
+  },
+  "ground_far": {
+   "usd_per_w": [
+    9.21267081003446,
+    12.000294222185595,
+    15.756961538038725
+   ],
+   "usd_per_mwh": [
+    93.89993214274222,
+    123.35038052184748,
+    163.48084561253498
+   ]
+  }
+ },
+ "per_m2_before_heat": {
+  "swarm": [
+   57.65316454091733,
+   74.83471899842647,
+   95.49645038611037
+  ],
+  "geo_fixed": [
+   86.56499535941134,
+   104.3416632379998,
+   123.33217666388876
+  ],
+  "geo_tracking": [
+   154.26561343363164,
+   185.64527915836084,
+   218.32354009141625
+  ]
+ },
+ "temperature_K": {
+  "film_swarm": [
+   349.71946697542444,
+   361.0421722508372,
+   371.19892104857644
+  ],
+  "film_geo": [
+   283.3244855953331,
+   294.0887069327495,
+   303.5700782474876
+  ],
+  "relay_cells": [
+   279.2411864479285,
+   306.0985819322927,
+   326.9014064828896
+  ]
+ },
+ "heat_factor_film": [
+  0.7704495116538198,
+  0.8358667101919399,
+  0.8851637702145676
+ ],
+ "swarm_link": {
+  "laser_step": [
+   0.1543968144031554,
+   0.19166805516018434,
+   0.23909532433966818
+  ],
+  "down": [
+   0.36352510929300724,
+   0.40441901639264355,
+   0.45068158759806876
+  ],
+  "whole": [
+   0.06041198956276329,
+   0.07769368392073751,
+   0.09961178346705932
+  ],
+  "without_two_stages": [
+   0.0743050270301317,
+   0.0948427958260814,
+   0.12121205966485091
+  ],
+  "nasa_values_on_old_link": 0.07187474085365854
+ },
+ "delivered_TW_100000_units": [
+  0.22322380253541416,
+  0.3040159447877595,
+  0.4083929885261579
+ ],
+ "delivered_TW_100000_units_35pct_cells": [
+  0.24315080564859876,
+  0.3152804466554341,
+  0.40772976766771435
+ ],
+ "units_for_1TW_35pct_cells": [
+  245260.48585742372,
+  317177.9318454573,
+  411267.40154873754
+ ],
+ "break_even_laser_step": {
+  "geo_tracking_before_heat": [
+   0.48558999999999986,
+   0.4855899999999999,
+   0.48558999999999997
+  ],
+  "geo_tracking_after_heat": [
+   0.5566830486706413,
+   0.5873262821173371,
+   0.6339180876955771
+  ],
+  "geo_fixed_before_heat": [
+   0.26201963700762343,
+   0.274170215616171,
+   0.28260478098856984
+  ],
+  "geo_fixed_after_heat": [
+   0.30953018943238714,
+   0.33135691458313277,
+   0.35901749435567915
+  ]
+ },
+ "laser_step_all_stages_at_best": 0.348036,
+ "ratio_swarm_to": {
+  "geo_fixed": {
+   "w_per_m2": [
+    0.4592061593725492,
+    0.5769217839678722,
+    0.7279963412940315
+   ],
+   "kg_per_w": [
+    1.8722706230589343,
+    2.336159451747395,
+    3.048038168992877
+   ],
+   "usd_per_w": [
+    1.3660443943142384,
+    1.6103043432677449,
+    2.004845282205262
+   ],
+   "usd_per_mwh": [
+    1.370727383819965,
+    1.613707344057047,
+    2.005035702002849
+   ]
+  },
+  "geo_tracking": {
+   "w_per_m2": [
+    0.2590442008973573,
+    0.3243744421395637,
+    0.4082717305472496
+   ],
+   "kg_per_w": [
+    1.9881169870933315,
+    2.5037980912297186,
+    3.277667545425404
+   ],
+   "usd_per_w": [
+    1.416110028812977,
+    1.6678276779693628,
+    2.0771566194914963
+   ],
+   "usd_per_mwh": [
+    1.427030086423322,
+    1.6808414920826111,
+    2.086988583089414
+   ]
+  }
+ },
+ "chance_cheaper_per_w": {
+  "swarm_vs_geo_tracking": 0.0,
+  "swarm_vs_geo_fixed": 0.0,
+  "swarm_vs_ground_best": 0.02,
+  "swarm_vs_ground_far": 0.63735,
+  "geo_tracking_vs_ground_best": 0.4324,
+  "geo_tracking_vs_ground_far": 0.98305
+ },
+ "use_on_site_0p7_vs_1AU": [
+  1.5632934589436425,
+  1.6873074310004044,
+  1.7801871322777998
+ ],
+ "by_orbit": {
+  "0.2AU": {
+   "film_K": 742.2850684362128,
+   "laser_step_needed": [
+    0.31513966933595194,
+    39.75079570400371,
+    41.141439074615015
+   ],
+   "ratio_w_per_m2": [
+    0.0031999080854968943,
+    0.004236512863604925,
+    0.5015910368125842
+   ],
+   "ratio_usd_per_w": [
+    1.5792737476768732,
+    16.88869336441915,
+    27.761329530276686
+   ],
+   "chance_more_per_m2": 0.0264
+  },
+  "0.3AU": {
+   "film_K": 594.3100951555623,
+   "laser_step_needed": [
+    0.20622336441078412,
+    0.40250748752766596,
+    89.41336624778356
+   ],
+   "ratio_w_per_m2": [
+    0.0019557632321324865,
+    0.4055891448893334,
+    0.8420778254871618
+   ],
+   "ratio_usd_per_w": [
+    1.3307821362742895,
+    1.686897224305788,
+    35.702648764808494
+   ],
+   "chance_more_per_m2": 0.03845
+  },
+  "0.4AU": {
+   "film_K": 500.9793124952295,
+   "laser_step_needed": [
+    0.26084312405156435,
+    0.3415181516487735,
+    0.582718107453297
+   ],
+   "ratio_w_per_m2": [
+    0.286166714091961,
+    0.5005889167001835,
+    0.7266603140935456
+   ],
+   "ratio_usd_per_w": [
+    1.3177204085950591,
+    1.5697697277452325,
+    1.9895176240970842
+   ],
+   "chance_more_per_m2": 0.00435
+  },
+  "0.5AU": {
+   "film_K": 439.176329993229,
+   "laser_step_needed": [
+    0.3421351942884885,
+    0.39689093483186666,
+    0.504835162612774
+   ],
+   "ratio_w_per_m2": [
+    0.3301393400028343,
+    0.44918489232002035,
+    0.5955340856753655
+   ],
+   "ratio_usd_per_w": [
+    1.3387489721388688,
+    1.581896255296317,
+    1.9841670798748106
+   ],
+   "chance_more_per_m2": 0.0
+  },
+  "0.6AU": {
+   "film_K": 394.85739393671486,
+   "laser_step_needed": [
+    0.4414983787371448,
+    0.4826644577379545,
+    0.5511474742320389
+   ],
+   "ratio_w_per_m2": [
+    0.29957899869237836,
+    0.3832114474671095,
+    0.49055632366070767
+   ],
+   "ratio_usd_per_w": [
+    1.3734360342679013,
+    1.6191055878416312,
+    2.022136596907549
+   ],
+   "chance_more_per_m2": 0.0
+  },
+  "0.7AU": {
+   "film_K": 361.0421722508372,
+   "laser_step_needed": [
+    0.5566830486706413,
+    0.5873262821173371,
+    0.6339180876955771
+   ],
+   "ratio_w_per_m2": [
+    0.2590442008973573,
+    0.3243744421395637,
+    0.4082717305472496
+   ],
+   "ratio_usd_per_w": [
+    1.416110028812977,
+    1.6678276779693628,
+    2.0771566194914963
+   ],
+   "chance_more_per_m2": 0.0
+  },
+  "0.8AU": {
+   "film_K": 334.23947419352703,
+   "laser_step_needed": [
+    0.6869339076328063,
+    0.7077924757222154,
+    0.7375854186062277
+   ],
+   "ratio_w_per_m2": [
+    0.2217861274872313,
+    0.27555690980398273,
+    0.3443167805894981
+   ],
+   "ratio_usd_per_w": [
+    1.4632013460167008,
+    1.723977043407026,
+    2.143849459385627
+   ],
+   "chance_more_per_m2": 0.0
+  }
+ },
+ "by_orbit_heat_proof_cells": {
+  "0.2AU": {
+   "laser_step_needed": [
+    0.04868574932887762,
+    0.04900846693116259,
+    0.04930731207748001
+   ],
+   "ratio_w_per_m2": [
+    3.2263265156335494,
+    3.9049570754429093,
+    4.724136127173561
+   ],
+   "ratio_usd_per_w": [
+    1.1285948493284945,
+    1.3099186738877853,
+    1.611094139871723
+   ],
+   "chance_cheaper_than_geo": 0.00175
+  },
+  "0.3AU": {
+   "laser_step_needed": [
+    0.10168395433588415,
+    0.10211454603313999,
+    0.10251419371615313
+   ],
+   "ratio_w_per_m2": [
+    1.557713240880566,
+    1.885097876896026,
+    2.278534177746348
+   ],
+   "ratio_usd_per_w": [
+    1.1599763113142605,
+    1.3452966872338044,
+    1.6555534292403802
+   ],
+   "chance_cheaper_than_geo": 0.0002
+  },
+  "0.5AU": {
+   "laser_step_needed": [
+    0.2638417070940036,
+    0.26438294984262795,
+    0.2648859877835599
+   ],
+   "ratio_w_per_m2": [
+    0.6074009981307013,
+    0.7346934565451668,
+    0.8876672355766168
+   ],
+   "ratio_usd_per_w": [
+    1.2461907961735355,
+    1.4436685897092585,
+    1.7689120548958204
+   ],
+   "chance_cheaper_than_geo": 0.0
+  },
+  "0.7AU": {
+   "laser_step_needed": [
+    0.4998768140577647,
+    0.5003539143358058,
+    0.500795013715922
+   ],
+   "ratio_w_per_m2": [
+    0.32327140302157,
+    0.3909089992651199,
+    0.472143435347442
+   ],
+   "ratio_usd_per_w": [
+    1.357289649718263,
+    1.5747583999305466,
+    1.9250347967289148
+   ],
+   "chance_cheaper_than_geo": 0.0
+  }
+ },
+ "by_laser_step": {
+  "today": {
+   "step": [
+    0.1543968144031554,
+    0.19166805516018434,
+    0.23909532433966818
+   ],
+   "ratio_w_per_m2": [
+    0.2590442008973573,
+    0.3243744421395637,
+    0.4082717305472496
+   ],
+   "usd_per_w": [
+    7.4382033551849105,
+    10.5293389004881,
+    15.882707465895116
+   ],
+   "chance_cheaper_than_geo": 0.0,
+   "chance_cheaper_than_ground_best": 0.02
+  },
+  "lasers 70%": {
+   "step": [
+    0.21975409627344425,
+    0.26026508798503645,
+    0.31242727241361734
+   ],
+   "ratio_w_per_m2": [
+    0.36809238097345437,
+    0.4408734189780311,
+    0.5347817217185861
+   ],
+   "usd_per_w": [
+    6.806495759622028,
+    9.572573984318332,
+    14.27146987334583
+   ],
+   "chance_cheaper_than_geo": 0.0,
+   "chance_cheaper_than_ground_best": 0.04355
+  },
+  "lasers 70%, relay cells 70%": {
+   "step": [
+    0.30463013450146476,
+    0.34647366230815424,
+    0.38817429524119096
+   ],
+   "ratio_w_per_m2": [
+    0.507033526737714,
+    0.5858271355443774,
+    0.6658237754146517
+   ],
+   "usd_per_w": [
+    6.383282109714674,
+    8.935241909906154,
+    13.205298718924091
+   ],
+   "chance_cheaper_than_geo": 0.0,
+   "chance_cheaper_than_ground_best": 0.0749
+  },
+  "lasers 80%, optics 85%, relay cells 80%": {
+   "step": [
+    0.5695637833056967,
+    0.6229540293855558,
+    0.6256
+   ],
+   "ratio_w_per_m2": [
+    0.9432028481049066,
+    1.0334335313207597,
+    1.108635215760826
+   ],
+   "usd_per_w": [
+    5.792639053137572,
+    8.070124631958485,
+    11.846763012041684
+   ],
+   "chance_cheaper_than_geo": 0.0,
+   "chance_cheaper_than_ground_best": 0.14375
+  }
+ },
+ "geo_film_price_premium_to_tie": [
+  5.027330460477647,
+  8.450322789070274,
+  15.468890654396006
+ ],
+ "by_space_price": {
+  "x0.3": {
+   "swarm_usd_per_w": [
+    4.345639381171363,
+    5.601038456873733,
+    7.311660504929701
+   ],
+   "geo_tracking_usd_per_w": [
+    3.3970511259060183,
+    4.282466804357451,
+    5.298339002581296
+   ],
+   "geo_tracking_usd_per_mwh": [
+    35.26699059174904,
+    45.71419215234399,
+    58.644816044199324
+   ],
+   "swarm_beats_geo": 0.0,
+   "geo_beats_ground_best": 0.9609,
+   "geo_beats_ground_far": 1.0,
+   "swarm_beats_ground_far": 0.9956
+  },
+  "x1": {
+   "swarm_usd_per_w": [
+    7.4382033551849105,
+    10.5293389004881,
+    15.882707465895116
+   ],
+   "geo_tracking_usd_per_w": [
+    4.809985944196679,
+    6.259309362224298,
+    8.409589667629444
+   ],
+   "geo_tracking_usd_per_mwh": [
+    50.625597585450855,
+    67.83149927273166,
+    92.40355920444847
+   ],
+   "swarm_beats_geo": 0.0,
+   "geo_beats_ground_best": 0.4324,
+   "geo_beats_ground_far": 0.98305,
+   "swarm_beats_ground_far": 0.63735
+  },
+  "x3": {
+   "swarm_usd_per_w": [
+    15.708565425718007,
+    24.67010405662878,
+    40.661679510719196
+   ],
+   "geo_tracking_usd_per_w": [
+    8.263593405284405,
+    11.818489332091525,
+    17.992205975393762
+   ],
+   "geo_tracking_usd_per_mwh": [
+    89.15328294908085,
+    128.98545803533958,
+    197.672109375575
+   ],
+   "swarm_beats_geo": 0.0,
+   "geo_beats_ground_best": 0.0049,
+   "geo_beats_ground_far": 0.5137,
+   "swarm_beats_ground_far": 0.0326
+  },
+  "x10": {
+   "swarm_usd_per_w": [
+    44.47446443255238,
+    74.21371311490203,
+    127.51175960276696
+   ],
+   "geo_tracking_usd_per_w": [
+    19.844461402734307,
+    31.376658658483077,
+    51.74080366493288
+   ],
+   "geo_tracking_usd_per_mwh": [
+    217.510965747273,
+    344.60403361038686,
+    570.4761038774102
+   ],
+   "swarm_beats_geo": 0.0,
+   "geo_beats_ground_best": 0.0,
+   "geo_beats_ground_far": 0.0049,
+   "swarm_beats_ground_far": 0.0
+  }
+ },
+ "by_station_GW": {
+  "1GW": {
+   "ratio_kg": [
+    4.206384095846848,
+    6.212864691094898,
+    9.971639454819945
+   ],
+   "array_km2": [
+    4.460645318571414,
+    5.322931916561455,
+    6.522156210895624
+   ],
+   "receiver_km2": 33.38151175725196
+  },
+  "10GW": {
+   "ratio_kg": [
+    1.9881169870933315,
+    2.5037980912297186,
+    3.277667545425404
+   ],
+   "array_km2": [
+    44.60645318571415,
+    53.22931916561454,
+    65.22156210895625
+   ],
+   "receiver_km2": 33.38151175725196
+  },
+  "30GW": {
+   "ratio_kg": [
+    2.07084254002931,
+    2.733545503778477,
+    3.8153807745479815
+   ],
+   "array_km2": [
+    133.81935955714243,
+    159.68795749684364,
+    195.66468632686875
+   ],
+   "receiver_km2": 33.38151175725196
+  }
+ },
+ "geo_ring_TW": {
+  "slot_37km": {
+   "10GW": 71.6011419707892,
+   "30GW": 214.80342591236763
+  },
+  "slot_74km": {
+   "10GW": 35.8005709853946,
+   "30GW": 107.40171295618381
+  },
+  "slot_147km": {
+   "10GW": 18.022056142307488,
+   "30GW": 54.06616842692247
+  }
+ },
+ "emitter_checks": {
+  "shadowed_share": {
+   "61m_behind": 0.5629822530864198,
+   "87m_behind": 0.4930555555555556,
+   "126m_behind": 0.40579668209876546,
+   "250m_behind": 0.24421296296296294,
+   "500m_behind": 0.12961998456790122,
+   "1000m_behind": 0.06585648148148149
+  },
+  "tile_slope_mrad": [
+   1.6063248453996462,
+   4.322245777091662,
+   12.048511675346102
+  ],
+  "tile_beam_mrad": [
+   0.01306336653340574,
+   0.01831376974503295,
+   0.025504212840422327
+  ],
+  "light_kept_without_tile_steering": 3.0540462521604077e-06
+ },
+ "drivers_of_swarm_usd_per_w": {
+  "space_usd_kg": 0.8618156376380389,
+  "emitter_kg": 0.22446384731565958,
+  "rectenna_usd_w": 0.20070617489026543,
+  "rx_kg": 0.15322674823706686,
+  "tx_kg": 0.13110668074126666,
+  "cell_eff": -0.12781083944402707
+ },
+ "drivers_of_swarm_to_geo_w_per_m2": {
+  "laser_pv": 0.5694438564976095,
+  "dc_to_laser": 0.5671767939034419,
+  "optical_path": 0.4191567228293917,
+  "cell_beta": -0.2654804858317012,
+  "relay_sun": -0.23467296634518237,
+  "emit": 0.06588077446770192
+ },
+ "inputs": {
+  "cell_eff": {
+   "low": 0.25,
+   "mode": 0.35,
+   "high": 0.42,
+   "source": "bom-2-1 consensus 25-42%, reference 35%; at 298 K",
+   "assumed": false
+  },
+  "absorb": {
+   "low": 0.8,
+   "mode": 0.9,
+   "high": 0.95,
+   "source": "assumed: share of sunlight the sheet takes up",
+   "assumed": true
+  },
+  "emit": {
+   "low": 0.8,
+   "mode": 0.88,
+   "high": 0.92,
+   "source": "assumed: heat emission, both faces",
+   "assumed": true
+  },
+  "cell_beta": {
+   "low": 0.0015,
+   "mode": 0.0025,
+   "high": 0.004,
+   "source": "relative loss per K; ~0.002 for GaAs/Ge under AM0, 0.003-0.005 for silicon (NASA NTRS 19950014125)",
+   "assumed": false
+  },
+  "film_kg": {
+   "low": 0.085,
+   "mode": 0.2,
+   "high": 0.5,
+   "source": "kg/m2; rq-2-33 range for the consensus collectors, mode assumed",
+   "assumed": true
+  },
+  "film_usd": {
+   "low": 47.0,
+   "mode": 75.0,
+   "high": 128.0,
+   "source": "$/m2; bom-2-1 + 2-2 + 2-3 (235 / 375 / 640 G$) over 100,000 units of 50,000 m2",
+   "assumed": false
+  },
+  "rear": {
+   "low": 0.7,
+   "mode": 0.88,
+   "high": 0.95,
+   "source": "assumed: output of the rear face against the front, for a fixed two-sided array",
+   "assumed": true
+  },
+  "track_kg": {
+   "low": 1.05,
+   "mode": 1.2,
+   "high": 1.6,
+   "source": "assumed: extra structure and turning joints of an array that follows the Sun, times film mass and price",
+   "assumed": true
+  },
+  "dc_to_laser": {
+   "low": 0.4,
+   "mode": 0.5,
+   "high": 0.65,
+   "source": "power_link_model",
+   "assumed": false
+  },
+  "optical_path": {
+   "low": 0.533,
+   "mode": 0.676,
+   "high": 0.776,
+   "source": "membrane_emitter_model, 120 m emitter and 6.5 km receiver",
+   "assumed": false
+  },
+  "laser_pv": {
+   "low": 0.5,
+   "mode": 0.55,
+   "high": 0.69,
+   "source": "power_link_model; measured near 298 K",
+   "assumed": false
+  },
+  "laser_beta": {
+   "low": 0.002,
+   "mode": 0.003,
+   "high": 0.004,
+   "source": "relative loss per K; -0.197 points/K measured on a GaAs converter (Optics Express 2022, 10.1364/OE.470740)",
+   "assumed": false
+  },
+  "relay_sun": {
+   "low": 0.0,
+   "mode": 0.5,
+   "high": 1.0,
+   "source": "assumed: how much of the sunlight on its area the relay receiver has to absorb",
+   "assumed": true
+  },
+  "emitter_kg": {
+   "low": 0.8,
+   "mode": 1.5,
+   "high": 4.0,
+   "source": "kg/m2, assumed (rq-2-36 uses 1.5)",
+   "assumed": true
+  },
+  "dc_dc": {
+   "low": 0.85,
+   "mode": 0.9,
+   "high": 0.96,
+   "source": "NASA OTPS 2024: 90%. Missing from power_link_model",
+   "assumed": false
+  },
+  "dc_to_rf": {
+   "low": 0.65,
+   "mode": 0.72,
+   "high": 0.85,
+   "source": "NASA OTPS 2024: 70%; power_link_model mode 75%",
+   "assumed": false
+  },
+  "antenna": {
+   "low": 0.85,
+   "mode": 0.9,
+   "high": 0.97,
+   "source": "NASA OTPS 2024: 90%. Missing from power_link_model",
+   "assumed": false
+  },
+  "rf_collection": {
+   "low": 0.85,
+   "mode": 0.93,
+   "high": 0.96,
+   "source": "NASA OTPS 2024: 95%; power_link_model mode 90%",
+   "assumed": false
+  },
+  "atmosphere_rf": {
+   "low": 0.95,
+   "mode": 0.98,
+   "high": 0.99,
+   "source": "NASA OTPS 2024: 98%",
+   "assumed": false
+  },
+  "rectenna": {
+   "low": 0.75,
+   "mode": 0.8,
+   "high": 0.88,
+   "source": "NASA OTPS 2024: 78%",
+   "assumed": false
+  },
+  "grid": {
+   "low": 0.88,
+   "mode": 0.93,
+   "high": 0.98,
+   "source": "NASA OTPS 2024: 90% DC-DC on the ground",
+   "assumed": false
+  },
+  "rx_kg": {
+   "low": 0.4,
+   "mode": 1.0,
+   "high": 3.0,
+   "source": "kg/m2 of light receiver, assumed (rq-2-33 uses 1)",
+   "assumed": true
+  },
+  "tx_kg": {
+   "low": 3.0,
+   "mode": 6.0,
+   "high": 12.0,
+   "source": "kg/m2 of transmitter, assumed (rq-2-33 uses 6)",
+   "assumed": true
+  },
+  "rad_kg": {
+   "low": 2.0,
+   "mode": 3.0,
+   "high": 6.0,
+   "source": "kg/m2 of radiator, assumed (rq-2-33 uses 3)",
+   "assumed": true
+  },
+  "space_usd_kg": {
+   "low": 100.0,
+   "mode": 340.0,
+   "high": 1000.0,
+   "source": "$/kg in orbit for relays, transmitters and emitters; bom-2-4, only if mostly made in space",
+   "assumed": false
+  },
+  "rectenna_usd_w": {
+   "low": 2.0,
+   "mode": 3.2,
+   "high": 5.0,
+   "source": "$/W delivered; bom-2-5 (rq-2-20 conclusion)",
+   "assumed": false
+  },
+  "ground_best_usd_w": {
+   "low": 4.5,
+   "mode": 6.1,
+   "high": 7.5,
+   "source": "5.2 GW PV + 19 GWh for 1 GW round the clock, $6.1G at financial close (Masdar/EWEC, Abu Dhabi); spread assumed",
+   "assumed": true
+  },
+  "ground_far_factor": {
+   "low": 1.3,
+   "mode": 1.8,
+   "high": 3.0,
+   "source": "assumed: extra panels, storage or long lines away from the best deserts",
+   "assumed": true
+  },
+  "film_life": {
+   "low": 10.0,
+   "mode": 20.0,
+   "high": 25.0,
+   "source": "yr, consensus",
+   "assumed": false
+  },
+  "plant_life": {
+   "low": 15.0,
+   "mode": 25.0,
+   "high": 40.0,
+   "source": "yr, relays, transmitters and rectennas, assumed",
+   "assumed": true
+  },
+  "ground_life": {
+   "low": 18.0,
+   "mode": 23.0,
+   "high": 30.0,
+   "source": "yr, panels and batteries together, assumed",
+   "assumed": true
+  },
+  "om_space": {
+   "low": 0.01,
+   "mode": 0.02,
+   "high": 0.04,
+   "source": "share of capital per year, assumed",
+   "assumed": true
+  },
+  "om_ground": {
+   "low": 0.01,
+   "mode": 0.015,
+   "high": 0.025,
+   "source": "share of capital per year, assumed",
+   "assumed": true
+  }
+ }
+}

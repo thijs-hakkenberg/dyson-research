@@ -4,12 +4,13 @@ Simulation code, analysis scripts, research data, and manuscripts for the
 **Project Dyson** publication series: an open, multi-model AI-consensus
 engineering-planning program for a Dyson swarm.
 
-This repository is the **research archive** — the citable, reproducible half of
-Project Dyson. The interactive planning platform (SvelteKit web app) lives
-separately at [`thijs-hakkenberg/dyson`](https://github.com/thijs-hakkenberg/dyson)
-under GPL-3.0. This split lets the research artifacts carry a permissive **MIT**
-license (maximizing reuse and replication) without entangling the web
-application's copyleft.
+This repository holds **all research** of Project Dyson: papers, simulation code, data, literature,
+and the planning record with its model rounds. The website and the content it shows live in
+[`thijs-hakkenberg/dyson`](https://github.com/thijs-hakkenberg/dyson). Both are MIT licensed.
+Research moved here from that repository in December 2026; older history is in its git log.
+
+The project is independent and unfunded, has no legal entity, and nobody outside has reviewed the work.
+**No paper is ready to cite yet:** see [`publications/drafts/STATUS.md`](publications/drafts/STATUS.md).
 
 - Project site: https://project-dyson.pages.dev/
 - Web platform repo: https://github.com/thijs-hakkenberg/dyson
@@ -25,10 +26,25 @@ publications/
 ├── data/              # deliberation datasets, controlled baselines,
 │                      #   repeated trials, ablations
 ├── figures/           # generated figures
-research/              # literature corpus, research-question maps, gap analyses
+reconciliation/        # plan, roadmap, action register, owner decisions, findings,
+                       #   and each model round per phase (start: PLAN and ROADMAP)
+data/raw-exchanges/    # raw model requests and responses; the discussions also stand in
+                       #   publications/data/framework-mode-deliberations/, which Paper 03 uses
+research/              # literature corpus and notes, early model opinions, gap analyses
+scripts/               # AI review of the papers; simulation-prep/ makes tables and weights
+                       #   for the simulators on the website
 .zenodo.json           # Zenodo deposit metadata (DOI on GitHub release)
 CITATION.cff           # "Cite this repository"
 ```
+
+## Working with the website repository
+
+Clone both next to each other. Scripts that call the model panel, build site data or check the
+register (`run-reassessment.js`, `build-bom-data.js`, `pm-status.js`, …) are in `dyson/scripts/`
+and read and write `reconciliation/` and `data/` here. Research questions and specifications stay
+there, because the site renders them.
+
+`scripts/hooks/pre-commit` runs the fast tests: `git config core.hooksPath scripts/hooks`.
 
 ## Reproducing results
 
@@ -66,8 +82,7 @@ Gemini 3.1 Pro, GPT-5.5 Pro). See `publications/model-provenance-reconciliation.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The Project Dyson web platform is separately
-licensed under GPL-3.0.
+MIT, see [LICENSE](LICENSE).
 
 ## Citation
 

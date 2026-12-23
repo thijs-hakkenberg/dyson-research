@@ -1,5 +1,7 @@
 # Zenodo Archival & Data/Code Availability — Project Dyson
 
+> **Update, 23 December 2026:** the owner set the licence of all work to MIT (D-08). The GPL notes in §0.1 are history.
+
 **Purpose.** This is the shared Wave A blocker: every manuscript needs a
 citable, versioned code/data archive with a DOI before submission. This guide
 takes the repo from "code lives on GitHub" to "a tagged release is minted on

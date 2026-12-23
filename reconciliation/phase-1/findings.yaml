@@ -1,0 +1,121 @@
+# Initial Swarm Deployment: completeness and closure findings, input to the model re-assessment.
+#
+# Produced 2026-12-23 while planning the construction film and following up its gaps
+# (film/PHASING.md, CI-32 to CI-42 in src/lib/explore/CONSENSUS-ISSUES.md).
+# Findings are claims for the models to test, not decisions. Same format as reconciliation/phase-0/findings.yaml.
+
+phase: phase-1
+title: Initial Swarm Deployment
+spec_generation: 'Consensus documents dated 2026-02, synthesised from Claude Opus 4.x, Gemini 3 Pro and GPT-5.2'
+items:
+  bom-1-1: collector-units
+  bom-1-2: pv-blanket-arrays
+  bom-1-3: assembly-robots
+  bom-1-4: assembly-node
+  bom-1-5: mass-drivers
+  bom-1-6: orbital-tugs
+  bom-1-7: swarm-control-system
+  bom-1-8: lunar-feedstock-plant   # provisional (D-06): no specification yet, proposal.md only
+  bom-1-9: cargo-catcher           # provisional (D-06)
+
+phase_asks:
+  - 'Specify bom-1-8 and bom-1-9 from scratch, or say why they should not exist. They are in the BOM provisionally; the figures are first sizings by the project, not by a panel.'
+  - 'A mass table for Phase 1: what is made where, what each launch system carries, in tonnes a year.'
+  - 'What Phase 1 needs from Phase 0A, item by item, and the earliest start that follows.'
+  - 'Where models still disagree, keep both positions with their reasoning; do not force a single answer.'
+
+findings:
+  - id: P1-F01
+    kind: gap
+    severity: major
+    items: [bom-1-5, bom-1-8]
+    title: 'No item makes the packages the mass drivers launch'
+    evidence:
+      - 'mass-drivers consensus: 100 kg payload class, 10-30 launches/hour (GPT); spec starts at the breech'
+    analysis: >
+      Digging, pressing, sintering, banding and loading at 2 t/h per driver is a plant of its own. Provisional item bom-1-8 (80-250 t landed, estimate).
+    question: >
+      Should this be a separate item or scope added to bom-1-5? Size it: machines, mass, power, energy per tonne.
+
+  - id: P1-F02
+    kind: gap
+    severity: blocking
+    items: [bom-1-5, bom-1-6, bom-1-9]
+    title: 'No item catches the cargo, and the stated catch zone only works at Earth-Moon L2'
+    evidence:
+      - 'mass-drivers consensus: "oversized capture envelope (±50 km)"; Claude targets Earth-Sun L1 at 2.4 km/s'
+      - 'publications/scripts/lunar_catch_model.py: 11 km miss per 1 cm/s after 2 days to EML2; 42-1,200 km per 1 cm/s after 30-50 days to SEL1'
+    analysis: >
+      A ±50 km zone allows 4.5 cm/s of launch-speed error at EML2 and 0.04-1.2 cm/s at SEL1. Planar model, equatorial site.
+    question: >
+      Choose the catch point and architecture. Is a steerable reusable carrier credible at 10-30 launches/hour? Provisional item bom-1-9.
+
+  - id: P1-F03
+    kind: closure
+    severity: major
+    items: [bom-1-5, bom-1-1, bom-1-4]
+    title: 'The mass drivers have almost nothing to carry in Phase 1'
+    evidence:
+      - 'collector-units consensus masses: Claude 1,850 kg, Gemini 85 kg, GPT 69 kg; 1,000 units = 0.07-1.9 kt'
+      - 'assembly-node: 120-450 t dry, Earth-made feedstock in Phase 1'
+      - 'mass-drivers: 8,760-31,536 t/yr per driver'
+    analysis: >
+      All Phase 1 collectors together weigh at most a fifth of one driver-year (1.9 against 8.8 kt). PV blankets (bom-1-2, 5,000 units) add 3.5-4.3 kt at GPT/Gemini masses but 225 kt at Claude's 1 km2 size, which would be 7-26 driver-years if they were made from lunar material. In Phase 2 the provisional relays could need about 8 Mt.
+    question: >
+      What does Phase 1 launch from the Moon? Should full-size drivers move to Phase 2, leaving the 300-500 m pilot in Phase 1?
+
+  - id: P1-F04
+    kind: contradiction
+    severity: major
+    items: [bom-1-4, bom-1-1]
+    title: 'Phase 1 waits for a product it does not use'
+    evidence:
+      - 'content.ts: phase-1 dependencies [phase-0]'
+      - 'assembly-node: Earth feedstock in Phase 1; first 1,000-2,000 collectors Earth-made'
+      - 'D-01: 0B is a gated option producing Fe-Ni only'
+    analysis: >
+      Starting at KDP-0B instead of the end of Phase 0 moves Phase 1 about 3 years earlier (median); starting design work at year 4 about 9 years.
+    question: >
+      Name what Phase 1 truly needs from 0A, item by item.
+
+  - id: P1-F05
+    kind: gap
+    severity: minor
+    items: [bom-1-7]
+    title: 'Coordinator spacecraft are specified but not counted'
+    evidence:
+      - 'collector-satellites consensus: "dedicated Shepherd coordinator spacecraft managing clusters of 1,000-5,000 Flock units"'
+      - 'swarm-control-system: unit is a 0.45-2.1 kg box per satellite'
+    analysis: >
+      100,000 collectors need 20-100 Shepherds; rq-1-24 uses clusters of 50-100. No BOM line has either.
+    question: >
+      Which item owns the coordinators, how many are there and what is one?
+
+  - id: P1-F06
+    kind: contradiction
+    severity: major
+    items: [bom-1-1, bom-1-3, bom-1-4, bom-1-7]
+    title: 'Unit size, count and cost are not tied to each other'
+    evidence:
+      - 'collector-units: 10 kW (GPT) to 52 MW (Claude) per unit; the BOM prices one at $100M without naming a size (CI-10)'
+      - 'assembly-robots: BOM 50; Claude 350 in total, Gemini 10,000 a month (CI-08)'
+      - 'assembly-node: 18 m, 120 m and 340 m designs share one dry-mass range of 120-450 t (CI-22)'
+      - 'swarm-control-system: no power figure (CI-13)'
+    analysis: >
+      Different sizes are legitimate, but quantity, unit cost and mass then belong to one named reference size.
+    question: >
+      Name one reference size per item for the BOM, with its count, mass, power and cost. Keep the other sizes as divergent views.
+
+  - id: P1-F07
+    kind: contradiction
+    severity: major
+    items: [bom-1-1]
+    title: 'The recommended collector is credited with more power than sunlight brings'
+    evidence:
+      - 'collector-units consensus: 100-1000 m2 units "generating ~500 kW-5 MW per unit"'
+      - 'Sunlight at 1 AU on 1,000 m2: 1.36 MW before any cell loss (CI-43)'
+      - 'BOM: $100M per unit; the three designs say $0.15M to $4.9M'
+    analysis: >
+      At 30% efficiency 1,000 units of 100-1,000 m2 give 0.04-0.41 GW, not 0.5-5 GW. The price belongs to no design.
+    question: >
+      Fix one reference collector for the BOM: area, orbit, efficiency, power, mass and unit cost that follow from each other.

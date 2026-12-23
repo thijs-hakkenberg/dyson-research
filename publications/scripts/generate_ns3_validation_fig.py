@@ -2,6 +2,9 @@
 
 Panel (a): gamma vs PHY rate with ±8% agreement band
 Panel (b): Deadline miss rate (analytical) at 24, 30, 35 kbps under no-loss and GE
+
+NOTE (2026-12-23): despite the name, no NS-3 output is read here. The "NS-3" curve is the same formula with other
+framing, a longer acquisition time and an assumed 0.8% spread. See publications/drafts/STATUS.md.
 """
 import math
 import numpy as np
