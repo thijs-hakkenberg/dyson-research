@@ -179,11 +179,10 @@ actions:
     title: 'Divergent views exist for the four Phase 3 items that lack the file'
     sources: [CI-12]
     route: edit
-    state: waiting
-    waits_on: owner
+    state: done
     items: [bom-3a-1, bom-3a-7, bom-3a-8, bom-3b-3]
-    next: 'With leave to write these files: query-bom-specs.js --phase=phase-3a --item=<slug> --divergent-only for each of the four'
-    updated: '2026-12-23'
+    evidence: [static/content/bom-specs/phase-3a/computational-substrate-tiles/divergent-views.yaml, scripts/lib/divergent-views.js]
+    updated: '2026-12-24'
   - id: A-020
     title: 'Film shows the emitter sheet on the collector'
     sources: [CI-42]
@@ -270,9 +269,9 @@ actions:
     title: 'Paper 02: the curve labelled NS-3 is a real run or is gone'
     sources: [AUDIT]
     route: edit
-    state: todo
-    next: 'Run NS-3 for 24, 30 and 35 kbps, or relabel the curve as computed; no output exists today'
-    updated: '2026-12-23'
+    state: done
+    evidence: [publications/data/ns3-tdma/summary.csv, publications/ns3-validation/README.md, publications/drafts/STATUS.md]
+    updated: '2026-12-24'
   - id: A-031
     title: 'Paper 03: voting figures match the archive'
     sources: [AUDIT]
@@ -294,3 +293,10 @@ actions:
     state: todo
     next: 'Rerun water_extraction_mc.py with the printed equation and inputs; the audit says 90.4% becomes 62% and 28%'
     updated: '2026-12-23'
+  - id: A-034
+    title: 'Paper 02: Python model and slot table agree with the ns-3 runs'
+    sources: [AUDIT]
+    route: edit
+    state: todo
+    next: 'Step every member channel in packet_level_tdma.py, rerun its figures, recompute the slot-structure table'
+    updated: '2026-12-24'
