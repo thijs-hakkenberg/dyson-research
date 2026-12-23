@@ -3,28 +3,40 @@
   "gross_TW": 4.860714285714286,
   "chains": {
    "direct_relay": {
-    "p10": 0.10820975548802256,
-    "p50": 0.13094645181485481,
-    "p90": 0.15823050026971325,
-    "delivered_TW_p50": 0.6364932890000623,
-    "p_reach_1TW": 0.0004,
-    "units_for_1TW": 157110.84740123668
+    "p10": 0.0819611417298084,
+    "p50": 0.10060413553843928,
+    "p90": 0.12333202514141896,
+    "delivered_TW_p50": 0.48900795881362813,
+    "p_reach_1TW": 0.0,
+    "units_for_1TW": 204495.6491968104,
+    "units_for_1TW_p10_p90": [
+     166810.7532105051,
+     251010.51028105462
+    ]
    },
    "aggregator_relay": {
-    "p10": 0.025949231995419302,
-    "p50": 0.03343402849922396,
-    "p90": 0.043071069700806194,
-    "delivered_TW_p50": 0.16251325995515647,
+    "p10": 0.01971092763754353,
+    "p50": 0.02570990668759677,
+    "p90": 0.033438717420012185,
+    "delivered_TW_p50": 0.12496851072078288,
     "p_reach_1TW": 0.0,
-    "units_for_1TW": 615334.4042670351
+    "units_for_1TW": 800201.5821684072,
+    "units_for_1TW_p10_p90": [
+     615248.1194301007,
+     1043741.2377097522
+    ]
    },
    "mirror_relay_optical_ground": {
-    "p10": 0.08331817457424102,
-    "p50": 0.10772905313618009,
-    "p90": 0.13756916209419787,
-    "delivered_TW_p50": 0.5236401475655039,
-    "p_reach_1TW": 5e-05,
-    "units_for_1TW": 190970.84221849256
+    "p10": 0.06332433689137333,
+    "p50": 0.0827040400811263,
+    "p90": 0.10696031409311095,
+    "delivered_TW_p50": 0.40200070910861757,
+    "p_reach_1TW": 0.0,
+    "units_for_1TW": 248755.7801122703,
+    "units_for_1TW_p10_p90": [
+     192343.37691742167,
+     324884.69708112674
+    ]
    }
   },
   "distance_AU": {
@@ -39,6 +51,9 @@
    "100m_0nrad": 6.6025521390235555,
    "100m_1nrad": 7.619831835039757,
    "100m_10nrad": 16.775349099185572,
+   "120m_0nrad": 5.502126782519629,
+   "120m_1nrad": 6.5194064785358306,
+   "120m_10nrad": 15.674923742681644,
    "240m_0nrad": 2.7510633912598146,
    "240m_1nrad": 3.7683430872760164,
    "240m_10nrad": 12.92386035142183
@@ -63,40 +78,49 @@
   },
   "relay": {
    "1GW": {
-    "mass_kt": 15.819477045648373,
-    "fleet_Mt": 15.819477045648375,
-    "receiver_km": 3.7683430872760164,
+    "mass_kt": 38.048013165174076,
+    "fleet_Mt": 38.04801316517407,
+    "receiver_km": 6.5194064785358306,
     "transmitter_km": 0.9951192665646292,
     "radiator_km2": 1.1801730468043976,
     "waste_GW": 1.9781144781144777,
     "relays_for_1TW": 1000
    },
    "5GW": {
-    "mass_kt": 34.48548267733684,
-    "fleet_Mt": 6.897096535467369,
-    "receiver_km": 3.7683430872760164,
+    "mass_kt": 56.71401879686254,
+    "fleet_Mt": 11.34280375937251,
+    "receiver_km": 6.5194064785358306,
     "transmitter_km": 0.9951192665646292,
     "radiator_km2": 5.900865234021988,
     "waste_GW": 9.890572390572387,
     "relays_for_1TW": 200
    },
    "10GW": {
-    "mass_kt": 59.7642542079006,
-    "fleet_Mt": 5.9764254207900604,
-    "receiver_km": 3.7683430872760164,
+    "mass_kt": 80.04652583647314,
+    "fleet_Mt": 8.004652583647314,
+    "receiver_km": 6.5194064785358306,
     "transmitter_km": 0.9951192665646292,
     "radiator_km2": 11.801730468043976,
     "waste_GW": 19.781144781144775,
     "relays_for_1TW": 100
    },
    "20GW": {
-    "mass_kt": 141.83445969125373,
-    "fleet_Mt": 7.091722984562686,
-    "receiver_km": 3.7683430872760164,
+    "mass_kt": 126.71153991569433,
+    "fleet_Mt": 6.335576995784717,
+    "receiver_km": 6.5194064785358306,
     "transmitter_km": 0.9951192665646292,
     "radiator_km2": 23.603460936087952,
     "waste_GW": 39.56228956228955,
     "relays_for_1TW": 50
+   },
+   "30GW": {
+    "mass_kt": 179.44759293555543,
+    "fleet_Mt": 5.981586431185182,
+    "receiver_km": 6.5194064785358306,
+    "transmitter_km": 0.9951192665646292,
+    "radiator_km2": 35.40519140413193,
+    "waste_GW": 59.34343434343433,
+    "relays_for_1TW": 34
    }
   }
  },
@@ -104,11 +128,11 @@
   "factories_40": {
    "100GW": {
     "years_p10_p50_p90": [
-     99.8,
+     null,
      null,
      null
     ],
-    "never": 0.8946666666666667,
+    "never": 0.984,
     "last_limit": {
      "collectors": 1.0,
      "stations": 0.0,
@@ -132,11 +156,11 @@
   "factories_80": {
    "100GW": {
     "years_p10_p50_p90": [
-     19.2,
-     31.0,
+     26.8,
+     72.0,
      null
     ],
-    "never": 0.18133333333333335,
+    "never": 0.4646666666666667,
     "last_limit": {
      "collectors": 1.0,
      "stations": 0.0,
@@ -160,15 +184,15 @@
   "factories_160": {
    "100GW": {
     "years_p10_p50_p90": [
-     13.0,
-     16.2,
-     21.2
+     15.0,
+     20.0,
+     29.5
     ],
-    "never": 0.0006666666666666666,
+    "never": 0.009333333333333334,
     "last_limit": {
-     "collectors": 0.979,
+     "collectors": 0.999,
      "stations": 0.0,
-     "relays": 0.021
+     "relays": 0.001
     }
    },
    "1000GW": {
@@ -188,15 +212,15 @@
   "factories_320": {
    "100GW": {
     "years_p10_p50_p90": [
-     11.2,
-     13.2,
-     15.2
+     12.0,
+     14.5,
+     17.5
     ],
     "never": 0.0,
     "last_limit": {
-     "collectors": 0.869,
+     "collectors": 0.957,
      "stations": 0.0,
-     "relays": 0.131
+     "relays": 0.043
     }
    },
    "1000GW": {
@@ -205,7 +229,7 @@
      null,
      null
     ],
-    "never": 0.9806666666666667,
+    "never": 1.0,
     "last_limit": {
      "collectors": 1.0,
      "stations": 0.0,
@@ -216,35 +240,7 @@
   "factories_640": {
    "100GW": {
     "years_p10_p50_p90": [
-     10.8,
-     13.0,
-     14.5
-    ],
-    "never": 0.0,
-    "last_limit": {
-     "collectors": 0.839,
-     "stations": 0.0,
-     "relays": 0.161
-    }
-   },
-   "1000GW": {
-    "years_p10_p50_p90": [
-     31.8,
-     58.5,
-     null
-    ],
-    "never": 0.4126666666666667,
-    "last_limit": {
-     "collectors": 0.879,
-     "stations": 0.063,
-     "relays": 0.057
-    }
-   }
-  },
-  "factories_1280": {
-   "100GW": {
-    "years_p10_p50_p90": [
-     11.0,
+     11.2,
      13.5,
      15.2
     ],
@@ -257,30 +253,86 @@
    },
    "1000GW": {
     "years_p10_p50_p90": [
-     24.0,
-     30.2,
-     42.8
+     44.8,
+     null,
+     null
     ],
-    "never": 0.005333333333333333,
+    "never": 0.7306666666666667,
     "last_limit": {
-     "collectors": 0.275,
-     "stations": 0.316,
-     "relays": 0.409
+     "collectors": 0.977,
+     "stations": 0.013,
+     "relays": 0.011
+    }
+   }
+  },
+  "factories_1280": {
+   "100GW": {
+    "years_p10_p50_p90": [
+     11.2,
+     13.8,
+     15.8
+    ],
+    "never": 0.0,
+    "last_limit": {
+     "collectors": 0.914,
+     "stations": 0.0,
+     "relays": 0.086
+    }
+   },
+   "1000GW": {
+    "years_p10_p50_p90": [
+     26.0,
+     34.0,
+     58.0
+    ],
+    "never": 0.06466666666666666,
+    "last_limit": {
+     "collectors": 0.531,
+     "stations": 0.211,
+     "relays": 0.257
     }
    }
   },
   "factories_2560": {
    "100GW": {
     "years_p10_p50_p90": [
-     11.8,
+     12.0,
      14.8,
-     16.8
+     17.0
     ],
     "never": 0.0,
     "last_limit": {
-     "collectors": 0.954,
+     "collectors": 0.958,
      "stations": 0.0,
-     "relays": 0.046
+     "relays": 0.042
+    }
+   },
+   "1000GW": {
+    "years_p10_p50_p90": [
+     23.0,
+     28.5,
+     41.5
+    ],
+    "never": 0.0,
+    "last_limit": {
+     "collectors": 0.108,
+     "stations": 0.363,
+     "relays": 0.529
+    }
+   }
+  },
+  "factories_5120": {
+   "100GW": {
+    "years_p10_p50_p90": [
+     12.8,
+     16.0,
+     18.2
+    ],
+    "never": 0.0,
+    "last_limit": {
+     "collectors": 0.987,
+     "stations": 0.0,
+     "relays": 0.013
     }
    },
    "1000GW": {
@@ -291,9 +343,9 @@
     ],
     "never": 0.0,
     "last_limit": {
-     "collectors": 0.036,
-     "stations": 0.385,
-     "relays": 0.579
+     "collectors": 0.029,
+     "stations": 0.389,
+     "relays": 0.582
     }
    }
   },
@@ -306,22 +358,78 @@
     ],
     "never": 0.0,
     "last_limit": {
-     "collectors": 0.005,
-     "stations": 0.995,
+     "collectors": 0.013,
+     "stations": 0.987,
      "relays": 0.0
     }
    },
    "1000GW": {
     "years_p10_p50_p90": [
-     32.8,
-     40.2,
-     55.2
+     33.8,
+     42.2,
+     65.8
     ],
-    "never": 0.005333333333333333,
+    "never": 0.06466666666666666,
     "last_limit": {
-     "collectors": 0.047,
-     "stations": 0.887,
-     "relays": 0.066
+     "collectors": 0.23,
+     "stations": 0.711,
+     "relays": 0.059
+    }
+   }
+  },
+  "factories_1280_emitter_sheet_included": {
+   "100GW": {
+    "years_p10_p50_p90": [
+     11.5,
+     14.0,
+     16.0
+    ],
+    "never": 0.0,
+    "last_limit": {
+     "collectors": 0.929,
+     "stations": 0.0,
+     "relays": 0.071
+    }
+   },
+   "1000GW": {
+    "years_p10_p50_p90": [
+     28.0,
+     40.2,
+     null
+    ],
+    "never": 0.18666666666666668,
+    "last_limit": {
+     "collectors": 0.751,
+     "stations": 0.119,
+     "relays": 0.13
+    }
+   }
+  },
+  "factories_2560_emitter_sheet_included": {
+   "100GW": {
+    "years_p10_p50_p90": [
+     12.0,
+     15.0,
+     17.0
+    ],
+    "never": 0.0,
+    "last_limit": {
+     "collectors": 0.963,
+     "stations": 0.0,
+     "relays": 0.037
+    }
+   },
+   "1000GW": {
+    "years_p10_p50_p90": [
+     23.5,
+     29.2,
+     41.8
+    ],
+    "never": 0.0006666666666666666,
+    "last_limit": {
+     "collectors": 0.203,
+     "stations": 0.336,
+     "relays": 0.461
     }
    }
   },
@@ -395,8 +503,13 @@
     "phase1_end_p50": 28.955555361336412
    }
   },
-  "units_for_1TW": 158277.93605571383,
-  "factories_to_replace_worn_units_at_1TW": 534.0371686878798
+  "units_for_1TW": 212125.0689406474,
+  "factories_to_replace_worn_units_at_1TW": 715.7199167981894,
+  "factories_to_replace_p10_p50_p90": [
+   466.73549119594963,
+   700.7035361723706,
+   1073.4263696587739
+  ]
  },
  "lunar_catch": {
   "EML2": [

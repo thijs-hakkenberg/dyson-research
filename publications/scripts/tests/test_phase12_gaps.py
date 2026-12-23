@@ -23,6 +23,29 @@ def test_chain_is_product_of_stages_and_bounded():
     assert np.median(e) > np.median(pl.chain_efficiency("aggregator_relay", 4000)) * 3
 
 
+def test_optics_stage_follows_the_emitter_model():
+    """STAGE['optical_path'] and the build-up model's link range are fits to membrane_emitter_model; catch drift."""
+    import membrane_emitter_model as me
+    rx = pl.optical_spot(pl.distances().max(), pl.EMITTER, 1e-9)
+    r = me.link_with_emitter(8000, d_emit=pl.EMITTER, d_rx=rx)
+    q = lambda x: np.percentile(x, [10, 50, 90])
+    assert q(pl.tri(np.random.default_rng(0), "optical_path", 20_000)) == pytest.approx(q(r["optics"]), rel=0.02)
+    chain = q(pl.chain_efficiency("direct_relay"))
+    assert chain == pytest.approx(q(r["eff"]), rel=0.03)
+    assert q(np.random.default_rng(0).triangular(*sb.RANGES["eff"], 20_000)) == pytest.approx(chain, rel=0.03)
+
+
+def test_smaller_emitter_needs_a_larger_heavier_receiver():
+    a, b = pl.relay(1e9, 10), pl.relay(1e9, 10, emitter=240)
+    assert a["rx_d"] == pytest.approx(6520, abs=20) and b["rx_d"] == pytest.approx(3768, abs=20)
+    assert a["mass"] / 1e6 == pytest.approx(80, abs=1) and a["extra_radiator"] == 0
+
+
+def test_emitter_sheet_slows_the_build_up():
+    a, b = (sb.study(300, target_nodes=1280, station_lead=20, extra_area=x)["1000GW"]["never"] for x in (0, 11_310))
+    assert b > a
+
+
 def test_every_stage_has_a_source_note():
     assert set(pl.STAGE) == set(pl.SOURCE) and all(a <= b <= c for a, b, c in pl.STAGE.values())
 

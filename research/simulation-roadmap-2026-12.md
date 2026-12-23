@@ -2,6 +2,7 @@
 
 Of 189 research questions, 34 are answered and 155 are open or under investigation.
 Order below is by what unblocks the most, and by what could end the design soonest.
+Work that answers a review finding has an entry in `REGISTER.yaml` (the A-numbers below).
 
 | Group | Questions | What settles them |
 |---|---|---|
@@ -17,12 +18,18 @@ settles the question alone. The full list is at the end.
 
 | # | Question | Study | Done when | Stops or changes |
 |---|---|---|---|---|
-| 1.1 | rq-2-36 collector as laser emitter | Beam at the relay against surface error, phase error, dead elements and the 2.5–14 minute pilot delay | curve of power caught against error, with the largest error that still works | **A no removes the relay design** and power to Earth from 0.7 AU in this form |
-| 1.2 | rq-1-47 membrane flutter | Low-order model of the 240 m sheet: how much does it really move? Full finite elements later | expected surface error to set against 1.1 | same |
+| 1.1 | rq-2-36 collector as laser emitter | Beam at the relay against surface error, phase error, dead elements and the 2.5–14 minute pilot delay | curve of power caught against error, with the largest error that still works | First pass done. **A no at 1.2 still removes the relay design** and power to Earth from 0.7 AU in this form |
+| 1.2 | rq-1-47 membrane flutter | Low-order model of the 240 m collector and the 120 m emitter sheet: how much do they really move? Full finite elements later | expected surface error to set against 1.1 | same |
 | 1.3 | rq-2-33, rq-2-23 relays | Published areal masses in place of the assumed 1, 3 and 6 kg/m²; eclipses; Sun blocking the view; direct light to the ground with cloud data | relay mass and link efficiency from cited inputs | lunar drivers, factory count, Phase 2 cost |
 | 1.4 | rq-1-52, rq-0-63 schedule | Network of Phase 0 gates and Phase 1 work, with yearly spend | start date for Phase 1 with its peak spend | every date in the plan |
 
-1.1 and 1.2 can run side by side. 1.1 gives the tolerance; 1.2 gives the expected value.
+**1.1 first result, 2026-12-23: a conditional yes.** Stiff tiles with a pilot beam work, lasers on the film do
+not, and the emitter should be a separate turning sheet of about 120 m. Details in rq-2-36.
+It gives the tolerance: 50 nm of path error costs 8% of the beam, 100 nm 29%, 141 nm half.
+
+**Next is 1.2** (A-010), now for two sheets: the 240 m collector and the 120 m emitter with stiff tiles. It must
+show that less than about 1% of the film's bending reaches a tile. 1.3 (A-011) can run beside it and already uses
+the 6.5 km receiver and the 8–13% link. 1.4 is A-012.
 
 ## Wave 2: finish Phase 0
 
@@ -39,19 +46,22 @@ settles the question alone. The full list is at the end.
 | 2.9 | rq-0-88 scout launch | Ride-along price, Earth-flyby turn limit | 2.1 | C3 with the price at which it changes |
 | 2.10 | rq-0-58 what Phase 1 needs from 0B | Allowed sulfur and phosphorus against structural use, set against the process routes of rq-0-56 | literature on alloy limits | product form, quantity and impurity limits; six items wait on this |
 
-2.1 is already being worked on in `research/rq-0-52-scratch-and-loiter`.
+2.1 is already being worked on in `research/rq-0-52-scratch-and-loiter` (A-008). After it, six Phase 0 items go
+back to the panel (A-007). 2.8 with rq-0-87 is A-009.
 
 ## Wave 3: the material chain, Phase 1 to Phase 2
 
 | # | Question | Study | Needs | Done when |
 |---|---|---|---|---|
-| 3.1 | rq-1-53, rq-1-50, rq-2-32 | Material demand per phase against what lunar soil and asteroids supply | 1.3 | number and date of drivers |
+| 3.1 | rq-1-53, rq-1-50, rq-2-32 | Material demand per phase, with ~8 Mt of relays and ~3.5 Mt of emitter sheets, against what lunar soil and asteroids supply | 1.3 | number and date of drivers |
 | 3.2 | rq-1-54 lunar package | Stress at 100–500 g, heat in flight, plant energy per package | – | package with a stated margin; plant energy budget |
 | 3.3 | rq-1-25, rq-1-51 catch | Launch-speed scatter through a three-body flight to the net | 3.2 | allowed scatter and catcher size |
 | 3.4 | rq-1-44, 1-45, 1-46 cells | Production rate, silicon grade and the film cross-over point | – | film area per factory per year with ranges |
-| 3.5 | rq-2-34, rq-0-45 factories | Add imported parts, copying errors and factory life | 3.4, 1.3 | final factory count with ranges |
+| 3.5 | rq-2-34, rq-0-45 factories | Add the emitter sheet (about 4 million tiles per collector), imported parts, copying errors and factory life | 3.4, 1.3 | final factory count with ranges |
 | 3.6 | rq-2-35 ground stations | Land, grid and cost by region | 1.3 | rollout with yearly cost |
 | 3.7 | rq-2-20 power threshold | Redo with the new link and factory numbers | 1.3, 3.5, 3.6 | collectors and year for 100 GW and 1 TW |
+
+In the register: 3.1 is A-013, 3.2 and 3.3 are A-014, 3.4 and 3.5 are A-015, 3.6 is A-016.
 
 ## Wave 4: swarm safety and scale
 
@@ -81,11 +91,11 @@ rq-1-49, rq-2-19, rq-2-26.
 
 | Topic | Questions | Route |
 |---|---|---|
-| Collector life in space | rq-1-1, rq-2-2, rq-1-9 | exposure tests; sets the factory count |
+| Collector life in space (A-017) | rq-1-1, rq-2-2, rq-1-9 | exposure tests; sets the factory count |
 | Metal grade and separation | rq-0-50, rq-0-51, rq-0-56 | meteorite samples, bench tests |
 | Iodine thruster life | rq-0-54 | supplier tests |
 | Pressed lunar packages | rq-1-54 | press simulant, spin or drop test |
-| Phased laser panel | rq-2-36 | small array on a flexing sheet, only if 1.1 says yes |
+| Phased laser panel | rq-2-36 | small array of stiff tiles on a flexing sheet, after 1.2 confirms the motion |
 | Anchoring in rubble, metal grain size, thruster life, desulfurisation | rq-0-39, 0-50, 0-54, 0-56 | literature reviews on the Databricks machine (November plan, section 4) |
 | Seventeen TRL and gate-rule questions | rq-0-65 to 0-78, 0-81 to 0-83 | model panel and literature; rq-0-79 and 0-80 are in wave 2 |
 
