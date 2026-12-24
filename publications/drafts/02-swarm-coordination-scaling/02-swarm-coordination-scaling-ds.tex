@@ -1,0 +1,785 @@
+% Version DS, 2026-12-24: channel and slot models repaired (A-034); see CHANGELOG.md and claims.md. DRAFT, not ready to submit; see ../STATUS.md
+\documentclass[journal]{IEEEtran}
+
+\newcommand{\paperversion}{DS}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{siunitx}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Design Equations and Parametric Sizing for Hierarchical Coordination in Large Autonomous Space Swarms}
+
+\author{
+  \IEEEauthorblockN{Thijs Hakkenberg\thanks{Corresponding author. Email: thijs@hakkenberg.com. This research was conducted using an AI-assisted multi-model consensus methodology. Full disclosure is provided in the Ethics Statement.}}
+  \IEEEauthorblockA{Project Dyson, Open Research Initiative\\
+  \url{https://projectdyson.org}}
+}
+
+\markboth{IEEE Transactions on Aerospace and Electronic Systems}{}
+
+\maketitle
+
+\begin{abstract}
+Coordinating $10^4$--$10^5$ autonomous spacecraft requires sizing the coordination link before hardware exists. We derive closed-form per-cluster equations that decompose feasibility into two tests: a byte budget on the information layer (Test~A) and TDMA schedulability on the physical layer (Test~B, parameterized by slot efficiency $\gamma$). Under CCSDS Proximity-1 framing at 35~kbps, $\gamma = 0.732$. For 100 nodes and a 10~s cycle the lowest rate that fits is 27.7~kbps without retries and 32.7~kbps with one retry round and at most 1\% missed cycles; we recommend 35~kbps. A packet-level ns-3 simulation gives $\gamma$ within 1.4\% of the formula and no missed cycle in 5{,}000 at 35~kbps with one retry round. \emph{This margin is thinner than earlier versions stated.} It holds only while guard and acquisition time together stay below 14.9~ms per slot; we assume 9.7~ms and have not measured it. At 19~ms acquisition, which earlier versions called feasible, 90\% of cycles miss. A second retry round does not fit, and a channel whose bad state lasts ten cycles on average needs 41~kbps. A campaign duty factor $d$ captures episodic workloads: routine overhead is 5--10\%, and the stress bound is 46\%. The Gilbert--Elliott loss parameters are assumed; the results are what-if curves. All results are per cluster; at fleet level they need spatial reuse that we have not simulated.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Space systems coordination, swarm robotics, hierarchical control, design equations, parametric sizing, mega-constellations, autonomous spacecraft
+\end{IEEEkeywords}
+
+%% ===========================================================================
+%% SECTION 1: INTRODUCTION
+%% ===========================================================================
+\section{Introduction}
+
+\begin{table}[t]
+    \centering
+    \caption{Key Notation}
+    \label{tab:notation}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Symbol} & \textbf{Definition} \\
+        \midrule
+        $N$ & Fleet size (nodes) \\
+        $k_c$ & Cluster size (nodes per coordinator) \\
+        $T_c$ & Coordination cycle period (10~s default) \\
+        $C_{\text{node}}$ & Per-node bandwidth allocation (1~kbps default) \\
+        $S_{\text{eph}}$ & Status report size (256~B) \\
+        $C_{\text{coord}}$ & Coordinator ingress link rate (kbps) \\
+        $\gamma(R_{\text{PHY}})$ & TDMA slot efficiency (Eq.~\ref{eq:gamma_time}; \S\ref{sec:packet_derivation}) \\
+        $d$ & Campaign duty factor ($d \in [0,1]$) \\
+        $p_{\text{cmd}}$ & Per-cycle command probability (given campaign active) \\
+        $\eta$ & Protocol overhead ($= \eta_0 + d \cdot \eta_{\text{cmd}}$) \\
+        $\eta_{\text{total}}$ & Total utilization ($= \eta + 20.5\%$ baseline) \\
+        $p_{\text{exc}}$ & Per-node per-cycle reporting probability \\
+        $M_r$ & Maximum retransmission attempts per cycle \\
+        $p_{BG}$, $p_{GB}$ & GE state transition probabilities \\
+        $p_G$, $p_B$ & Per-packet loss probability in Good/Bad state \\
+        $\alpha_{\text{RX}}$ & Ingress fraction of $T_c$ (computed output of Alg.~\ref{alg:feasibility}) \\
+        $q$ & Unicast fraction of commands \\
+        $L_{\text{cmd}}$ & Command stagger cycles (Eq.~\ref{eq:unicast_stagger}) \\
+        $N_R$ & Raft log-replication rounds per decision \\
+        $R_{\text{FEC}}$ & FEC code rate (7/8 LDPC default) \\
+        $f_{\text{RF}}$ & Fraction of clusters using RF simultaneously \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{The Coordination Scaling Problem}
+
+Coordinating large autonomous spacecraft fleets is a significant open challenge. The largest constellation, SpaceX Starlink (${\sim}7{,}000$ satellites, mid-2024), uses centralized ground coordination \cite{starlink_ops}, but already encounters conjunction challenges \cite{esa_conjunction}. Expansions to 42{,}000+ satellites \cite{kuiper, oneweb_mgmt}, and proposed infrastructure concepts at $10^5$--$10^6$ units \cite{oneil_1976, badescu_2006}, create qualitatively different coordination problems where latency, bandwidth, and failure recovery exhibit nonlinear scaling \cite{lynch_distributed}.
+
+To our knowledge, no prior work provides closed-form parametric sizing relationships for coordination architectures across $10^3$--$10^5$ nodes with byte-level traffic accounting under a fixed per-node budget. Swarm robotics studies tens to hundreds of agents \cite{reynolds_1987, brambilla_2013}; constellation management addresses ${\sim}10{,}000$ nodes \cite{wertz_smad}; networking literature treats mega-constellation routing \cite{handley_2018, del_portillo_mega, akyildiz_isl}---but the combination of autonomous coordination, byte-level accounting, and $10^4$--$10^5$ scale is underexplored.
+
+\subsection{Research Questions}
+
+\begin{enumerate}
+    \item[\textbf{RQ1:}] What are the per-cluster scaling properties of hierarchical coordination architectures for autonomous space swarms ($k_c = 50$--$500$ nodes per cluster)?
+    \item[\textbf{RQ2:}] What cluster size and coordinator duty cycle parameters are favorable under the assumed message model?
+    \item[\textbf{RQ3:}] Where does hierarchical protocol overhead fall relative to centralized and mesh baselines, and what coordinator link capacity is required?
+\end{enumerate}
+
+\subsection{Contributions}
+
+This paper derives a two-test feasibility framework (byte budget $+$ airtime schedulability) with closed-form sizing equations. Architecture-specific overhead ($\eta_0 \approx 5.6\%$) is small; command traffic dominates ($>$60\%) and is topology-invariant. A campaign duty factor $d$ parameterizes command frequency. Notation: $\eta = \eta_0 + d \cdot \eta_{\text{cmd}}$ (beyond 20.5\% baseline; Test~B converts to airtime via $1/\gamma$). Table~\ref{tab:bandwidth_scaling} summarizes key metrics:
+
+\begin{table}[t]
+    \centering
+    \caption{Parameter Sensitivity Summary (Analytical, $k_c = 100$, Model~C)}
+    \label{tab:bandwidth_scaling}
+    \footnotesize
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \multicolumn{4}{@{}l}{\emph{A.\ Bandwidth regime ($S_{\text{eph}} = 256$~B)}} \\
+        \textbf{Metric} & \textbf{1~kbps} & \textbf{10~kbps} & \textbf{100~kbps} \\
+        \midrule
+        $\eta$ ($d = 0.10$) & 9\% & 0.9\% & 0.09\% \\
+        $\eta_{\text{total,stress}}$ ($d = 1$) & 67\% & 7.1\% & 0.66\% \\
+        Coord.\ bottleneck?\textsuperscript{c} & Yes (20~kbps) & No & No \\
+        \midrule
+        \multicolumn{4}{@{}l}{\emph{B.\ Message-size sensitivity ($C_{\text{node}} = 1$~kbps, $d = 0.10$)}} \\
+        $S_{\text{eph}}$ (B) & \textbf{$C_{\text{coord,info}}$} & $\eta_{\text{total}}$ & \textbf{Rec.\ PHY} \\
+        \midrule
+        128 & 10.1~kbps & 20\% & 20~kbps \\
+        \textbf{256 (default)} & \textbf{20.3~kbps} & \textbf{30\%} & \textbf{35~kbps} \\
+        512 & 40.6~kbps & 49\% & 70~kbps \\
+        \bottomrule
+        \multicolumn{4}{@{}p{0.85\columnwidth}@{}}{\footnotesize\textsuperscript{c}All feasibility claims use Model~C (CCSDS; $\gamma_{30} = 0.744$; Eq.~\ref{eq:gamma_time}).}
+    \end{tabular}
+\end{table}
+
+\noindent At $\geq$10~kbps both layers are non-binding ($\eta_{\text{total}} < 7.1\%$); TDMA timing binds at 24--33~kbps. Key results: $\eta_0 \approx 5.6\%$; coordinator information rate 20.3~kbps; one retry round recovers 19\% of lost reports when the channel keeps its state for a cycle; inter-cycle P95~$= 4$ cycles.
+
+%% ===========================================================================
+%% SECTION 2: SYSTEM MODEL
+%% ===========================================================================
+\section{System Model}
+
+\subsection{Related Work}
+
+Current constellations ($<$15{,}000 nodes) use centralized ground coordination \cite{starlink_ops, esa_conjunction, oneweb_mgmt}. ISL routing \cite{iridium_arch, handley_2018, del_portillo_mega}, DTN \cite{cerf_dtn, ccsds_bpv7}, and Contact Graph Routing \cite{fraire_cgr} address mega-constellation networking. DVB-RCS2~\cite{dvb_rcs2} provides the closest public standard for demand-assigned TDMA in satellite networks. NASA DSA \cite{nasa_dsa} demonstrates onboard decision-making. Two-state channel models of this kind are used for land mobile satellite links~\cite{lutz_1991, itu_p681}; our loss parameters are not taken from them. Swarm demonstrations span 10--250 units~\cite{brambilla_2013, dorigo_2021}; our hierarchy extends LEACH-style cluster-head rotation~\cite{heinzelman_leach} with ISL constraints and byte-level accounting.
+
+\subsection{Hierarchical Architecture}
+
+The hierarchical model implements a four-level tree structure (Fig.~\ref{fig:architecture}):
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-architecture-diagram.pdf}
+    \caption{Four-level hierarchical architecture: Ground $\to$ Regional (10--100) $\to$ Cluster (10--100) $\to$ Node (50--100).}
+    \label{fig:architecture}
+\end{figure}
+
+\noindent with configurable fan-out at each level. The simulation assumes \emph{static} cluster membership; re-association overhead $<$0.5\% (Supplement~\S F). Each cluster coordinator sends a single 512-byte summary per cycle. The total message count is:
+\begin{equation}
+    M_{\text{total}} = N + \frac{N}{k_c} + \frac{N}{k_c \cdot k_r}
+    \label{eq:hierarchical_messages}
+\end{equation}
+Complexity is $O(N)$. Centralized ground processing scales to ${\sim}10^6$ ($M/D/c$~\cite{wertz_smad}); global-state mesh saturates at ${\sim}1{,}000$ (Supplement~\S G).
+
+\begin{table}[t]
+    \centering
+    \caption{Operating Modes and Link Budget Summary}
+    \label{tab:mode_map}
+    \footnotesize
+    \begin{tabular}{@{}p{1.5cm}ccp{1.8cm}c@{}}
+        \toprule
+        \textbf{Mode} & \textbf{Link} & \textbf{Rate} & \textbf{Coord.} & \textbf{Sizing} \\
+        \midrule
+        Normal & Optical ISL & $\geq$1\,Gbps & Full hierarchy & --- \\
+        \textbf{Coord.\ ch.}\textsuperscript{$\dagger$} & \textbf{S-band ISL} & \textbf{35\,kbps} & \textbf{TDMA ingress} & \textbf{\S\S~III--IV} \\
+        RF-backup & UHF omni & ${\sim}$2.5\,kbps & Beacon-only & --- \\
+        Per-node & (logical) & 1\,kbps & Traffic alloc. & Test~A \\
+        \bottomrule
+        \multicolumn{5}{@{}p{0.88\columnwidth}@{}}{\footnotesize \textsuperscript{$\dagger$}Recommended; minimum 28\,kbps without retries, 33\,kbps with one retry round. The 1\,kbps per-node budget is a \emph{logical allocation within} the coordinator's 35\,kbps TDMA channel.}
+    \end{tabular}
+\end{table}
+
+\subsection{Communication Overhead Definition}
+\label{sec:overhead_definition}
+
+$C_{\text{node}} = 1$~kbps is a traffic policing policy enforced by the TDMA scheduler. S-band ISL link budget (Supplement~\S H): aggregate capacity $>$200~kbps at $k_c = 100$ with ${\sim}50\%$ margin. Results scale inversely with bandwidth ($\eta \propto 1/C_{\text{node}}$; Table~\ref{tab:bandwidth_scaling}A).
+
+\textbf{Canonical overhead decomposition.}
+\begin{itemize}
+    \item \textbf{Baseline telemetry} ($= 20.5\%$): periodic status reports, topology-invariant, excluded from $\eta$. Derivation: $\frac{(k_c - 1) \cdot S_{\text{eph}} \times 8}{k_c \cdot C_{\text{node}} \cdot T_c} = \frac{99 \times 2048}{100 \times 1000 \times 10} = 20.2\%$, rounded to 20.5\% with cluster summary.
+    \item \textbf{Architecture-specific} ($\eta_0 \approx 5.6\%$): heartbeats (5.1\%), summaries (0.4\%), elections ($< 0.1\%$).
+    \item \textbf{Workload-dependent} ($\eta_{\text{cmd}}$): commands (${\sim}41\%$ at stress), alerts ($< 0.1\%$). Gated by $d$.
+\end{itemize}
+\begin{equation}
+    \eta = \eta_0 + d \cdot \eta_{\text{cmd}}, \quad \eta_{\text{total}} = \eta + 20.5\%
+    \label{eq:eta_canonical}
+\end{equation}
+where $\eta_{\text{cmd}} = p_{\text{cmd}} \cdot S_{\text{cmd}} \times 8 / (C_{\text{node}} T_c) = 41\%$ at $p_{\text{cmd}} = 1$. Stress-case ($d = 1$): $\eta_{\text{total}} \approx 67\%$; nominal ($d = 0$): $\eta_{\text{total}} \approx 26\%$.
+
+\textbf{Campaign duty factor.} We model the mission as a two-state process: \emph{campaign active} (fraction $d$ of operational time) and \emph{quiescent} (fraction $1 - d$). During active campaigns, commands are generated Bernoulli per cycle with probability $p_{\text{cmd}}$; during quiescent periods, $p_{\text{cmd}} = 0$. Thus $d$ gates \emph{all} episodic command traffic; the expected command overhead per cycle is $d \cdot p_{\text{cmd}} \cdot S_{\text{cmd}} \times 8 / (C_{\text{node}} T_c)$. $q \in [0,1]$ (unicast fraction) determines stagger. Table~\ref{tab:mission_phase_d} maps representative mission phases to $(d, p_{\text{cmd}})$. The ``$<$1\% of operational time'' stress-case claim follows from $d = 1$ requiring continuous commanding every cycle for all nodes---an upper bound that bounds even simultaneous station-keeping + CA events, which jointly occupy $d \leq 0.06$: station-keeping $\Delta v$ maneuvers occur every ${\sim}$14~days ($d_{\text{SK}} \approx 0.05$, Table~\ref{tab:mission_phase_d}); CA events average ${\sim}$10/year per 100-node cluster~\cite{esa_space_env} ($d_{\text{CA}} \approx 10^{-5}$); combined $d_{\text{SK}} + d_{\text{CA}} < 0.06$.
+
+\begin{table}[t]
+    \centering
+    \caption{Mission-Phase Mapping of Campaign Duty Factor}
+    \label{tab:mission_phase_d}
+    \footnotesize
+    \begin{tabular}{@{}lcccp{2.2cm}@{}}
+        \toprule
+        \textbf{Mission Phase} & $d$ & $p_{\text{cmd}}$ & $\eta_{\text{cmd}}$ & \textbf{Rationale} \\
+        \midrule
+        Quiescent / cruise & 0.0 & --- & 0\% & No commanding \\
+        Station-keeping & 0.05 & 0.009 & 0.4\% & $\Delta v$ every ${\sim}$14\,d \\
+        Collision avoid. & $10^{-5}$ & 1.0 & $\approx$0\% & ${\sim}$10 events/yr \\
+        Reconfig.\ campaign & 0.10 & 1.0 & 4.1\% & Multi-day batch \\
+        Active debris rem. & 0.50 & 0.5 & 10.3\% & Continuous ops \\
+        Stress bound & 1.00 & 1.0 & 41\% & $<$1\% of ops time \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\noindent Recommended default: $d = 0.10$ (reconfiguration campaign). Full derivation: Supplement~\S D.
+
+\subsection{Simulation Framework}
+
+Cycle-aggregated DES: $N$ nodes exchange messages per $T_c = 10$~s cycle.
+Runtime: ${\sim}7$~s at $N = 10^5$ (Intel i7-12700, 32\,GB).
+30 MC replications; 95\% bootstrap CIs (SD~$<\!0.001\%$).
+DES reproduces analytical means ($<\!0.1\%$), serving as an implementation sanity check (Supplement~\S D). A rerun for this version at $N = 1{,}000$ without losses gives $\eta = 5.4\%$, 9.5\% and 46.0\% at $d = 0$, 0.1 and 1.
+
+\textbf{Cross-checks} use two tools: (1)~a slot-level Python model with random losses and retries, repaired in this version (\S\ref{sec:python-check}); (2)~an ns-3 packet-level simulation (\S\ref{sec:ns3-validation}) that shares the input values but no code with the Python model.
+
+\begin{table}[t]
+    \centering
+    \caption{Simulation Parameters}
+    \label{tab:sim_params}
+    \footnotesize
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        \textbf{Parameter} & \textbf{Value} & \textbf{Notes} \\
+        \midrule
+        Status report / Command & 256~B / 512~B & 6-DOF state / task assign. \\
+        Alert / Cluster summary & 128~B / 512~B & Priority / aggregated \\
+        Status rate / CA rate & 0.1 / $10^{-4}$~msg/s & Per node \\
+        Per-node bandwidth & 1~kbps & Coordination channel \\
+        Coord.\ capacity $\mu_c$ & 200~msg/s & 5~ms/msg pipeline \\
+        \midrule
+        GE: $p_G$, $p_B$ & 0.01, 0.90 & Per-packet loss \\
+        GE: $p_{GB}$, $p_{BG}$ & 0.05, 0.50 & Per-cycle transition \\
+        Retransmissions $M_r$ & 1 & 2 do not fit \\
+        \midrule
+        Node failure rate & 2\%/year & Exponential ($\text{MTTF} = 50$~yr) \\
+        MC runs / duration & 30 / 1~year & All configurations \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Gilbert--Elliott Channel as What-If Tool}
+\label{sec:ge_link}
+
+We implement a GE model ($p_G = 0.01$, $p_B = 0.90$, $p_{GB} = 0.05$, $p_{BG} = 0.50$; all assumed). Each member's channel steps once per cycle, whatever happens to its packets. A first transmission is lost with probability $\bar p = \pi_B p_B + \pi_G p_G = 9.1\%$. If the state lasts the whole cycle ($\tau_c \geq T_c$), one retry round raises delivery from 90.9\% to 92.6\%, which recovers 19\% of the lost reports; two rounds reach 93.4\% (27\%). If the state steps again before each round, delivery is 96.2\% and 98.3\%. Versions up to DR gave 98.9\% for the last case, from a model that stepped the channel again only for members that had lost a packet. Missions should measure $\tau_c$ and select the appropriate regime. Reports that stay lost arrive in a later cycle: with $M_r = 1$ the mean wait is 1.7~cycles and P95~$= 4$ at $p_{BG} = 0.50$ (Fig.~\ref{fig:cross_cycle_recovery}). Markov analysis: Supplement~\S C.
+
+%% ===========================================================================
+%% SECTION 3: TWO-TEST FEASIBILITY FRAMEWORK
+%% ===========================================================================
+\section{Two-Test Feasibility Framework}
+\label{sec:feasibility_framework}
+
+\subsection{Formal Definitions}
+
+\textbf{Test~A} (information-layer byte budget): $\eta_{\text{total}} \leq 1$, where $\eta = \eta_0 + d \cdot \eta_{\text{cmd}}$ (information bytes, independent of PHY). This test depends only on message sizes, rates, and the per-node allocation $C_{\text{node}}$.
+
+\textbf{Test~B} (physical-layer TDMA schedulability): $T_{\text{ing}} + T_{\text{ARQ}} + T_{\text{egr}} \leq T_c$ (Eqs.~\ref{eq:ingress_feasibility}--\ref{eq:egress_feasibility}). Slot times depend on $\gamma(R_{\text{PHY}})$, which is computed from physical parameters (Eq.~\ref{eq:gamma_time}).
+
+\textbf{Exactly two tests; all other quantities are derived bounds within Test~B:}
+\begin{itemize}
+    \item \emph{Slot efficiency} $\gamma$: converts information rate to PHY-rate airtime consumption ($T_{\text{slot}} = S \times 8 / (\gamma \cdot R_{\text{PHY}})$). This is a unit conversion \emph{within} Test~B, not a third check.
+    \item \emph{Half-duplex fraction} $\alpha_{\text{RX}} = T_{\text{ing}} / T_c$: a computed output of Test~B, not an input. Algorithm~\ref{alg:feasibility} iterates on $R_{\text{PHY}}$ until Test~B is satisfied.
+    \item \emph{Minimum PHY rate} $R_{\text{PHY,min}}$ (Eq.~\ref{eq:coord_phy}): the rate at which the Test~B inequality is an equality.
+\end{itemize}
+The rate ladder (Table~\ref{tab:rate_ladder}) traces Test~B's computation step by step; each row is a derived quantity, not an independent constraint.
+
+\textbf{Feasibility threshold.} Deadline miss rate $\leq \epsilon$ (Test~B) and $\eta_{\text{total}} \leq 1$ (Test~A), where $\epsilon = 1\%$ is the default. A ``deadline miss'' means the TDMA ingress phase overruns $T_c$ (slot-time overflow), causing the coordinator to miss that cycle's reports entirely.
+
+\emph{Geometric tail.} Under independent per-cycle delivery with success probability $1 - \epsilon$, the probability of \emph{no} update for $m$ consecutive cycles is $P(\text{AoI} > m T_c) = \epsilon^m$. At $\epsilon = 0.01$: $P(\text{AoI} > 2T_c) = 10^{-4}$; $P(\text{AoI} > 3T_c) = 10^{-6}$.
+
+\emph{GE correlation.} Under correlated fading ($\tau_c \geq T_c$), consecutive misses are positively correlated: $P(\text{AoI} > m T_c | \text{Bad}) \approx (1 - p_{BG})^{m-1}$; at $p_{BG} = 0.50$: $P(\text{AoI} > 30\text{~s}|\text{Bad}) \approx 0.25$, recovered via inter-cycle state transitions.
+
+\emph{Sensitivity to $\epsilon$.} With losses and one retry round, 33~kbps meets 1\%, 34~kbps meets 0.1\% and 32~kbps meets 5\% (\S\ref{sec:ns3-validation}). The 1\% default balances safety (AoI tail $< 30$~s at P99.99) with margin (35~kbps provides 18.7\% before retries).
+
+\subsection{Standards-Based Slot Efficiency}
+\label{sec:packet_derivation}
+
+\textbf{Slot-timing models.} \emph{Model~C} (\textbf{primary}, CCSDS Proximity-1 framing): $\gamma_C = 0.761$ at 24~kbps, $0.744$ at 30~kbps, $0.732$ at 35~kbps. \textbf{All feasibility claims use Model~C.} A simplified upper bound (Model~S, $\gamma_S = 0.948$, guard-only overhead; Supplement~\S B) appears only for comparison.
+
+\textbf{Slot efficiency equation.} The standard TDMA slot-time formula (cf.\ DVB-RCS2~\cite{dvb_rcs2}) applied to CCSDS Proximity-1 ISL framing:
+\begin{equation}
+    \gamma = \frac{T_{\text{payload}}}{T_{\text{slot}}} = \frac{T_{\text{payload}}}{T_{\text{payload}} + T_{\text{FEC}} + T_{\text{framing}} + T_{\text{guard}} + T_{\text{acq}}}
+    \label{eq:gamma_time}
+\end{equation}
+where $T_{\text{payload}} = S \times 8 / R_{\text{PHY}}$, $T_{\text{FEC}} = (S \times 8)(1/R_{\text{FEC}} - 1) / R_{\text{PHY}}$, $T_{\text{framing}} = O_{\text{frame}} / (R_{\text{FEC}} \cdot R_{\text{PHY}})$ ($O_{\text{frame}} = 104$~bits: ASM 32\,b + addr 8\,b + ctrl 16\,b + CRC-32 32\,b + HDLC flags 16\,b; framing bits are FEC-encoded per CCSDS practice~\cite{ccsds_prox1}). Guard: $T_{\text{guard}} = 4.7$~ms; acquisition: $T_{\text{acq}} = 5$~ms (cold-start). Applicability: single-packet-per-slot, cold-start acquisition, CCSDS framing. Full $\gamma$ decomposition, timing ledger, and consistency ledger: Supplement~\S B.
+
+\textbf{$\gamma$ lookup for practitioners.} Table~\ref{tab:gamma_lookup} provides computed $\gamma$ values for common parameter combinations, enabling rapid preliminary sizing without evaluating Eq.~\ref{eq:gamma_time} directly. All values assume $S_{\text{eph}} = 256$~B, $R_{\text{FEC}} = 7/8$, single packet per slot.
+
+\begin{table}[t]
+    \centering
+    \caption{$\gamma$ Lookup Table ($S_{\text{eph}} = 256$~B, $R_{\text{FEC}} = 7/8$, Eq.~\ref{eq:gamma_time})}
+    \label{tab:gamma_lookup}
+    \footnotesize
+    \begin{tabular}{@{}lcccp{2.2cm}@{}}
+        \toprule
+        \textbf{Config.} & $\gamma_{24}$ & $\gamma_{30}$ & $\gamma_{35}$ & \textbf{Assumptions} \\
+        \midrule
+        Model~C (\textbf{primary}) & 0.761 & 0.744 & 0.732 & CCSDS, $O{=}104$\,b, $T_g{=}4.7$, $T_a{=}5$\,ms \\
+        Tracking ($T_a{=}0$) & 0.796 & 0.787 & 0.780 & No cold-start \\
+        Conservative & 0.708 & 0.683 & 0.663 & $T_g{=}8$, $T_a{=}10$\,ms \\
+        Optimistic & 0.794 & 0.785 & 0.777 & $T_g{=}2$, $T_a{=}3$\,ms \\
+        \bottomrule
+        \multicolumn{5}{@{}p{0.92\columnwidth}@{}}{\footnotesize $T_{\text{slot}} = \lceil(S{\times}8 + O_{\text{frame}}) / R_{\text{FEC}}\rceil / R_{\text{PHY}} + T_g + T_a$; $\gamma = (S{\times}8/R_{\text{PHY}}) / T_{\text{slot}}$.}
+    \end{tabular}
+\end{table}
+
+\textbf{Quick-check formula.} For a first guess without Algorithm~\ref{alg:feasibility}: $R_{\text{PHY}} \approx k_c \cdot S_{\text{eph}} \times 8 / (0.9\,\gamma T_c)$, which gives 31~kbps at $k_c = 100$, $\gamma = 0.73$. It leaves no room for a full retry round; Eq.~\ref{eq:coord_phy} does.
+
+\subsection{Coordinator Capacity Sizing}
+\label{sec:coordinator_bandwidth}
+
+The binding bottleneck is cluster coordinator ingress: $k_c - 1$ members each send 256~B/cycle, an information rate of 20.3~kbps for $k_c = 100$.
+
+\textbf{Rate definitions and sizing equations.}
+\begin{align}
+    C_{\text{coord,info}} &= \frac{(k_c - 1) \cdot S_{\text{eph}} \times 8}{T_c} \approx 20.3 \text{~kbps} \label{eq:coord_info} \\
+    R_{\text{PHY,min}} &= \frac{(k_c - 1 + X) B_{\text{eph}} + B_{\text{rest}}}{T_c - (k_c - 1 + X)(T_{\text{guard}} + T_{\text{acq}}) - T_{\text{turn}}} \label{eq:coord_phy}
+\end{align}
+
+\noindent Here $B_{\text{eph}} = 2460$~bits is a coded report, $B_{\text{rest}} = 7120$~bits the coded command and heartbeat broadcasts, resync marker and ACKs (Table~\ref{tab:superframe}), $T_{\text{turn}} = 4$~ms, and $X$ the slots kept for one retry round. $X = 0$ gives 27.7~kbps. The number of lost reports is Binomial$(k_c - 1, \bar p)$, with mean 9.0, P95~$= 14$ and P99~$= 16$; $X = 16$ gives \textbf{32.7~kbps} for at most 1\% missed cycles. Around these points each extra millisecond of guard or acquisition time costs 0.31~kbps without and 0.42~kbps with the retry round.
+
+\emph{Correction.} Up to version DR this equation read $C_{\text{coord,info}} / (\gamma \alpha_{\text{RX}})$ and gave 29.9~kbps. Since $\gamma \alpha_{\text{RX}} R_{\text{PHY}} = C_{\text{coord,info}}$ by definition, that expression returns whatever rate is put in. The 29.9~kbps was the 30~kbps at which $\gamma$ was taken, not a minimum.
+
+Raw capacity for the reports alone:
+\begin{equation}
+    C_{\text{TDMA}} = \frac{(k_c - 1) \times S_{\text{eph}} \times 8}{T_c \times \gamma} \approx 26.6 \text{~kbps}~(\gamma_{C,24} = 0.761)
+    \label{eq:tdma_capacity}
+\end{equation}
+
+\begin{table}[t]
+    \centering
+    \caption{Rate Ladder: Information Rate $\to$ PHY Rate $\to$ Recommendation ($k_c = 100$, Model~C)}
+    \label{tab:rate_ladder}
+    \footnotesize
+    \begin{tabular}{@{}p{2.6cm}cc@{}}
+        \toprule
+        \textbf{Step} & \textbf{Value} & \textbf{Basis} \\
+        \midrule
+        1.~Information rate & 20.3~kbps & Eq.~\ref{eq:coord_info} \\
+        2.~Slot expansion ($1/\gamma_{30}$) & 27.2~kbps & $20.3 / 0.744$ \\
+        3.~Minimum, no retries & 27.7~kbps & Eq.~\ref{eq:coord_phy}, $X = 0$ \\
+        4.~Minimum, one retry round & 32.7~kbps & $X = 16$; ns-3: 33~kbps \\
+        5.~\textbf{Recommended PHY} & \textbf{35~kbps} & Margin $1{,}874$~ms; retries take 1{,}280 \\
+        \bottomrule
+        \multicolumn{3}{@{}p{0.88\columnwidth}@{}}{\footnotesize At 30~kbps the margin is 680~ms, enough without retries only. At 24~kbps ingress alone exceeds $T_c$.}
+    \end{tabular}
+\end{table}
+
+\textbf{Recommended design point: 35~kbps.} The cycle has 18.7\% margin before retries and 5.9\% after the 16 retry slots of the 1\% criterion. Fig.~\ref{fig:margin_sensitivity} shows the minimum rate \emph{without} retries vs.\ acquisition and guard assumptions; \S\ref{sec:slow-acquisition} gives the limits with one retry round.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-margin-sensitivity.pdf}
+    \caption{Minimum PHY rate without retries vs.\ $T_{\text{acq}}$ and $T_{\text{guard}}$ ($k_c = 100$, Model~C). Star: CCSDS default (${\sim}28$~kbps). Diamond: conservative (${\sim}31$~kbps).}
+    \label{fig:margin_sensitivity}
+\end{figure}
+
+\subsection{TDMA Superframe Structure}
+
+\textbf{Frame-time feasibility.}
+\begin{align}
+    \text{Ingress:} \quad (k_c - 1) \cdot T_{\text{slot}} \cdot (1 + \bar{M}_r) &\leq T_c \cdot \alpha_{\text{RX}} \label{eq:ingress_feasibility} \\
+    \text{Egress:} \quad T_{\text{cmd}} + T_{\text{hb}} + T_{\text{sync}} &\leq T_c \cdot (1 - \alpha_{\text{RX}}) \label{eq:egress_feasibility}
+\end{align}
+
+\begin{table}[t]
+    \centering
+    \caption{TDMA Superframe Time Budget ($k_c = 100$, 30~kbps, Model~C)}
+    \label{tab:superframe}
+    \begin{tabular}{@{}lrc@{}}
+        \toprule
+        \textbf{Component} & \textbf{Duration (ms)} & \textbf{Dir.} \\
+        \midrule
+        Member report slots ($99 \times 91.7$~ms) & 9{,}078 & RX \\
+        Sync beacon + command + heartbeat & 184 & TX \\
+        TX/RX turnaround ($\times$2) & 4 & --- \\
+        Re-sync preamble (32-bit ASM) & 1 & RX \\
+        ACK mini-slots ($99 \times 16$~bits) & 53 & RX \\
+        \midrule
+        \textbf{Total allocated} & \textbf{9{,}320} & \\
+        \textbf{Unallocated margin} & \textbf{680} & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Schedulability vs.\ byte budget.} Under broadcast commands, egress fits one cycle. Under per-node unicast:
+\begin{equation}
+    L_{\text{cmd}} = \left\lceil \frac{k_c \cdot T_{\text{cmd}}}{T_c \cdot (1 - \alpha_{\text{RX}})} \right\rceil = 19
+    \label{eq:unicast_stagger}
+\end{equation}
+At 30~kbps, with $T_{\text{cmd}} = 169.7$~ms including guard and acquisition, this is 19 cycles. Generalized ($+1$ accounts for the coordinator's own egress broadcast slot, which occupies the same egress phase):
+\begin{equation}
+    L_{\text{cmd}}(q) = \left\lceil \frac{(1 + \lceil q \cdot k_c \rceil) \cdot T_{\text{cmd}}}{T_c \cdot (1 - \alpha_{\text{RX}})} \right\rceil
+    \label{eq:unicast_stagger_q}
+\end{equation}
+
+\textbf{Fleet-level channel reuse.} With $F$ orthogonal channels and spatial reuse $R$:
+\begin{equation}
+    T_c^{\text{fleet}} = G \cdot T_c, \quad G = \lceil f_{\text{RF}} N / (k_c F R) \rceil
+    \label{eq:fleet_reuse}
+\end{equation}
+where $f_{\text{RF}}$ is the fraction of clusters requiring simultaneous RF coordination. Non-binding ($G = 1$) at $f_{\text{RF}} \leq 1.2\%$ ($F = 4$, $R = 7$, $k_c = 100$, $N = 10^5$). \textbf{Break-even analysis:} the fleet-level constraint becomes binding ($G \geq 2$) when $R < R_{\min} = \lceil f_{\text{RF}} N / (k_c F) \rceil$. At $N = 10^5$, $F = 4$ and $f_{\text{RF}} = 1.2\%$: $R_{\min} = 3$; $R_{\min} = 1$ if $N \leq 33{,}000$. With 10\% of clusters on RF at once, $R_{\min} = 25$. For directional S-band patch antennas (half-power beamwidth ${\sim}60$\textdegree), a hexagonal reuse pattern with $R \geq 4$ is geometrically achievable; omnidirectional antennas require frequency planning ($F \geq 7$) or $R \geq 3$ from orbital separation. $R = 7$ remains provisional; fleet-level feasibility is conditional on this validation. Table~\ref{tab:fleet_reuse_sensitivity} evaluates Eq.~\ref{eq:fleet_reuse}; up to version DR its rows did not follow from the equation for any single $f_{\text{RF}}$.
+
+\begin{table}[t]
+    \centering
+    \caption{Fleet-Level Reuse Sensitivity ($N = 10^5$, $F = 4$, $k_c = 100$)}
+    \label{tab:fleet_reuse_sensitivity}
+    \footnotesize
+    \begin{tabular}{@{}cccl@{}}
+        \toprule
+         & \multicolumn{2}{c}{$T_c^{\text{fleet}} = G\,T_c$} & \\
+        $R$ & $f_{\text{RF}} = 1.2\%$ & $f_{\text{RF}} = 10\%$ & Antenna requirement \\
+        \midrule
+        1 & 30~s & 250~s & Omni, no freq.\ plan \\
+        3 & 10~s & 90~s & Omni + freq.\ plan \\
+        5 & 10~s & 50~s & Moderate directional \\
+        7 & 10~s & 40~s & S-band patch ($60$\textdegree) \\
+        12 & 10~s & 30~s & High-gain directional \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Distributed planning.} For Raft consensus~\cite{ongaro_raft}, where $N_R$ is the number of Raft log-replication rounds per decision:
+\begin{equation}
+    \eta_{\text{consensus}} = \frac{N_R \cdot (\lfloor k_c/2 \rfloor + 1) \cdot S_{\text{raft}} \times 8}{C_{\text{node}} \cdot T_c} \cdot f_{\text{decision}}
+    \label{eq:eta_consensus}
+\end{equation}
+where $f_{\text{decision}} \in [0,1]$ is the fraction of cycles requiring a consensus decision. Versions up to DR gave 2.8\% at $N_R = 2$, $f_{\text{decision}} = 1$. The equation as printed gives that only for a message of 0.34~bytes, so the number is withdrawn and the equation needs review.
+
+\subsection{Sizing Procedure}
+
+Algorithm~\ref{alg:feasibility} synthesizes the two-test framework. The algorithm iterates on $R_{\text{PHY}}$: each candidate rate determines $\gamma$, $T_{\text{slot}}$, $T_{\text{ing}}$, and hence $\alpha_{\text{RX}}$. Convergence is guaranteed because $T_{\text{ing}} \propto 1/R_{\text{PHY}}$ is monotonically decreasing. Worked example: Supplement~\S M.
+
+\begin{algorithm}[t]
+\caption{Coordination Feasibility Test}
+\label{alg:feasibility}
+\begin{algorithmic}[1]
+\REQUIRE $k_c$, $S_{\text{eph}}$, $T_c$, $C_{\text{node}}$, $p_{\text{cmd}}$, $S_{\text{cmd}}$, $d$, $R_{\text{PHY}}$, $M_r$, FEC/framing params
+\ENSURE Feasibility status, minimum $R_{\text{PHY}}$, stagger $L_{\text{cmd}}$
+\STATE $\gamma \leftarrow \gamma(R_{\text{PHY}})$ via Eq.~(\ref{eq:gamma_time})
+\STATE $\eta_{\text{baseline}} \leftarrow 0.205$
+\STATE \textbf{Test~A:}~$\eta_{\text{total}} \leftarrow \eta_0 + d \cdot p_{\text{cmd}} S_{\text{cmd}} \times 8 / (C_{\text{node}} T_c) + \eta_{\text{baseline}}$
+\STATE \textbf{Test~B:}~$T_{\text{slot}} \leftarrow (S_{\text{eph}} \times 8 + O_{\text{frame}}) / (R_{\text{FEC}} R_{\text{PHY}}) + T_{\text{guard}} + T_{\text{acq}}$
+\STATE $T_{\text{ing}} \leftarrow (k_c - 1) T_{\text{slot}}$;~~$T_{\text{egr}} \leftarrow$ all other rows of Table~\ref{tab:superframe}
+\STATE $\alpha_{\text{RX}} \leftarrow T_{\text{ing}} / T_c$
+\IF{$T_{\text{ing}} + T_{\text{egr}} > T_c$}
+    \STATE Increase $R_{\text{PHY}}$; repeat from line~1
+\ENDIF
+\STATE margin $\leftarrow T_c - T_{\text{ing}} - T_{\text{egr}}$
+\STATE \textbf{Test~B (ARQ):} $X \leftarrow$ $(1-\epsilon)$ quantile of Binomial$(k_c{-}1, \bar p)$
+\STATE $T_{\text{ARQ}} \leftarrow X \cdot T_{\text{slot}}$ \COMMENT{one round; more rounds: simulate}
+\IF{$M_r > 0$ \AND $T_{\text{ing}} + T_{\text{ARQ}} + T_{\text{egr}} \leq T_c$}
+    \STATE margin $\leftarrow T_c - T_{\text{ing}} - T_{\text{ARQ}} - T_{\text{egr}}$
+\ELSIF{$M_r > 0$}
+    \STATE Fallback to inter-cycle recovery
+\ENDIF
+\STATE $L_{\text{cmd}} \leftarrow \lceil k_c T_{\text{cmd}} / (T_c - T_{\text{ing}}) \rceil$
+\IF{margin $< 0.10 \cdot T_c$}
+    \STATE \textbf{Warning:} margin below 10\%
+\ENDIF
+\RETURN $R_{\text{PHY}}$, $\gamma$, $\alpha_{\text{RX}}$, margin, $L_{\text{cmd}}$
+\end{algorithmic}
+\end{algorithm}
+
+%% ===========================================================================
+%% SECTION 4: RESULTS
+%% ===========================================================================
+\section{Results}
+
+\textbf{Instantiation parameters.} All numeric results are conditioned on Table~\ref{tab:sim_params}. The sizing equations accept arbitrary parameters; practitioners substitute deployment-specific values.
+
+\subsection{Coordinator Sizing and Sensitivity}
+
+At $k_c = 100$: $C_{\text{coord,info}} = 20.3$~kbps; $R_{\text{PHY,min}} = 27.7$~kbps without retries and 32.7~kbps with one round (Table~\ref{tab:rate_ladder}). With one round, $k_c = 50$ needs 16.1~kbps, 200 needs 73~kbps and 500 needs 305~kbps: per member the need grows, because the fixed 9.7~ms per slot takes a larger share of the cycle. Phase-staggered scheduling ($\phi_j = (j / n_{\text{clusters}}) \times T_c$) ensures zero drops at $\geq$25~kbps.
+
+\textbf{ARQ viability.} With $\pi_B = 0.091$ and losses in both states, 9.0 members fail on average, 14 at P95 and 16 at P99. At 30~kbps the P95 needs $14 \times 91.7 = 1{,}284$~ms and 680~ms are free (infeasible); at 35~kbps the P99 needs $16 \times 80.0 = 1{,}280$~ms and 1,874~ms are free (feasible).
+
+\subsection{Packet-Level Check in ns-3}
+\label{sec:ns3-validation}
+
+We ran one cluster in ns-3~3.46.1~\cite{ns3} with real frames on links. Each of the 99 members has a \texttt{PointToPointNetDevice} link to the coordinator, with the delay of a random place within 500~km. The link serializes the coded frame (Model~C, whole bytes). The coordinator has one receiver, so frames that overlap there are lost. Losses follow a Gilbert--Elliott error model on each uplink, stepped once per cycle. Members that were lost send again in new slots after the last regular slot. All times are read from frame arrivals.
+
+\textbf{What this can and cannot show.} The simulation takes frame sizes, code rate, guard time, acquisition time and loss probabilities from this paper. It tests whether the timing equations add up once frames, distances, clock errors and random losses are explicit. It does not test the input values, and members learn at no cost that they must retry.
+
+\textbf{Slot efficiency.} Over 20--50~kbps (1{,}000 cycles per rate), $\gamma$ is 0.14--0.15\% below Eq.~\ref{eq:gamma_time} with a fixed 5~ms acquisition; the cause is rounding to whole bytes and the last frame's delay. With lognormal acquisition (median 5~ms, $\sigma = 0.3$) on a fixed slot grid the gap is 0.23\%, and 0.08\% of frames collide because a slow acquisition runs into the next slot. Without a grid, where each slot starts when the previous one ends, the gap is 0.7--1.4\% (Fig.~\ref{fig:ns3-validation}(a)).
+
+\textbf{Feasibility.} With losses and one retry round, 24~kbps misses every cycle and 35~kbps misses none in 5{,}000 (95\% upper bound 0.06\%). At 30~kbps, 68\% of cycles miss: seven spare slots remain and nine members fail on average. The miss rate first falls below 1\% at 33~kbps (0.24\%). A binomial count of losses against spare slots gives the same curve (Fig.~\ref{fig:ns3-validation}(b)). With two retry rounds, 35~kbps misses 8.9\% and 40~kbps none in 5{,}000.
+
+\textbf{Value of a retry.} One retry round raises delivery from 90.9\% to 92.6\% when the channel state lasts a whole cycle, and to 96.3\% when it changes before the retry. It costs the same time in both cases. Two rounds with a changing channel deliver 98.3\% but still miss 1.3\% of cycles at 35~kbps.
+
+\textbf{Slow acquisition.}\label{sec:slow-acquisition} Table~\ref{tab:slow_acq} gives the runs with one retry round and a longer acquisition time. At 35~kbps the 1\% criterion fails just above 10~ms. In closed form, guard plus acquisition time may take at most 14.9~ms per slot at 35~kbps and 23.9~ms at 40~kbps (28.6 and 37.7~ms without retries). Versions up to DR stated 19~ms acquisition as the limit at 35~kbps.
+
+\begin{table}[t]
+    \centering
+    \caption{Cycles That Miss the Deadline (\%) vs.\ Acquisition Time, One Retry Round, $T_{\text{guard}} = 4.7$~ms, 5{,}000 Cycles Each}
+    \label{tab:slow_acq}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}lrrrrrrr@{}}
+        \toprule
+        $T_{\text{acq}}$ (ms) & 5 & 9 & 10 & 10.5 & 12 & 15 & 19 \\
+        \midrule
+        35~kbps, ns-3 & 0.00 & 0.24 & 0.84 & 1.64 & 6.1 & 41 & 90 \\
+        35~kbps, binomial & 0.00 & 0.34 & 0.78 & 1.68 & 6.4 & 41 & 90 \\
+        40~kbps, ns-3 & 0.00 & --- & 0.00 & --- & --- & 0.00 & 0.84 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Repaired Python model.}\label{sec:python-check} The slot-level Python models used up to version DR stepped a member's channel an extra time only after a loss. Bad channels then recovered more often than the transition rates allow, and one retry round at 30~kbps missed 37\% of cycles. With every channel stepping alike it misses 69\% (ns-3: 68\%). Over the 50 settings of rate, retry rounds and channel that both cover, the shares of missed cycles differ by at most 2.3 percentage points, except at 31~kbps (19\% against 28\%), where rounding to whole bytes costs ns-3 one of 11 spare slots. Delivery agrees within 0.1 points, also with the exact Markov value. The two share all input values, the channel model, free knowledge of who must retry, and the order of phases, so agreement says nothing about those.
+
+\textbf{Correction.} Versions up to DQ reported $\gamma$ 3--8\% below the formula, a decomposition of that gap, and 12\% misses at 30~kbps. No simulator output exists for the first two, and no program in the archive gives the third. They are withdrawn.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-ns3-packet-level.pdf}
+    \caption{Packet-level ns-3 runs, Model~C. (a)~Slot efficiency relative to Eq.~\ref{eq:gamma_time}. (b)~Share of cycles that miss the deadline with Gilbert--Elliott losses; line: binomial count for one retry round.}
+    \label{fig:ns3-validation}
+\end{figure}
+
+\subsection{Alternative Slot Structures}
+\label{sec:alternative-designs}
+
+Table~\ref{tab:slot-structures} compares the cold-start slot with three alternatives, all inside the cycle of Table~\ref{tab:superframe}.
+
+\begin{table}[t]
+\centering
+\caption{TDMA slot structure comparison ($k_c{=}100$, $S_{\mathrm{eph}}{=}256$\,B, $R_{\mathrm{FEC}}{=}7/8$). $R_{\min}$ from Eq.~\ref{eq:coord_phy} with $X = 0$ and with one retry round at 1\% missed cycles. Computed, not simulated, except as noted.}
+\label{tab:slot-structures}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{$R_{\min}$ (kbps)} & Margin \\
+Structure & $\gamma_{30}$ & $\gamma_{35}$ & no retry & 1 round & @35 \\
+\midrule
+Cold-start (baseline) & 0.744 & 0.732 & 27.7 & 32.7 & 18.7\% \\
+Multi-packet (3/slot)\textsuperscript{a} & 0.798 & 0.792 & 26.0 & 33.2 & 24.8\% \\
+Tracking ($T_{\mathrm{acq}}{=}0$)\textsuperscript{b} & 0.787 & 0.780 & 26.3 & 30.7 & 23.7\% \\
+Bitmap ACK\textsuperscript{c} & 0.744 & 0.732 & 27.6 & 32.5 & 19.0\% \\
+\bottomrule
+\multicolumn{6}{@{}p{0.92\columnwidth}@{}}{\footnotesize Margin before retries. \textsuperscript{a}One transmitter must send all three, so each member reports in one cycle of three and a report is up to 30~s old. A lost packet repeats the whole burst. \textsuperscript{b}ns-3 with losses: 0.24\% missed cycles at 31~kbps. \textsuperscript{c}One 13-byte broadcast replaces the ACK mini-slots.}
+\end{tabular}
+\end{table}
+
+All four fit at 35~kbps with one retry round. Cold start is not always the worst case: with retries the three-packet burst needs slightly more, because a loss repeats three packets.
+
+\textbf{Correction.} Up to version DR this table gave tracking as 0.773/0.761, the value when one slot in three still pays for acquisition, while Table~\ref{tab:gamma_lookup} gave the values for $T_{\mathrm{acq}} = 0$. Multi-packet stood at 0.803/0.793, which no program gives. The four minimum rates (29.9, 24.8, 25.7, 27.1~kbps) came from different definitions, and the gain of the bitmap ACK was overstated: it is 0.1~kbps, not 2.8.
+
+\subsection{Joint Parameter Interaction}
+
+Table~\ref{tab:tdma_joint_interaction} gives deadline misses from the repaired Python model and ns-3 (5{,}000 cycles each). A column for exception reporting is gone: its runs were the same as those with $M_r = 0$.
+
+\begin{table}[t]
+    \centering
+    \caption{ARQ$\times$TDMA Coupling: Deadline Miss Rate (\%, Model~C, GE Losses)}
+    \label{tab:tdma_joint_interaction}
+    \footnotesize
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        \textbf{PHY Rate} & \textbf{No loss} & \textbf{$M_r\!=\!0$} & \textbf{$M_r\!=\!1$} & \textbf{$M_r\!=\!2$} \\
+        \midrule
+        24~kbps & 100 & 100 & 100 / 100 & 100 / 100 \\
+        30~kbps & 0 & 0 & 69 / 68 & 97 / 96 \\
+        32~kbps & 0 & 0 & 3.5 / 3.2 & 61 / 61 \\
+        \textbf{35~kbps} & \textbf{0} & \textbf{0} & \textbf{0 / 0} & 9.0 / 8.9 \\
+        40~kbps & 0 & 0 & 0 / 0 & 0 / 0 \\
+        \bottomrule
+        \multicolumn{5}{@{}p{0.92\columnwidth}@{}}{\footnotesize Python / ns-3; channel state lasts a whole cycle. No loss and $M_r = 0$ take the same airtime.}
+    \end{tabular}
+\end{table}
+
+\subsection{Workload Design Envelope}
+
+Three profiles bound the design envelope (Table~\ref{tab:schedulability}).
+
+\begin{table}[t]
+    \centering
+    \caption{Feasibility Summary: Workload Profiles and Campaign Duty Factor ($k_c = 100$, 30~kbps Model~C, No Retries)}
+    \label{tab:schedulability}
+    \footnotesize
+    \begin{tabular}{@{}lrrcr@{}}
+        \toprule
+        \textbf{Profile / $d$} & \textbf{$\eta$} & \textbf{$\eta_{\text{total}}$} & \textbf{1-Cyc?} & \textbf{Cycles} \\
+        \midrule
+        \multicolumn{5}{@{}l}{\emph{Workload profiles ($d = 1$)}} \\
+        \;\;Nominal & 5\% & 26\% & \checkmark & 1 \\
+        \;\;Event & 6\% & 27\% & \checkmark & 1 \\
+        \;\;Full-load (bcast) & 46\% & 67\% & \checkmark & 1 \\
+        \;\;Full-load (unicast) & 46\% & 67\% & stagger & 19 \\
+        \midrule
+        \multicolumn{5}{@{}l}{\emph{Campaign duty factor}} \\
+        \;\;$d = 0.01$ (routine) & 5.4\% & 25.9\% & \checkmark & 1 \\
+        \;\;$d = 0.10$ (reconfig) & 9.1\% & 29.6\% & \checkmark & 1 \\
+        \;\;$d = 0.50$ (campaign) & 25.5\% & 46.0\% & \checkmark & 1 \\
+        \;\;$d = 1.00$ (bound) & 46.0\% & 66.5\% & \checkmark & 1 \\
+        \bottomrule
+        \multicolumn{5}{@{}p{0.92\columnwidth}@{}}{\footnotesize $L_{\text{cmd}} = 19$ cycles at 30~kbps (Eq.~\ref{eq:unicast_stagger}). Full-load: $<$1\% of operational time. Safety: broadcast CA $= 1$~cycle (10~s).}
+    \end{tabular}
+\end{table}
+
+\subsection{GE Sensitivity}
+
+Fig.~\ref{fig:cross_cycle_recovery} shows P95 recovery vs.\ $p_{BG}$ for $p_B \in \{0.70, 0.90, 0.95\}$ and one retry round. At $p_{BG} = 0.50$: P95 $= 3$--$4$ cycles; at $p_{BG} = 0.10$: 4, 10 and 15 cycles. Long bad states also need more retry slots: at $p_{BG} = 0.20$ the minimum rate with one round is 36.5~kbps and at 0.10 it is 40.7~kbps, so 35~kbps is then too low. ns-3 was not run for these channels.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig-cross-cycle-recovery-ds.pdf}
+    \caption{Inter-cycle recovery under GE correlated loss, $M_r = 1$; exact Markov chain and event simulation ($N = 1{,}000$, 3 runs). (a)~CDF at default GE parameters. (b)~P95 recovery vs.\ $p_{BG}$ for $p_B \in \{0.70, 0.90, 0.95\}$.}
+    \label{fig:cross_cycle_recovery}
+\end{figure}
+
+\textbf{Coordination quality.} AoI~\cite{kaul_aoi, yates_aoi}: mean $\approx T_c/2 = 5$~s. Under exception reporting (assuming geometric inter-report times, i.e., independent per-cycle reporting decisions):
+\begin{equation}
+    \text{AoI}_{\text{P99}} = T_c \cdot \left\lceil \frac{\ln(0.01)}{\ln(1 - p_{\text{exc}})} \right\rceil
+    \label{eq:aoi_analytic}
+\end{equation}
+At $p_{\text{exc}} = 0.10$: P99 $= 440$~s (sampling-limited, not network-induced; DES confirmation in Supplement~\S D).
+
+%% ===========================================================================
+%% SECTION 5: DISCUSSION
+%% ===========================================================================
+\section{Discussion}
+
+\paragraph{Cross-standard consistency}
+DVB-RCS2 (ETSI EN 301 545-2~\cite{dvb_rcs2}) return-link TDMA reports $\gamma \approx 0.70$--$0.75$ for short bursts and $0.80$--$0.85$ for long bursts under Turbo FEC with 5\,ms guard. Our $\gamma = 0.73$--$0.76$ at 24--35\,kbps falls within the short-burst range, providing cross-standard consistency despite different framing (CCSDS vs.\ DVB) and FEC (LDPC vs.\ Turbo) choices.
+
+\paragraph{Channel-model grounding}
+The GE parameters are assumptions. Versions up to DR tied them to a moderate-shadowing case at ${\sim}40$\textdegree{} elevation in Lutz et al.~\cite{lutz_1991}. We could not trace the mapping to that paper, and withdraw it. No loss measurements for this kind of link are known to us.
+
+\paragraph{What the ns-3 runs add}
+They confirm the slot arithmetic to within 1.4\% and the choice of 35~kbps for one retry round. They also show that 30~kbps is not a usable minimum once losses are retried, and that a second retry round needs a faster link. They show how thin the margin is: 5~ms more acquisition time than assumed uses it up. They say nothing about real acquisition times or real link losses.
+
+\paragraph{Spatial reuse sensitivity}
+Table~\ref{tab:fleet_reuse_sensitivity} shows the sensitivity of fleet-level TDMA to the spatial reuse factor $R$. With at most 1.2\% of clusters on RF at the same time ($F{=}4$, $N{=}10^5$), $R \geq 3$ keeps the 10~s cycle and $R{=}1$ gives 30~s. With 10\% on RF, even $R{=}12$ gives 30~s. The share of clusters that need RF at once therefore matters as much as $R$. An RF interference simulation is needed to determine $R$ for specific orbital shells.
+
+\paragraph{Validation roadmap}
+External validation requires: (1)~ISL channel measurements ($p_{BG}$, $\tau_c$); (2)~hardware $\gamma$ measurement; (3)~multi-cluster RF simulation for spatial reuse. The ns-3 runs check the arithmetic only; items 1--3 require measurements.
+
+\textbf{Falsification conditions.} The 35~kbps recommendation, with one retry round and 1\% missed cycles, fails if: (i)~acquisition time exceeds 10~ms at $T_{\text{guard}} = 4.7$~ms (40~kbps then holds up to 19~ms); (ii)~half-duplex turnaround exceeds 7~ms. COTS S-band radios range 2--50~ms; at 20~ms the guard time is 22.7~ms, $\gamma_{35}$ falls to 0.60, one retry round no longer fits, and 43~kbps is needed; (iii)~further PHY/MAC overhead lowers $\gamma_{35}$ by more than 0.04; (iv)~bad channel states last longer than about 3 cycles on average ($p_{BG} < 0.3$); or (v)~spatial reuse and the share of clusters on RF make fleet-level TDMA binding. A milder channel relaxes the rate: $p_B = 0.5$ gives 31.1~kbps. Versions up to DR gave 19~ms, 10~ms and 0.10 for (i)--(iii); those limits left out the retry round, and the $\gamma \approx 0.68$ quoted for (ii) was wrong.
+
+\paragraph{Limitations}
+\begin{itemize}
+    \item \textbf{Physical-layer abstraction.} MAC contention, Doppler, and Earth-occlusion are not modeled. Correlated failures are future work.
+    \item \textbf{Fleet-level scaling.} All sizing is per-cluster ($k_c = 50$--$500$). $R = 7$ spatial reuse is provisional; multi-interferer RF simulation needed for specific orbital shells.
+    \item \textbf{Dynamic topology.} J2 re-association adds $<$0.5\% overhead for co-planar formations (Supplement~\S F); cross-plane configurations need evaluation.
+    \item \textbf{Deterministic bounds.} Network calculus~\cite{leboudec_netcalc} could provide worst-case delay guarantees complementary to the mean-value approach used here; this extension is left for future work.
+\end{itemize}
+
+%% ===========================================================================
+%% SECTION 6: CONCLUSION
+%% ===========================================================================
+\section{Conclusion}
+
+The two-test framework reduces per-cluster coordination sizing to a byte budget (Test~A) and a TDMA schedulability check (Test~B). A 35~kbps S-band burst channel sustains a 100-node cluster with one retry round, for the assumed 5~ms acquisition and 4.7~ms guard time. The margin is 18.7\% before retries and 5.9\% after them, and it is gone at 10~ms acquisition. All four slot structures fit at this rate. Routine overhead stays below 10\%; the stress bound is 46\%. Packet-level ns-3 runs with the same input values agree on this design point for one retry round, and put the lowest rate that meets the 1\% threshold at 33~kbps. The channel coherence regime determines how much a retry gains; Fig.~\ref{fig:cross_cycle_recovery}(b) provides design curves for arbitrary burstiness. Algorithm~\ref{alg:feasibility} summarizes the sizing procedure. All results are per-cluster; fleet-level scaling awaits spatial reuse validation.
+
+\section*{Data Availability}
+
+Every number of this version that comes from a model is traced in \texttt{claims.md} beside the manuscript. Source code, ns-3 scenarios, configuration, MC datasets, TDMA simulators, and link budget calculator are at \url{https://github.com/thijs-hakkenberg/dyson-research} (ns-3 runs: \texttt{publications/data/ns3-tdma}). Parameters: Table~\ref{tab:sim_params}. Environment: Python 3.12, NumPy~2.x, SciPy~1.x, Matplotlib~3.x; ns-3 3.46.1.
+
+\section*{Acknowledgment}
+
+An AI-assisted ideation exercise (Claude~4.6, Gemini~3~Pro, GPT-5.2; see \cite{dyson_multimodel}) motivated aspects of the coordinator architecture. The ns-3 scenario, its analysis, the repair of the Python models and the text of versions DR and DS were written and run with Claude Opus~5.6 (Anthropic). AI models also wrote the reviews in the archive.
+
+\begin{thebibliography}{00}
+
+\bibitem{starlink_ops}
+SpaceX, ``Application for modification of authorization for the SpaceX Gen2 NGSO satellite system,'' FCC Filing SAT-MOD-20230320-00028, Mar.\ 2023.
+
+\bibitem{esa_conjunction}
+T.~Flohrer, H.~Krag, and S.~Lemmens, ``Assessment of the current conjunction event prediction performance,'' in \emph{Proc. 7th European Conf. Space Debris}, Darmstadt, Germany, 2017, pp.~1--8.
+
+\bibitem{kuiper}
+Amazon, ``Project Kuiper: An overview,'' 2023. [Online]. Available: \url{https://www.aboutamazon.com/what-we-do/devices-services/project-kuiper}
+
+\bibitem{oneweb_mgmt}
+C.~McLaughlin, ``OneWeb constellation management approach,'' in \emph{Proc. 35th Space Symposium}, Colorado Springs, CO, 2019.
+
+\bibitem{oneil_1976}
+G.~K.~O'Neill, \emph{The High Frontier: Human Colonies in Space}.\hskip 1em plus 0.5em minus 0.4em New York, NY, USA: Morrow, 1976.
+
+\bibitem{badescu_2006}
+V.~Badescu and R.~B.~Cathcart, Eds., \emph{Macro-Engineering: A Challenge for the Future}.\hskip 1em plus 0.5em minus 0.4em Springer, 2006.
+
+\bibitem{lynch_distributed}
+N.~A.~Lynch, \emph{Distributed Algorithms}.\hskip 1em plus 0.5em minus 0.4em San Francisco, CA, USA: Morgan Kaufmann, 1996.
+
+\bibitem{brambilla_2013}
+M.~Brambilla, E.~Ferrante, M.~Birattari, and M.~Dorigo, ``Swarm robotics: A review from the swarm engineering perspective,'' \emph{Swarm Intell.}, vol.~7, no.~1, pp.~1--41, Mar.~2013.
+
+\bibitem{wertz_smad}
+J.~R.~Wertz, D.~F.~Everett, and J.~J.~Puschell, Eds., \emph{Space Mission Engineering: The New SMAD}.\hskip 1em plus 0.5em minus 0.4em Hawthorne, CA, USA: Microcosm Press, 2011.
+
+\bibitem{reynolds_1987}
+C.~W.~Reynolds, ``Flocks, herds, and schools: A distributed behavioral model,'' in \emph{Proc. SIGGRAPH}, 1987, pp.~25--34.
+
+\bibitem{dorigo_2021}
+M.~Dorigo, G.~Theraulaz, and V.~Trianni, ``Swarm robotics: Past, present, and future,'' \emph{Proc. IEEE}, vol.~109, no.~7, pp.~1152--1165, Jul.~2021.
+
+\bibitem{iridium_arch}
+K.~Maine, C.~Devieux, and P.~Swan, ``Overview of IRIDIUM satellite network,'' in \emph{Proc. WESCON}, 1995, pp.~483--490.
+
+\bibitem{kleinrock_queueing}
+L.~Kleinrock, \emph{Queueing Systems, Vol.~I: Theory}.\hskip 1em plus 0.5em minus 0.4em New York, NY, USA: Wiley, 1975.
+
+\bibitem{dyson_multimodel}
+Project Dyson Research Team, ``Multi-model AI deliberation for engineering design exploration,'' Project Dyson, Tech.\ Rep. (not peer-reviewed), 2025. [Online]. Available: \url{https://projectdyson.org/publications}
+
+\bibitem{ongaro_raft}
+D.~Ongaro and J.~Ousterhout, ``In search of an understandable consensus algorithm,'' in \emph{Proc. USENIX ATC}, 2014, pp.~305--319.
+
+\bibitem{ccsds_prox1}
+CCSDS, ``211.0-B-6: Proximity-1 space link protocol---data link layer,'' Blue Book, Sep.~2013.
+
+\bibitem{handley_2018}
+M.~Handley, ``Delay is not an option: Low latency routing in space,'' in \emph{Proc. HotNets}, 2018, pp.~85--91.
+
+\bibitem{del_portillo_mega}
+I.~del~Portillo, B.~G.~Cameron, and E.~F.~Crawley, ``A technical comparison of three LEO satellite constellation systems,'' \emph{Acta Astronautica}, vol.~159, pp.~123--135, Jun.~2019.
+
+\bibitem{akyildiz_isl}
+I.~F.~Akyildiz, E.~Ekici, and G.~Yue, ``A distributed multicast routing scheme for multi-layered satellite IP networks,'' \emph{Wireless Netw.}, vol.~9, no.~5, pp.~535--544, 2003.
+
+\bibitem{cerf_dtn}
+V.~Cerf \emph{et al.}, ``Delay-tolerant networking architecture,'' IETF, RFC~4838, Apr.~2007.
+
+\bibitem{ccsds_bpv7}
+CCSDS, ``734.2-B-1: Bundle protocol version 7,'' Blue Book, Sep.~2020.
+
+\bibitem{fraire_cgr}
+J.~A.~Fraire, P.~G.~Madoery, and J.~M.~Finochietto, ``Contact graph routing in DTN space networks,'' \emph{IEEE Commun. Mag.}, vol.~59, no.~2, pp.~118--124, Feb.~2021.
+
+\bibitem{nasa_dsa}
+S.~Chien \emph{et al.}, ``Distributed spacecraft autonomy,'' in \emph{Proc. IEEE Aerosp. Conf.}, 2024, pp.~1--10.
+
+\bibitem{heinzelman_leach}
+W.~R.~Heinzelman, A.~Chandrakasan, and H.~Balakrishnan, ``Energy-efficient communication protocol for wireless microsensor networks,'' in \emph{Proc. HICSS}, 2000, pp.~1--10.
+
+\bibitem{leboudec_netcalc}
+J.-Y.~Le~Boudec and P.~Thiran, \emph{Network Calculus}.\hskip 1em plus 0.5em minus 0.4em Berlin, Germany: Springer, 2001.
+
+\bibitem{lutz_1991}
+E.~Lutz, D.~Cygan, M.~Dippold, F.~Dolainsky, and W.~Papke, ``The land mobile satellite communication channel,'' \emph{IEEE Trans. Veh. Technol.}, vol.~40, no.~2, pp.~375--386, May~1991.
+
+\bibitem{itu_p681}
+ITU-R, ``Recommendation P.681-11: Propagation data for Earth-space land mobile systems,'' Geneva, 2019.
+
+\bibitem{castet_smallsat_reliability}
+J.-F.~Castet and J.~H.~Saleh, ``Satellite and satellite subsystems reliability,'' \emph{Reliab. Eng. Syst. Safety}, vol.~94, no.~11, pp.~1718--1728, 2009.
+
+\bibitem{kaul_aoi}
+S.~Kaul, R.~Yates, and M.~Gruteser, ``Real-time status: How often should one update?'' in \emph{Proc. IEEE INFOCOM}, 2012, pp.~2731--2735.
+
+\bibitem{yates_aoi}
+R.~D.~Yates \emph{et al.}, ``Age of information: An introduction and survey,'' \emph{IEEE JSAC}, vol.~39, no.~5, pp.~1183--1210, May~2021.
+
+\bibitem{esa_space_env}
+ESA Space Debris Office, ``ESA's annual space environment report,'' ESA, 2024.
+
+\bibitem{ccsds_sync_coding}
+CCSDS, ``131.0-B-4: TM synchronization and channel coding,'' Blue Book, Sep.~2020.
+
+\bibitem{ccsds_ranging}
+CCSDS, ``414.0-G-2: Pseudo-noise (PN) ranging systems,'' Green Book, Feb.\ 2014.
+
+\bibitem{dvb_rcs2}
+ETSI, ``EN 301 545-2 V1.3.1: DVB-RCS2,'' ETSI, 2020.
+
+\bibitem{ccsds_spp}
+CCSDS, ``133.0-B-2: Space packet protocol,'' Blue Book, Jun.~2020.
+
+\bibitem{vallado_astrodynamics}
+D.~A.~Vallado, \emph{Fundamentals of Astrodynamics and Applications}, 4th~ed.\hskip 1em plus 0.5em minus 0.4em Microcosm Press, 2013.
+
+\bibitem{ieee_1012}
+IEEE, ``IEEE Std 1012-2016: Standard for System, Software, and Hardware Verification and Validation,'' 2017.
+
+\bibitem{ns3}
+G.~F.~Riley and T.~R.~Henderson, ``The ns-3 network simulator,'' in \emph{Modeling and Tools for Network Simulation}, K.~Wehrle, M.~G\"{u}ne\c{s}, and J.~Gross, Eds.\hskip 1em plus 0.5em minus 0.4em Berlin, Germany: Springer, 2010, pp.~15--34.
+
+\end{thebibliography}
+
+\end{document}
