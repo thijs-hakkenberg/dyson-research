@@ -11,6 +11,9 @@ Enhanced with:
 - GE coherence-time parameter (ge_coherence_slots) for sensitivity analysis
 - Command unicast fraction (cmd_unicast_fraction) for mixed addressing
 - Parameter sweep functions for publication figures
+
+Changed on 2026-12-24: the channel step before a retry now applies to every member, not only to the one that lost
+its packet. See gilbert_elliott.py.
 """
 
 from __future__ import annotations
@@ -23,6 +26,8 @@ import sys
 import numpy as np
 from dataclasses import dataclass, replace
 from typing import Optional
+
+import gilbert_elliott as ge
 
 
 @dataclass
@@ -73,17 +78,6 @@ def compute_slot_duration_ms(cfg: TDMAConfig, payload_bytes: int) -> float:
     return data_time_ms + cfg.guard_time_ms
 
 
-def _ge_transition(ge_state: bool, rng: np.random.Generator, p_GB: float, p_BG: float) -> bool:
-    """Apply a single GE state transition."""
-    if ge_state:  # currently Good
-        if rng.random() < p_GB:
-            return False
-    else:  # currently Bad
-        if rng.random() < p_BG:
-            return True
-    return ge_state
-
-
 def run_tdma_simulation(
     cfg: TDMAConfig,
     n_cycles: int = 10_000,
@@ -120,11 +114,7 @@ def run_tdma_simulation(
 
     T_c_ms = cfg.T_c * 1000
 
-    # GE steady-state probabilities
-    if cfg.p_GB + cfg.p_BG > 0:
-        pi_B = cfg.p_GB / (cfg.p_GB + cfg.p_BG)
-    else:
-        pi_B = 0.5  # i.i.d. case: no state transitions
+    pi_B = ge.bad_share(cfg.p_GB, cfg.p_BG)
 
     # GE coherence: 0 or 1 means per-slot (original behavior)
     coherence = max(1, cfg.ge_coherence_slots)
@@ -154,52 +144,16 @@ def run_tdma_simulation(
             cmd_egress_time = n_broadcast * cmd_slot_ms + n_unicast * cmd_slot_ms
 
     for cycle in range(n_cycles):
-        ingress_time = 0.0
-        reports_received = 0
-        slot_waste = 0.0
-
-        # === INGRESS PHASE: members send reports ===
-        for m in range(n_members):
-            # Inter-cycle GE transition: always applied once per member per
-            # cycle.  This models the channel evolving between cycles
-            # regardless of coherence time.
-            ge_states[m] = _ge_transition(
-                ge_states[m], rng, cfg.p_GB, cfg.p_BG
-            )
-
-            # Determine if this slot's transmission succeeds
-            p_loss = cfg.p_G if ge_states[m] else cfg.p_B
-            lost = rng.random() < p_loss
-
-            # Slot consumes airtime regardless of success
-            ingress_time += slot_with_guard_ms
-            total_reports_sent += 1
-
-            if lost:
-                slot_waste += slot_with_guard_ms
-
-                # Retransmission attempts
-                for retry in range(cfg.n_retransmissions):
-                    # Intra-cycle GE transition: gated by coherence.
-                    # P(transition) = 1/coherence at each retry slot.
-                    # coherence=1: always transition (fast mixing, ARQ effective)
-                    # coherence=99: ~1% chance (slow mixing, ARQ ineffective)
-                    if coherence <= 1 or rng.random() < (1.0 / coherence):
-                        ge_states[m] = _ge_transition(
-                            ge_states[m], rng, cfg.p_GB, cfg.p_BG
-                        )
-
-                    p_loss_retry = cfg.p_G if ge_states[m] else cfg.p_B
-                    retry_lost = rng.random() < p_loss_retry
-                    ingress_time += slot_with_guard_ms
-
-                    if not retry_lost:
-                        reports_received += 1
-                        break
-                    else:
-                        slot_waste += slot_with_guard_ms
-            else:
-                reports_received += 1
+        # One step per cycle for every member, and before each retry round a further step with chance 1/coherence,
+        # also for every member. A slot takes its airtime whether the packet arrives or not.
+        ge_states, delivered, sent = ge.run_cycle(
+            ge_states, rng, p_G=cfg.p_G, p_B=cfg.p_B, p_GB=cfg.p_GB, p_BG=cfg.p_BG,
+            retries=cfg.n_retransmissions, p_step_per_retry=1.0 / coherence,
+        )
+        ingress_time = int(sent.sum()) * slot_with_guard_ms
+        slot_waste = int(sent.sum() - delivered.sum()) * slot_with_guard_ms
+        reports_received = int(delivered.sum())
+        total_reports_sent += n_members
 
         # === EGRESS PHASE: coordinator sends summary + heartbeat + commands ===
         egress_time = summary_slot_ms + hb_slot_ms + cmd_egress_time
