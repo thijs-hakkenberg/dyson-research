@@ -1,0 +1,531 @@
+{
+ "reproduce": {
+  "asteroid_cheaper_pct": 90.4,
+  "medians": {
+   "C-type NEA": [
+    2530,
+    3294,
+    4260
+   ],
+   "Lunar polar ice": [
+    3708,
+    4811,
+    6290
+   ]
+  },
+  "spearman_asteroid": {
+   "extraction_yield": -0.64,
+   "K_transport": 0.52,
+   "availability": -0.36,
+   "K_extraction": 0.31,
+   "vehicle_lifetime_trips": -0.18,
+   "vehicle_cost": 0.13,
+   "C_ops_per_kg": 0.03,
+   "extraction_energy_kWh_per_kg": -0.02,
+   "delta_v_to_L4L5": -0.02,
+   "water_fraction": 0.01,
+   "Isp": -0.0
+  }
+ },
+ "cases": {
+  "archived code": {
+   "setting": {},
+   "asteroid_cheaper_pct": 90.6,
+   "asteroid_usd_kg": [
+    2534.0,
+    3290.0,
+    4285.0
+   ],
+   "lunar_usd_kg": [
+    3706.0,
+    4790.0,
+    6269.0
+   ],
+   "asteroid_over_lunar": [
+    0.474,
+    0.686,
+    0.99
+   ]
+  },
+  "printed transit equation only": {
+   "setting": {
+    "transit": "printed"
+   },
+   "asteroid_cheaper_pct": 62.2,
+   "asteroid_usd_kg": [
+    3311.0,
+    4373.0,
+    5777.0
+   ],
+   "lunar_usd_kg": [
+    3706.0,
+    4790.0,
+    6269.0
+   ],
+   "asteroid_over_lunar": [
+    0.622,
+    0.911,
+    1.329
+   ]
+  },
+  "printed vehicle inputs only": {
+   "setting": {
+    "inputs": "printed"
+   },
+   "asteroid_cheaper_pct": 62.0,
+   "asteroid_usd_kg": [
+    2727.0,
+    3556.0,
+    4629.0
+   ],
+   "lunar_usd_kg": [
+    2984.0,
+    3877.0,
+    5198.0
+   ],
+   "asteroid_over_lunar": [
+    0.62,
+    0.913,
+    1.322
+   ]
+  },
+  "printed production equation only (no extraction cap)": {
+   "setting": {
+    "production": "printed"
+   },
+   "asteroid_cheaper_pct": 100.0,
+   "asteroid_usd_kg": [
+    1519.0,
+    1845.0,
+    2194.0
+   ],
+   "lunar_usd_kg": [
+    3261.0,
+    3980.0,
+    4897.0
+   ],
+   "asteroid_over_lunar": [
+    0.35,
+    0.461,
+    0.602
+   ]
+  },
+  "printed payload equation only (the misprint)": {
+   "setting": {
+    "payload": "printed"
+   },
+   "asteroid_cheaper_pct": 56.9,
+   "asteroid_usd_kg": [
+    3568.0,
+    4724.0,
+    6397.0
+   ],
+   "lunar_usd_kg": [
+    3854.0,
+    4997.0,
+    6546.0
+   ],
+   "asteroid_over_lunar": [
+    0.641,
+    0.947,
+    1.408
+   ]
+  },
+  "printed vehicle inputs + transit equation": {
+   "setting": {
+    "inputs": "printed",
+    "transit": "printed"
+   },
+   "asteroid_cheaper_pct": 27.0,
+   "asteroid_usd_kg": [
+    3552.0,
+    4710.0,
+    6223.0
+   ],
+   "lunar_usd_kg": [
+    2984.0,
+    3877.0,
+    5198.0
+   ],
+   "asteroid_over_lunar": [
+    0.811,
+    1.207,
+    1.771
+   ]
+  },
+  "as printed, payload equation corrected": {
+   "setting": {
+    "inputs": "printed",
+    "transit": "printed",
+    "production": "printed"
+   },
+   "asteroid_cheaper_pct": 71.5,
+   "asteroid_usd_kg": [
+    2156.0,
+    2720.0,
+    3523.0
+   ],
+   "lunar_usd_kg": [
+    2609.0,
+    3140.0,
+    3675.0
+   ],
+   "asteroid_over_lunar": [
+    0.657,
+    0.874,
+    1.191
+   ]
+  },
+  "as printed, literally": {
+   "setting": {
+    "inputs": "printed",
+    "transit": "printed",
+    "production": "printed",
+    "payload": "printed"
+   },
+   "asteroid_cheaper_pct": 3.1,
+   "asteroid_usd_kg": [
+    3809.0,
+    5339.0,
+    8677.0
+   ],
+   "lunar_usd_kg": [
+    2662.0,
+    3200.0,
+    3743.0
+   ],
+   "asteroid_over_lunar": [
+    1.155,
+    1.693,
+    2.793
+   ]
+  },
+  "archived, trips must fit in 30 years": {
+   "setting": {
+    "trips": "in_program"
+   },
+   "asteroid_cheaper_pct": 28.8,
+   "asteroid_usd_kg": [
+    4251.0,
+    5688.0,
+    7622.0
+   ],
+   "lunar_usd_kg": [
+    3706.0,
+    4790.0,
+    6269.0
+   ],
+   "asteroid_over_lunar": [
+    0.8,
+    1.187,
+    1.743
+   ]
+  },
+  "archived, fleet paid once": {
+   "setting": {
+    "fleet": "per_trip"
+   },
+   "asteroid_cheaper_pct": 98.6,
+   "asteroid_usd_kg": [
+    1246.0,
+    1649.0,
+    2157.0
+   ],
+   "lunar_usd_kg": [
+    2373.0,
+    3105.0,
+    4130.0
+   ],
+   "asteroid_over_lunar": [
+    0.358,
+    0.529,
+    0.774
+   ]
+  },
+  "archived, transit equation, trips fit in 30 years": {
+   "setting": {
+    "transit": "printed",
+    "trips": "in_program"
+   },
+   "asteroid_cheaper_pct": 10.0,
+   "asteroid_usd_kg": [
+    5241.0,
+    7406.0,
+    10571.0
+   ],
+   "lunar_usd_kg": [
+    3706.0,
+    4790.0,
+    6269.0
+   ],
+   "asteroid_over_lunar": [
+    1.0,
+    1.547,
+    2.382
+   ]
+  },
+  "as printed, payload corrected, trips fit in 30 years": {
+   "setting": {
+    "inputs": "printed",
+    "transit": "printed",
+    "production": "printed",
+    "trips": "in_program"
+   },
+   "asteroid_cheaper_pct": 4.8,
+   "asteroid_usd_kg": [
+    3592.0,
+    5311.0,
+    8133.0
+   ],
+   "lunar_usd_kg": [
+    2609.0,
+    3140.0,
+    3675.0
+   ],
+   "asteroid_over_lunar": [
+    1.115,
+    1.708,
+    2.677
+   ]
+  },
+  "as printed, payload corrected, trips fit, fleet paid once": {
+   "setting": {
+    "inputs": "printed",
+    "transit": "printed",
+    "production": "printed",
+    "trips": "in_program",
+    "fleet": "per_trip"
+   },
+   "asteroid_cheaper_pct": 1.2,
+   "asteroid_usd_kg": [
+    2596.0,
+    4212.0,
+    6956.0
+   ],
+   "lunar_usd_kg": [
+    1524.0,
+    1840.0,
+    2173.0
+   ],
+   "asteroid_over_lunar": [
+    1.379,
+    2.31,
+    3.881
+   ]
+  },
+  "printed inputs + transit, trips fit in 30 years": {
+   "setting": {
+    "inputs": "printed",
+    "transit": "printed",
+    "trips": "in_program"
+   },
+   "asteroid_cheaper_pct": 3.1,
+   "asteroid_usd_kg": [
+    5241.0,
+    7406.0,
+    10571.0
+   ],
+   "lunar_usd_kg": [
+    2984.0,
+    3877.0,
+    5198.0
+   ],
+   "asteroid_over_lunar": [
+    1.221,
+    1.902,
+    2.943
+   ]
+  }
+ },
+ "baseline_usd_kg": {
+  "archived code": [
+   2805,
+   3784
+  ],
+  "printed transit equation only": [
+   3620,
+   3784
+  ],
+  "printed vehicle inputs only": [
+   3121,
+   3149
+  ],
+  "printed production equation only (no extraction cap)": [
+   1660,
+   3364
+  ],
+  "printed payload equation only (the misprint)": [
+   4158,
+   4104
+  ],
+  "printed vehicle inputs + transit equation": [
+   4011,
+   3149
+  ],
+  "as printed, payload equation corrected": [
+   2519,
+   2733
+  ],
+  "as printed, literally": [
+   5686,
+   2881
+  ],
+  "archived, trips must fit in 30 years": [
+   4743,
+   3784
+  ],
+  "archived, fleet paid once": [
+   1415,
+   2475
+  ],
+  "archived, transit equation, trips fit in 30 years": [
+   6016,
+   3784
+  ],
+  "as printed, payload corrected, trips fit in 30 years": [
+   4489,
+   2733
+  ],
+  "as printed, payload corrected, trips fit, fleet paid once": [
+   3528,
+   1622
+  ],
+  "printed inputs + transit, trips fit in 30 years": [
+   6016,
+   3149
+  ]
+ },
+ "thrust": {
+  "printed inputs + transit": {
+   "1 N": {
+    "tau_yr": 10.69,
+    "asteroid_cheaper_pct": 7.5
+   },
+   "2 N": {
+    "tau_yr": 5.35,
+    "asteroid_cheaper_pct": 27.0
+   },
+   "4 N": {
+    "tau_yr": 2.67,
+    "asteroid_cheaper_pct": 44.2
+   },
+   "10 N": {
+    "tau_yr": 1.07,
+    "asteroid_cheaper_pct": 55.7
+   },
+   "20 N": {
+    "tau_yr": 0.53,
+    "asteroid_cheaper_pct": 59.4
+   }
+  },
+  "as printed, payload corrected": {
+   "1 N": {
+    "tau_yr": 10.69,
+    "asteroid_cheaper_pct": 27.7
+   },
+   "2 N": {
+    "tau_yr": 5.35,
+    "asteroid_cheaper_pct": 71.5
+   },
+   "4 N": {
+    "tau_yr": 2.67,
+    "asteroid_cheaper_pct": 88.6
+   },
+   "10 N": {
+    "tau_yr": 1.07,
+    "asteroid_cheaper_pct": 94.4
+   },
+   "20 N": {
+    "tau_yr": 0.53,
+    "asteroid_cheaper_pct": 95.7
+   }
+  },
+  "as printed, payload corrected, trips fit": {
+   "1 N": {
+    "tau_yr": 10.69,
+    "asteroid_cheaper_pct": 0.0
+   },
+   "2 N": {
+    "tau_yr": 5.35,
+    "asteroid_cheaper_pct": 4.8
+   },
+   "4 N": {
+    "tau_yr": 2.67,
+    "asteroid_cheaper_pct": 47.4
+   },
+   "10 N": {
+    "tau_yr": 1.07,
+    "asteroid_cheaper_pct": 93.3
+   },
+   "20 N": {
+    "tau_yr": 0.53,
+    "asteroid_cheaper_pct": 95.7
+   }
+  }
+ },
+ "rank_correlation": {
+  "printed inputs + transit": {
+   "lunar.extraction_yield": 0.48,
+   "nea.extraction_yield": -0.39,
+   "lunar.K_transport": -0.35,
+   "nea.K_transport": 0.32,
+   "nea.delta_v_to_L4L5": 0.24,
+   "lunar.availability": 0.23,
+   "nea.vehicle_lifetime_trips": -0.22,
+   "nea.availability": -0.22
+  },
+  "as printed, payload corrected": {
+   "nea.vehicle_lifetime_trips": -0.47,
+   "lunar.K_transport": -0.44,
+   "nea.K_transport": 0.36,
+   "nea.delta_v_to_L4L5": 0.35,
+   "nea.vehicle_cost": 0.32,
+   "nea.K_extraction": 0.23,
+   "lunar.K_extraction": -0.21,
+   "lunar.K_surface_base": -0.2
+  },
+  "as printed, payload corrected, trips fit": {
+   "nea.delta_v_to_L4L5": 0.75,
+   "nea.vehicle_cost": 0.5,
+   "lunar.K_transport": -0.3,
+   "lunar.K_extraction": -0.14,
+   "lunar.K_surface_base": -0.14,
+   "nea.K_transport": 0.12,
+   "nea.K_extraction": 0.08,
+   "lunar.vehicle_cost": -0.07
+  }
+ },
+ "second_seed": {
+  "asteroid_cheaper_pct": 27.1,
+  "asteroid_usd_kg": [
+   3554.0,
+   4706.0,
+   6224.0
+  ],
+  "lunar_usd_kg": [
+   2980.0,
+   3876.0,
+   5203.0
+  ],
+  "asteroid_over_lunar": [
+   0.812,
+   1.208,
+   1.776
+  ]
+ },
+ "scale_usd_kg": {
+  "500 t/yr": [
+   1940,
+   2733
+  ],
+  "5000 t/yr": [
+   765,
+   640
+  ],
+  "50000 t/yr": [
+   643,
+   423
+  ]
+ },
+ "seconds": 6.9
+}
