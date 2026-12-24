@@ -53,3 +53,21 @@ def test_perilune_has_the_hyperbola_distance_and_speed(moon):
     vin = s[3:] + mg._spin(s[:3] - c.EARTH) - moon.vel(0.5) - mg._spin(moon.pos(0.5) - c.EARTH)
     assert np.linalg.norm(vin) == pytest.approx(np.sqrt(v**2 + 2 * moon.mu / rp), rel=1e-6)
     assert abs(rel @ vin) / (np.linalg.norm(rel) * np.linalg.norm(vin)) < 1e-6  # at perilune the velocity is square to the radius
+
+
+def test_free_leg_dates_move_the_nodes_as_described():
+    """FreeLeg: nodes up to perilune are spread between the departure and perilune dates, nodes
+    after it move with perilune; the derivatives of the node times match differences."""
+    leg = object.__new__(mg.FreeLeg)
+    leg.times0, leg.peri, leg.N = np.array([0.0, 0.2, 0.4, 0.55, 0.6, 0.65, 0.8]), 4, 7
+    z = np.array([2.0, -3.0])
+    t, dt = leg._timing(z)
+    assert t[0] == pytest.approx(2.0 / c.TU_DAYS)
+    assert t[4] == pytest.approx(0.6 - 3.0 / c.TU_DAYS)
+    assert np.allclose(np.array(t[5:]) - leg.times0[5:], -3.0 / c.TU_DAYS)
+    assert np.all(np.diff(t) > 0)
+    for k in range(2):
+        e = np.zeros(2)
+        e[k] = 1e-4
+        num = (np.array(leg._timing(z + e)[0]) - np.array(leg._timing(z - e)[0])) / 2e-4
+        assert np.allclose(dt[:, k], num, rtol=1e-6, atol=1e-12)
