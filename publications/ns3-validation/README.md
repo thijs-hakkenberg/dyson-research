@@ -19,6 +19,7 @@ cp <this folder>/packet-level/tdma-packet-level.cc scratch/tdma-packet-level/
 cd <dyson-research>/publications/scripts
 python run_ns3_tdma_study.py --binary <ns-3.46.1>/build/scratch/tdma-packet-level/ns3.46.1-tdma-packet-level-optimized
 python analyse_ns3_tdma_study.py
+python run_ns3_tdma_extra.py --binary <the same binary>   # slower acquisition, two rounds, other cluster sizes
 ```
 
 The 266 runs take about 15 seconds on seven cores. Seeds are fixed. Results are in `publications/data/ns3-tdma/`; what they mean for the paper is in `publications/drafts/STATUS.md`.

@@ -3,7 +3,7 @@
 A channel is a property of the link, so it advances with time and not with what happens to a packet. Until
 2026-12-24 the two slot simulators stepped a member's channel an extra time only after that member had lost a
 packet. Bad channels then got more chances to become good than good ones got to become bad, which lowered the share
-of bad channels in all later cycles (6.4% where the transition rates give 9.1% at one retry).
+of bad channels in all later cycles (6.7% where the transition rates give 9.1% at one retry).
 """
 from __future__ import annotations
 
