@@ -132,3 +132,32 @@ findings:
       Each of these can stop Phase 2, and none has an owner among the items.
     question: >
       Say for each which item carries it, what it costs, and what has to be shown before Phase 2 starts.
+
+  # Added 2026-12-24 from studies A-010, A-011 and A-024. Where they differ from P2-F01 to P2-F08, use these.
+  - id: P2-F09
+    kind: closure
+    severity: blocking
+    items: [bom-2-1, bom-2-2, bom-2-3, bom-2-4]
+    title: 'With sourced inputs the link keeps 3.9%, and the emitter sheet as specified passes 5% of its beam'
+    evidence:
+      - 'publications/data/earth-power-options: link 2.6 / 3.9 / 5.6%; 100,000 collectors 0.11-0.23 TW; relays for 1 TW 8-17 Mt; swarm 2.0 times dearer than geostationary arrays (rq-2-37)'
+      - 'publications/data/phase12-gaps: with 1,280 factories 1 TW is missed in 96% of draws, with 5,120 in 2%'
+      - 'publications/data/sheet-motion: 0.5 N/m polyimide, tiles lean ~24 mrad, 5% of the beam; purpose-built sheet 88% (rq-1-47)'
+    analysis: >
+      The mass of the emitter sheet and prices in space are still assumed and decide the cost ratio.
+    question: >
+      Can you give a tile (laser, feet, steering, wiring) within 3.8 g that steers 10 milliradians, on a sheet at 3-10 N/m? If not, say what the laser route needs instead, or whether to drop it.
+
+  - id: P2-F10
+    kind: contradiction
+    severity: major
+    items: [bom-2-1, bom-2-2]
+    title: 'The reference orbit is at the edge of the zone that Venus makes chaotic, and 2 km spacing misses the collision limit'
+    evidence:
+      - 'publications/data/steering-swarm: ring 3.5 million km inside the orbit of Venus; units wander about a million km in 50 years; fixed places cannot be held (CI-61)'
+      - '2 km: 30 hits per million units a year, limit 1; about 15 km (5.5-25) meets it'
+      - 'Recoil of the laser light is in no station-keeping budget: about 1/7 of the push of sunlight (CI-62)'
+    analysis: >
+      The spacing result rests on an assumed 0.1-5% chance that a neighbour cannot react when a unit breaks.
+    question: >
+      Which orbit, spacing and collision limit do you choose, and what does each cost in heat, link and repair time?

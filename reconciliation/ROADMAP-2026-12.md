@@ -15,19 +15,28 @@ Work that answers a review finding has an entry in `REGISTER.yaml` (the A-number
 The grouping is a judgement from each question's title and type. It is not a promise that a model
 settles the question alone. The full list is at the end.
 
-## First batch, started 2026-12-24
+## First batch: done 2026-12-24
 
-Four studies run side by side. None needs another's result, and together they cover what could end or reorder the plan.
+| Study | Action | Result | Pull request |
+|---|---|---|---|
+| Motion of the emitter sheet | A-010 | Fails as specified (5% of the beam), conditional yes if purpose-built (88%) | #20 |
+| Link and routes with sourced inputs | A-011, half of A-023 | Link 3.9% (2.6–5.6). Swarm 2.0 times dearer than geostationary arrays; no draw reverses it | #22 |
+| Schedule with yearly spend | A-012 | Start design and pilot in year 8, not 4: same end, $2.0B instead of $3.5B a year | #21 |
+| Swarm that steers | A-024 | 2 km misses the collision limit, about 15 km meets it; Venus disturbs the ring; 30–520 depots | #23 |
+
+## Second batch: proposed
+
+Chosen for what the first batch left deciding. The laser emitter design (A-025) waits, because the swarm lost ground as the route to Earth.
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Motion of the emitter sheet and the collector | A-010 | rq-1-47, rq-2-36 | a tile's path error above 100 nm in most runs: the laser route ends |
-| Link and relay with sourced inputs, then the route comparison again | A-011, first half of A-023 | rq-2-33, rq-2-23, rq-2-37 | a sourced mass or loss that moves a ratio in rq-2-37 by more than 1.5 times |
-| Schedule network with yearly spend | A-012 | rq-1-52, rq-0-63 | starting Phase 1 at year 4 costs more per year than it is worth |
-| Swarm that steers: spacing, station-keeping, depots | A-024 | rq-1-6, rq-1-2, rq-1-37, rq-2-7 | 2 km spacing is unsafe even with steering, or the depot count is far from the plan |
+| Prices in space, emitter mass and the ground yardstick, with sources; brief for an outside engineer | A-023 | rq-2-37 | arrays in geostationary orbit no longer beat ordinary ground sites |
+| Swarm orbit: 0.65 against 0.70 AU, with Venus, heat and film life | A-037 | rq-1-19, rq-1-13 | the reference orbit moves |
+| Debris after a hit, and faults that strike a whole cluster | A-038 | rq-2-30, rq-1-6 | the limit of one in a million is too strict or too loose; spacing follows |
+| What evidence the node launch needs | A-036 | rq-1-52 | the node need not wait for KDP-0B: Phase 1 ends about five years sooner |
+| Reruns for Papers 01, 02 and 05 | A-029, A-034, A-033 | – | a printed result falls |
 
-A study ends when the reviewer has reproduced it, not when its author reports. Next after these: A-034, A-029 and A-033
-(reruns for Papers 02, 01 and 05), A-009 on the schedule's dates, and A-014.
+A study ends when the reviewer has reproduced it, not when its author reports.
 
 ## Wave 1: can the plan work at all?
 
@@ -38,18 +47,17 @@ link beyond 1.2 below.
 
 | # | Question | Study | Done when | Stops or changes |
 |---|---|---|---|---|
-| 1.1 | rq-2-36 collector as laser emitter | Beam at the relay against surface error, phase error, dead elements and the 2.5–14 minute pilot delay | curve of power caught against error, with the largest error that still works | First pass done. **A no at 1.2 still removes the relay design** and power to Earth from 0.7 AU in this form |
-| 1.2 | rq-1-47 membrane flutter | Low-order model of the 240 m collector and the 120 m emitter sheet: how much do they really move? Full finite elements later | expected surface error to set against 1.1 | same |
-| 1.3 | rq-2-33, rq-2-23 relays | Published areal masses in place of the assumed 1, 3 and 6 kg/m²; eclipses; Sun blocking the view; direct light to the ground with cloud data | relay mass and link efficiency from cited inputs | lunar drivers, factory count, Phase 2 cost |
-| 1.4 | rq-1-52, rq-0-63 schedule | Network of Phase 0 gates and Phase 1 work, with yearly spend | start date for Phase 1 with its peak spend | every date in the plan |
+| 1.1 | rq-2-36 collector as laser emitter | Beam against surface error, phase error, dead elements and pilot delay | – | First pass done |
+| 1.2 | rq-1-47 sheet motion | Low-order model done. Next: tile foot, steering and mass design; then a 1–2 m tiled panel in vacuum at 3–10 N/m | a tile design within 3.8 g, or a reason why not | **A no removes the laser route**; full finite elements wait for a real rim |
+| 1.3 | rq-2-33, rq-2-23 relays | Inputs sourced. Left: eclipses, Sun blocking the view, cloud data, relay cells at 0.2 W/cm² | the rest of A-011 | lunar drivers, factory count, Phase 2 cost |
+| 1.4 | rq-1-52, rq-0-63 schedule | Done. Left: a sourced development share for Phase 1 items; does the month-180 stop fit a pathfinder that waits for its target | A-036 | every date in the plan |
 
 **1.1 first result, 2026-12-23: a conditional yes.** Stiff tiles with a pilot beam work, lasers on the film do
 not, and the emitter should be a separate turning sheet of about 120 m. Details in rq-2-36.
 It gives the tolerance: 50 nm of path error costs 8% of the beam, 100 nm 29%, 141 nm half.
 
-**Running now: 1.2** (A-010), for two sheets: the 240 m collector and the 120 m emitter with stiff tiles. It must
-show that less than about 1% of the film's bending reaches a tile. 1.3 (A-011) can run beside it and already uses
-the 6.5 km receiver and the 8–13% link. 1.4 is A-012.
+1.2, 1.3 and 1.4 have first answers (24 December). The demand that a tile sees less than 1% of the sheet's bending is met and turned out
+not to matter; the tilt from wrinkles does.
 
 ## Wave 2: finish Phase 0
 
@@ -73,7 +81,7 @@ back to the panel (A-007). 2.8 with rq-0-87 is A-009.
 
 | # | Question | Study | Needs | Done when |
 |---|---|---|---|---|
-| 3.1 | rq-1-53, rq-1-50, rq-2-32 | Material demand per phase, with ~8 Mt of relays and ~3.5 Mt of emitter sheets, against what lunar soil and asteroids supply | 1.3 | number and date of drivers |
+| 3.1 | rq-1-53, rq-1-50, rq-2-32 | Material demand per phase, with ~12 Mt of relays and ~11 Mt of emitter sheets (630,000 × 17 t), and without both for the geostationary route, against what lunar soil and asteroids supply | 1.3 | number and date of drivers |
 | 3.2 | rq-1-54 lunar package | Stress at 100–500 g, heat in flight, plant energy per package | – | package with a stated margin; plant energy budget |
 | 3.3 | rq-1-25, rq-1-51 catch | Launch-speed scatter through a three-body flight to the net | 3.2 | allowed scatter and catcher size |
 | 3.4 | rq-1-44, 1-45, 1-46 cells | Production rate, silicon grade and the film cross-over point | – | film area per factory per year with ranges |
@@ -81,14 +89,15 @@ back to the panel (A-007). 2.8 with rq-0-87 is A-009.
 | 3.6 | rq-2-35 ground stations | Land, grid and cost by region | 1.3 | rollout with yearly cost |
 | 3.7 | rq-2-20 power threshold | Redo with the new link and factory numbers | 1.3, 3.5, 3.6 | collectors and year for 100 GW and 1 TW |
 
-3.5 to 3.7 use the 8–13% link; with 6–10% (rq-2-37) all three grow by about 1.6 times.
+3.5 to 3.7 used the 8–13% link. With film heat it is 3.2% (2.3–4.5), so all three grow about threefold.
 
 In the register: 3.1 is A-013, 3.2 and 3.3 are A-014, 3.4 and 3.5 are A-015, 3.6 is A-016.
 
 ## Wave 4: swarm safety and scale
 
-Before 4.1: rerun spacing, depots and station-keeping with the fixed seeding and a swarm that steers (A-024). Today no
-run supports the 2 km spacing, the number of depots or the coordinator shift length.
+Spacing, depots and station-keeping were rerun with a swarm that steers (A-024): 25 km is the working distance, 2 km misses the limit.
+4.1 now decides whether that limit is right. 4.2 has a first answer: Venus moves units at 0.7 AU by about a million km in 50
+years, and staying with one's neighbours costs under 1 m/s a year.
 
 | # | Question | Study | Done when |
 |---|---|---|---|
@@ -114,8 +123,8 @@ rq-1-49, rq-2-19, rq-2-26.
 
 ## Left from the December 2026 audit, in order of importance
 
-1. A-023 sourced inputs and an outside engineer for the route comparison.
-2. A-024 rerun the nine unsupported answers. Three of them reach the plan. Started 2026-12-24.
+1. A-023 prices in space, and an outside engineer for the route comparison. The link and mass inputs are sourced.
+2. A-039 repair or remove the site simulators that A-024 found wrong.
 3. A-004 and A-005 the model panel, now with a physical Phase 1 collector (CI-43), beam safety, replication and
    Earth-made factory parts.
 4. A-026 the met falsifier of D-02, and A-012 with a smaller 0A.
