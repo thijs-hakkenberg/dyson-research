@@ -1,8 +1,10 @@
 """Packet-level TDMA simulator with CCSDS-standard framing.
 
-Independently validates coordinator ingress sizing and ARQ infeasibility
-by modeling CCSDS Proximity-1 packet framing from first principles.
-gamma is DERIVED from physical-layer parameters, not assumed.
+Checks coordinator ingress sizing and retries by adding up CCSDS Proximity-1 slot times, with random losses.
+gamma follows from the framing, guard and acquisition inputs; the last two are assumed.
+
+Changed on 2026-12-24: a member's channel used to step an extra time after a loss only. It gave 37% missed cycles at
+30 kbps with one retry where the right value is 68-69%. See gilbert_elliott.py.
 
 References:
 - CCSDS 211.0-B-5: Proximity-1 Space Link Protocol
@@ -16,6 +18,8 @@ from dataclasses import dataclass, field, replace
 from typing import Optional
 
 import numpy as np
+
+import gilbert_elliott as ge
 
 
 @dataclass
@@ -57,6 +61,8 @@ class PacketLevelConfig:
     p_GB: float = 0.05
     p_BG: float = 0.50
     n_retransmissions: int = 0
+    # False: the channel keeps its state for the whole cycle. True: all channels step again before each retry.
+    step_per_retry: bool = False
 
 
 def _overhead_bits(framing: PacketFraming) -> int:
@@ -142,17 +148,6 @@ def compute_gamma_decomposition(cfg: PacketLevelConfig) -> dict:
     }
 
 
-def _ge_transition(ge_state: bool, rng, p_GB: float, p_BG: float) -> bool:
-    """Apply a single GE state transition."""
-    if ge_state:  # currently Good
-        if rng.random() < p_GB:
-            return False
-    else:  # currently Bad
-        if rng.random() < p_BG:
-            return True
-    return ge_state
-
-
 def run_packet_level_simulation(
     cfg: PacketLevelConfig,
     n_cycles: int = 10_000,
@@ -179,11 +174,7 @@ def run_packet_level_simulation(
 
     T_c_ms = cfg.T_c * 1000
 
-    # GE steady-state
-    if cfg.p_GB + cfg.p_BG > 0:
-        pi_B = cfg.p_GB / (cfg.p_GB + cfg.p_BG)
-    else:
-        pi_B = 0.5
+    pi_B = ge.bad_share(cfg.p_GB, cfg.p_BG)
 
     # Per-cycle tracking
     total_reports_sent = 0
@@ -197,34 +188,13 @@ def run_packet_level_simulation(
     ge_states = rng.random(n_members) > pi_B
 
     for cycle in range(n_cycles):
-        ingress_time = 0.0
-        reports_received = 0
-
-        # === INGRESS PHASE ===
-        for m in range(n_members):
-            ge_states[m] = _ge_transition(
-                ge_states[m], rng, cfg.p_GB, cfg.p_BG
-            )
-
-            p_loss = cfg.p_G if ge_states[m] else cfg.p_B
-            lost = rng.random() < p_loss
-            ingress_time += eph_slot_ms
-            total_reports_sent += 1
-
-            if lost:
-                for retry in range(cfg.n_retransmissions):
-                    ge_states[m] = _ge_transition(
-                        ge_states[m], rng, cfg.p_GB, cfg.p_BG
-                    )
-                    p_loss_retry = cfg.p_G if ge_states[m] else cfg.p_B
-                    retry_lost = rng.random() < p_loss_retry
-                    ingress_time += eph_slot_ms
-
-                    if not retry_lost:
-                        reports_received += 1
-                        break
-            else:
-                reports_received += 1
+        ge_states, delivered, sent = ge.run_cycle(
+            ge_states, rng, p_G=cfg.p_G, p_B=cfg.p_B, p_GB=cfg.p_GB, p_BG=cfg.p_BG,
+            retries=cfg.n_retransmissions, p_step_per_retry=float(cfg.step_per_retry),
+        )
+        ingress_time = int(sent.sum()) * eph_slot_ms
+        reports_received = int(delivered.sum())
+        total_reports_sent += n_members
 
         # === EGRESS PHASE ===
         egress_time = summary_slot_ms + hb_slot_ms

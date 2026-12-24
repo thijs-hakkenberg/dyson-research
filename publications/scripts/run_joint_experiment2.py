@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run DES: GE retransmissions + coordinator bandwidth limit interaction."""
+"""Run DES: GE retransmissions + coordinator bandwidth limit interaction.
 
-import sys
-sys.path.insert(0, "/Users/hakketh/projects/experiments/dyson/publications/scripts")
+Until 2026-12-24 link_model was not set, so the "GE" runs used independent losses at 80% availability.
+"""
 
 from swarm_model import SwarmCoordinationConfig, SwarmCoordinationSimulator
 
@@ -44,11 +44,11 @@ for cap in capacities:
     run_config(f"  Cap={cap}kbps, no loss",
         coordinator_link_capacity_kbps=cap)
 
-print("\n--- GE losses (80% avail) ---")
+print("\n--- GE losses (about 91% of single sends arrive) ---")
 for cap in capacities:
     run_config(f"  Cap={cap}kbps, GE loss",
         coordinator_link_capacity_kbps=cap,
-        link_availability=0.80,
+        link_model="gilbert_elliott",
         ge_p_loss_good=0.01,
         ge_p_loss_bad=0.90,
         ge_p_good_to_bad=0.05,
@@ -58,7 +58,7 @@ print("\n--- GE losses + exception (p_exc=0.10) ---")
 for cap in capacities:
     run_config(f"  Cap={cap}kbps, GE+exc",
         coordinator_link_capacity_kbps=cap,
-        link_availability=0.80,
+        link_model="gilbert_elliott",
         ge_p_loss_good=0.01,
         ge_p_loss_bad=0.90,
         ge_p_good_to_bad=0.05,
