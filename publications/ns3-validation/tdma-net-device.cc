@@ -32,6 +32,7 @@
 #include "tdma-net-device.h"
 
 #include "ns3/log.h"
+#include "ns3/node.h"
 #include "ns3/simulator.h"
 #include "ns3/packet.h"
 #include "ns3/uinteger.h"
@@ -222,7 +223,7 @@ TdmaNetDevice::HandleMemberSlot (uint32_t memberIdx)
     // === GE channel: determine if packet is lost ===
     // Create a dummy packet for the error model interface
     Ptr<Packet> pkt = Create<Packet> (m_payloadBytes);
-    bool lost = m_memberGeChannels[memberIdx]->DoCorrupt (pkt);
+    bool lost = m_memberGeChannels[memberIdx]->IsCorrupt (pkt);
 
     if (lost)
     {
@@ -283,7 +284,7 @@ TdmaNetDevice::HandleRetransmission (uint32_t memberIdx, uint32_t retryNum)
 
     // Retry transmission
     Ptr<Packet> pkt = Create<Packet> (m_payloadBytes);
-    bool lost = m_memberGeChannels[memberIdx]->DoCorrupt (pkt);
+    bool lost = m_memberGeChannels[memberIdx]->IsCorrupt (pkt);
 
     if (lost)
     {

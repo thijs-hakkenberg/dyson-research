@@ -42,22 +42,22 @@ actions:
   # ── Model panel ──
   - id: A-004
     title: 'Phase 1 re-assessed: provisional items specified, one reference size per item, coordinators assigned'
-    sources: [P1-F01, P1-F02, P1-F03, P1-F04, P1-F05, P1-F06, CI-08, CI-10, CI-13, CI-22, CI-35, CI-37, CI-38, CI-40, P1-F07, CI-43]
     route: panel
     state: waiting
     waits_on: panel
     items: [bom-1-8, bom-1-9, bom-1-1, bom-1-3, bom-1-4, bom-1-5, bom-1-7]
     next: 'On the Databricks machine: node scripts/run-reassessment.js --phase=phase-1 --panel=latest, then --synthesize'
-    updated: '2026-12-23'
+    sources: [P1-F01, P1-F02, P1-F03, P1-F04, P1-F05, P1-F06, CI-08, CI-10, CI-13, CI-22, CI-35, CI-37, CI-38, CI-40, P1-F07, CI-43, CI-65]
+    updated: '2026-12-24'
   - id: A-005
     title: 'Phase 2 re-assessed: provisional items specified, one power table, transmitter and factory number settled'
-    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, CI-44, CI-46, CI-48, CI-49]
     route: panel
     state: waiting
     waits_on: panel
     items: [bom-2-4, bom-2-5, bom-2-1, bom-2-2, bom-2-3]
     next: 'On the Databricks machine: node scripts/run-reassessment.js --phase=phase-2 --panel=latest, then --synthesize'
-    updated: '2026-12-23'
+    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62]
+    updated: '2026-12-24'
   - id: A-006
     title: 'Phase 3a and 3b re-assessed: thrust, power balance, unit counts, costs and sizes agree'
     sources: [CI-01, CI-02, CI-03, CI-04, CI-05, CI-06, CI-07, CI-09, CI-11, CI-13, CI-14, CI-23, CI-24, CI-25, CI-52, CI-54, CI-55, CI-56, CI-57, CI-58, CI-60]
@@ -97,38 +97,37 @@ actions:
     title: 'Real motion of the collector and emitter sheets known, against the 50-100 nm allowance'
     sources: [P2-F04, CI-41, CI-42]
     route: simulation
-    state: todo
     rq: [rq-1-47, rq-2-36]
     items: [bom-2-1]
-    next: 'Low-order model of a 240 m sheet and a 120 m sheet with stiff tiles: vibration, wrinkles, share of bending that reaches a tile'
-    updated: '2026-12-23'
+    state: done
+    evidence: [publications/data/sheet-motion/SUMMARY.md, publications/scripts/sheet_motion_model.py]
+    updated: '2026-12-24'
   - id: A-011
     title: 'Relay mass, relay size and every link stage rest on cited inputs'
     sources: [P2-F01, P2-F02, CI-33, CI-36, CI-45]
     route: literature
-    state: todo
+    state: doing
     rq: [rq-2-33, rq-2-23]
     items: [bom-2-4]
-    next: 'Collect published kg/m2 for light receivers, radiators and microwave panels; replace the assumed 1, 3 and 6 in power_link_model.py and earth_power_options.py; add the two missing stages and heat to the former'
-    updated: '2026-12-23'
+    next: 'Masses and link stages are sourced. Left: eclipses, Sun blocking the view, cloud data, a cell test at 0.2 W/cm2, mass of a laser receiver'
+    updated: '2026-12-24'
   - id: A-012
     title: 'Start date of Phase 1 and calendar start of Phase 0, with yearly spend'
     sources: [P1-F04, CI-35, CI-15, CI-53]
     route: simulation
-    state: todo
     rq: [rq-1-52, rq-0-63]
-    next: 'Build a schedule network of the Phase 0 gates and Phase 1 work; report peak yearly spend for the three start options, and for a smaller 0A in which the pathfinder and qualification wait for the desk studies'
-    updated: '2026-12-23'
+    state: done
+    evidence: [publications/data/phase1-start-schedule/SUMMARY.md, publications/scripts/phase1_start_model.py]
+    updated: '2026-12-24'
   - id: A-013
     title: 'Number and date of lunar drivers follow from material demand'
     sources: [P1-F03, CI-38]
     route: simulation
-    state: waiting
-    waits_on: A-011
     rq: [rq-1-53, rq-1-50, rq-2-32]
     items: [bom-1-5]
-    next: 'Demand table per phase (blankets, relays ~8 Mt, emitter sheets ~3.5 Mt) against what lunar soil can replace'
-    updated: '2026-12-23'
+    state: todo
+    next: 'Demand table per phase with 12 Mt (8-17) of relays and the emitter sheets for 630,000 collectors, and without both for the geostationary route'
+    updated: '2026-12-24'
   - id: A-014
     title: 'A lunar package that survives launch, and a catcher sized for its scatter'
     sources: [P1-F01, P1-F02, CI-37]
@@ -145,8 +144,8 @@ actions:
     state: todo
     rq: [rq-2-34, rq-1-44, rq-0-45]
     items: [bom-2-3]
-    next: 'Estimate the production rate of stiff laser tiles per factory and add it to swarm_buildup_model.py'
-    updated: '2026-12-23'
+    next: 'Add stiff laser tiles to swarm_buildup_model.py: about 3.9 million per sheet, link 3.2% after film heat'
+    updated: '2026-12-24'
 
   # ── Others ──
   - id: A-016
@@ -179,11 +178,10 @@ actions:
     title: 'Divergent views exist for the four Phase 3 items that lack the file'
     sources: [CI-12]
     route: edit
-    state: waiting
-    waits_on: owner
+    state: done
     items: [bom-3a-1, bom-3a-7, bom-3a-8, bom-3b-3]
-    next: 'With leave to write these files: query-bom-specs.js --phase=phase-3a --item=<slug> --divergent-only for each of the four'
-    updated: '2026-12-23'
+    evidence: [static/content/bom-specs/phase-3a/computational-substrate-tiles/divergent-views.yaml, scripts/lib/divergent-views.js]
+    updated: '2026-12-24'
   - id: A-020
     title: 'Film shows the emitter sheet on the collector'
     sources: [CI-42]
@@ -215,29 +213,28 @@ actions:
     title: 'The comparison of routes rests on sourced inputs and an outside power engineer has checked it'
     sources: [AUDIT, CI-44]
     route: literature
-    state: todo
     rq: [rq-2-37]
     items: [bom-2-1, bom-2-4]
-    next: 'Source the turning joint, transmitter and receiver kg/m2 and the ground-solar factor outside deserts; then a two-page brief for an outside power engineer'
-    updated: '2026-12-23'
+    state: doing
+    next: 'Source prices in space and the emitter sheet mass, which now decide the cost ratio; then a two-page brief for an outside power engineer'
+    updated: '2026-12-24'
   - id: A-024
     title: 'The nine answers without support are rerun with the fixed seeding, or withdrawn'
     sources: [AUDIT, CI-51]
     route: simulation
-    state: todo
     rq: [rq-2-7, rq-1-6, rq-1-2, rq-1-37, rq-1-39, rq-1-24, rq-2-17, rq-1-19, rq-1-36]
-    next: 'Rerun depots, spacing and station-keeping first, with a steering swarm; store the output with the question. Correct the L4/L5 value in the orbit simulator'
-    updated: '2026-12-23'
+    state: done
+    evidence: [publications/data/steering-swarm/SUMMARY.md, publications/scripts/steering_swarm_model.py]
+    updated: '2026-12-24'
   - id: A-025
     title: 'One emitter layout: beside the collector, tiles that steer, heat and all loss stages in one model'
     sources: [AUDIT, CI-45, CI-46]
     route: simulation
-    state: waiting
-    waits_on: A-010
     rq: [rq-2-36]
     items: [bom-2-1]
-    next: 'After the motion study: tile steering range of 12 mrad or more, mounting beside the film, laser temperature; then compare with the pass mark in rq-2-37'
-    updated: '2026-12-23'
+    state: todo
+    next: 'Only if the laser route is kept: tile, foot and steering within 3.8 g for 10 mrad on a sheet at 3-10 N/m; compare with a stiff truss'
+    updated: '2026-12-24'
   - id: A-026
     title: 'It is written down whether the met falsifier of D-02 changes anything'
     sources: [AUDIT, CI-50]
@@ -270,9 +267,9 @@ actions:
     title: 'Paper 02: the curve labelled NS-3 is a real run or is gone'
     sources: [AUDIT]
     route: edit
-    state: todo
-    next: 'Run NS-3 for 24, 30 and 35 kbps, or relabel the curve as computed; no output exists today'
-    updated: '2026-12-23'
+    state: done
+    evidence: [publications/data/ns3-tdma/summary.csv, publications/ns3-validation/README.md, publications/drafts/STATUS.md]
+    updated: '2026-12-24'
   - id: A-031
     title: 'Paper 03: voting figures match the archive'
     sources: [AUDIT]
@@ -294,3 +291,54 @@ actions:
     state: todo
     next: 'Rerun water_extraction_mc.py with the printed equation and inputs; the audit says 90.4% becomes 62% and 28%'
     updated: '2026-12-23'
+  - id: A-034
+    title: 'Paper 02: Python model and slot table agree with the ns-3 runs'
+    sources: [AUDIT]
+    route: edit
+    state: todo
+    next: 'Step every member channel in packet_level_tdma.py, rerun its figures, recompute the slot-structure table'
+    updated: '2026-12-24'
+  - id: A-035
+    title: 'The removed account details are gone from GitHub''s cached commits and pull-request references too'
+    sources: [AUDIT]
+    route: external
+    state: waiting
+    waits_on: owner
+    next: 'The owner asks GitHub Support to remove the cached commits and old pull-request references of the dyson repository'
+    updated: '2026-12-24'
+
+  # ── From the first batch of studies, 2026-12-24 ──
+  - id: A-036
+    title: 'It is known what evidence the node launch really needs, with sourced development shares for Phase 1'
+    sources: [CI-35, CI-65, CI-15, CI-53]
+    route: simulation
+    state: todo
+    rq: [rq-1-52, rq-0-63]
+    items: [bom-1-4]
+    next: 'List what KDP-0B tells the node design; compare the risk of flying on tug and mating evidence with the about five years it saves; check month 180 against a pathfinder that waits for its target'
+    updated: '2026-12-24'
+  - id: A-037
+    title: 'The swarm orbit is chosen with Venus, heat and film life in one comparison'
+    sources: [CI-61]
+    route: simulation
+    state: todo
+    rq: [rq-1-19, rq-1-13]
+    items: [bom-2-1]
+    next: 'Compare 0.60, 0.65 and 0.70 AU: drift over 100 years, film temperature and output, link distance, tug effort'
+    updated: '2026-12-24'
+  - id: A-038
+    title: 'The collision limit rests on a debris study and on faults that hit a whole cluster'
+    sources: [CI-51]
+    route: simulation
+    state: todo
+    rq: [rq-2-30, rq-1-6]
+    items: [bom-2-1, bom-1-7]
+    next: 'Fragments of one hit between 31 t sheets, where they go in a flat sheet at 2 to 50 km, and how many further hits follow; then shared software faults'
+    updated: '2026-12-24'
+  - id: A-039
+    title: 'Site simulators found wrong in A-024 are repaired or taken off the site'
+    sources: [CI-51, CI-63, CI-64]
+    route: edit
+    state: todo
+    next: 'Orbital trade: correct the table from low Earth orbit and count the trip once. Depots: a ring, not a disc. Coordination: run past the event limit. Then remove the February tables'
+    updated: '2026-12-24'

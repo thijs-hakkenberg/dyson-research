@@ -28,7 +28,7 @@ The owner's answers of 23 December are in `DECISIONS.md` (D-07 to D-09).
 | Point | Check | Radar | What we do |
 |---|---|---|---|
 | 1. Records of funding, volunteers, reviews, experiments | Confirmed: the owner says there are none (D-07) | no | Fixed (A-021) |
-| 2. Two saved chat pages with account details | Confirmed: name, work email, identifiers, IP address in `static/content/existing-html/`; nothing linked to them | no | Removed. **The git history still holds them**; rewriting it is the owner's call. The PDF beside them has no personal data and no links; it stays until research files move |
+| 2. Two saved chat pages with account details | Confirmed: name, work email, identifiers, IP address in `static/content/existing-html/`; nothing linked to them | no | Removed. The git history was rewritten without them on 2026-12-24; old copies on GitHub's side need a request by the owner (A-035). The PDF beside them has no personal data and no links; it stays until research files move |
 | 3. Session recording at 100% | Confirmed: `src/lib/services/mixpanel.ts` | no | Off. Privacy text on the About page; `MIXPANEL_TRACKING.md` corrected |
 | 4. Phase 1 model costs | Confirmed: `static/content/llm-opinions/phase-1/` says $94.8B and $27B. The "$65B consensus" beside them had no source either | no | Fixed in `src/lib/services/llm-content.ts`; that consensus figure is gone |
 | 5. Rule on two falsifiers | See section 6 | partly | A-026, A-008 |
@@ -125,7 +125,7 @@ We checked only Paper 02 and the acceptance claim of Paper 01. All five stay dra
 | Point | Check | Radar | What we do |
 |---|---|---|---|
 | 01: 85% falls to 54% and 26% | Not checked | no | Notice on rq-1-12; A-029 |
-| 02: "NS-3" curve is a formula | Confirmed: no output, no installation on this machine | no | Post corrected; A-030 |
+| 02: "NS-3" curve is a formula | Confirmed: no output, no installation on this machine | no | Run for real on 2026-12-24: design point holds, three other figures did not; A-030 done, A-034 |
 | 03: vote counts | Not checked | no | A-031 |
 | 04: sources | Not checked | no | A-032 |
 | 05: 90.4% falls to 62% and 28% | Not checked | no | A-033 |
