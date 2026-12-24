@@ -32,13 +32,18 @@ def test_optics_stage_follows_the_emitter_model():
     assert q(pl.tri(np.random.default_rng(0), "optical_path", 20_000)) == pytest.approx(q(r["optics"]), rel=0.02)
     chain = q(pl.chain_efficiency("direct_relay"))
     assert chain == pytest.approx(q(r["eff"]), rel=0.03)
-    assert q(np.random.default_rng(0).triangular(*sb.RANGES["eff"], 20_000)) == pytest.approx(chain, rel=0.03)
+    heat = pl.tri(np.random.default_rng(99), "film_heat", 20_000)
+    assert q(np.random.default_rng(0).triangular(*sb.RANGES["eff"], 20_000)) == pytest.approx(q(pl.chain_efficiency("direct_relay") * heat), rel=0.03)
 
 
 def test_smaller_emitter_needs_a_larger_heavier_receiver():
     a, b = pl.relay(1e9, 10), pl.relay(1e9, 10, emitter=240)
     assert a["rx_d"] == pytest.approx(6520, abs=20) and b["rx_d"] == pytest.approx(3768, abs=20)
-    assert a["mass"] / 1e6 == pytest.approx(80, abs=1) and a["extra_radiator"] == 0
+    # by hand: 33.4 km2 x 1 kg + 10 x 0.778 km2 x 6 kg = 80 kt, and radiators for the transmitters' heat
+    assert (a["parts"]["receiver"] + a["parts"]["transmitter"]) / 1e6 == pytest.approx(80, abs=1)
+    rf = 10e9 / np.prod([pl.STAGE[k][1] for k in ("rf_collection", "atmosphere_rf", "rectenna", "grid")])
+    heat = rf * (1 / np.prod([pl.STAGE[k][1] for k in ("dc_dc", "dc_to_rf", "antenna")]) - 1)
+    assert a["extra_radiator"] >= heat / (2 * 0.88 * pl.SIGMA * 360**4) * 0.999
 
 
 def test_emitter_sheet_slows_the_build_up():
@@ -65,7 +70,7 @@ def test_microwave_pair_respects_beam_limit_and_diffraction():
 
 def test_relay_energy_balance():
     r = pl.relay(1e9, 3)
-    assert r["light_in"] * 0.55 * 0.75 * 0.72 == pytest.approx(3e9)
+    assert r["light_in"] * np.prod([pl.STAGE[k][1] for k in pl.CHAINS["direct_relay"][2:]]) == pytest.approx(3e9)
     assert r["waste"] < r["light_in"]
 
 
@@ -75,10 +80,16 @@ def mode(**kw):
 
 
 def test_more_factories_help_1TW_but_delay_the_first_100GW():
-    """Copying uses capacity that would otherwise make collectors, so a bigger target delays first power."""
-    a = sb.run(mode(), target_nodes=640, station_lead=20)[0]
-    b = sb.run(mode(), target_nodes=1280, station_lead=20)[0]
+    """Copying uses capacity that would otherwise make collectors, so a bigger target delays first power.
+    With the link of 2026-12-23; with the sourced one neither fleet reaches 1 TW (next test)."""
+    a = sb.run(mode(eff=0.097), target_nodes=640, station_lead=20)[0]
+    b = sb.run(mode(eff=0.097), target_nodes=1280, station_lead=20)[0]
     assert b[1000][0] < a[1000][0] and b[100][0] >= a[100][0]
+
+
+def test_sourced_link_needs_more_than_1280_factories_for_1TW():
+    assert np.isinf(sb.run(mode(), target_nodes=1280, station_lead=20)[0][1000][0])
+    assert np.isfinite(sb.run(mode(), target_nodes=5120, station_lead=20)[0][1000][0])
 
 
 def test_steady_state_matches_replacement_balance():
