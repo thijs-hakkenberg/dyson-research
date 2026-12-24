@@ -15,7 +15,8 @@ RANGES = {
     "film": (2000, 2900, 5000),        # m2/day per node, consensus
     "uptime": (0.5, 0.7, 0.85),        # assumed
     "fail": (0.02, 0.05, 0.10),        # factories lost per year, assumed
-    "eff": (0.066, 0.097, 0.142),      # link: triangle with the P10/50/90 of power_link_model direct_relay (8.1/10.0/12.3%)
+    "eff": (0.0162, 0.0283, 0.0554),   # UNIT_W to the grid: triangle with the P10/50/90 of power_link_model direct_relay
+                                       # times film_heat (2.3/3.2/4.5%, sourced inputs of 2026-12-24; before 8.1/10.0/12.3%)
     "st_peak": (15, 40, 80),           # ground stations finished per year at full pace, assumed
     "st_ramp": (8, 12, 20),            # yr from first station to full pace, assumed
     "relay_peak": (20, 60, 120),       # GW of relay per year at full pace, assumed
