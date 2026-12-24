@@ -553,6 +553,7 @@ def find_crossover(
     phased_k_years: int | None = None,
     earth_ramp: tuple[float, float] | None = None,
     use_piecewise: bool = True,
+    common_schedule: bool = False,
 ) -> int:
     """Find smallest N where ISRU cumulative <= Earth cumulative.
 
@@ -573,6 +574,10 @@ def find_crossover(
         If True (default), use piecewise schedule with explicit construction
         delay as primary ISRU schedule. The piecewise schedule sets
         n_dot(t) = 0 for t < t_c where t_c = t0 - 1.
+    common_schedule : bool
+        If True, Earth delivers unit n on the date the ISRU pathway delivers
+        it, so neither route gains from paying later (A-029). The default
+        (False) keeps the pathway-specific dates of the paper up to version AP.
     """
     r = params.get("r", 0.0) if discount else 0.0
 
@@ -607,6 +612,10 @@ def find_crossover(
             t_n_earth = earth_delivery_time_ramped(ns, prod_rate, t0_e, k_e)
         else:
             t_n_earth = earth_delivery_time(ns, prod_rate, earth_cap)
+        if common_schedule:
+            schedule = unit_to_time_piecewise if use_piecewise else unit_to_time
+            t_n_earth = schedule(ns, isru_prod_rate, params["t0"], k_ramp) \
+                + params.get("tau_transport", 0.0)
         discount_earth = (1.0 + r) ** (-t_n_earth)
         earth_cum = cumsum(earth_units * discount_earth)
     else:

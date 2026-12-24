@@ -234,6 +234,7 @@ def run_mc_loop(
     *,
     baseline_override: dict[str, Any] | None = None,
     k_years: int | None = 5,
+    common_schedule: bool = False,
 ) -> tuple[NDFloat, NDFloat]:
     """Execute the MC loop: for each sample, compute crossover at fixed r.
 
@@ -247,6 +248,8 @@ def run_mc_loop(
     baseline_override : dict or None
         If provided, use this as the base parameter set instead of BASELINE.
         Used for product archetype comparisons (AA2).
+    common_schedule : bool
+        If True, Earth delivers on the ISRU dates (A-029); see find_crossover.
 
     Returns (crossovers, permanent_mask) where permanent_mask[i] is True
     if run i has a permanent (not transient) crossover.
@@ -280,7 +283,8 @@ def run_mc_loop(
             p_launch_sampled = p["p_launch"]
             p["p_fuel"] = p_fuel_val
             p["p_ops_launch"] = max(p_launch_sampled - p_fuel_val, 0)
-        crossovers[i] = find_crossover(p, n_max, discount=True, phased_k_years=k_years)
+        crossovers[i] = find_crossover(p, n_max, discount=True, phased_k_years=k_years,
+                                       common_schedule=common_schedule)
         permanent[i] = is_permanent_crossover(p)
     return crossovers, permanent, n_clamped
 
