@@ -1,0 +1,9904 @@
+{
+ "units": "programme years; billions of constant dollars; lists are P10, P50, P90",
+ "draws": 20000,
+ "inputs": {
+  "desk": {
+   "range": [
+    1.0,
+    1.5,
+    2.5
+   ],
+   "source": "assumed: demand, cost and target studies (rq-0-58, 0-57, 0-61)"
+  },
+  "scout_pdr": {
+   "range": [
+    1.0,
+    1.5,
+    2.0
+   ],
+   "source": "gate 0a-scout-pdr, months 12-24"
+  },
+  "scout_build": {
+   "range": [
+    2.5,
+    3.5,
+    5.0
+   ],
+   "source": "g-scout-flight, months 48-108, less the PDR date; shape assumed"
+  },
+  "scout_flight": {
+   "range": [
+    1.5,
+    2.0,
+    3.0
+   ],
+   "source": "assumed: cruise and sampling"
+  },
+  "scout_again": {
+   "range": [
+    1.5,
+    2.5,
+    3.0
+   ],
+   "source": "g-target: one further wave, at most 36 months"
+  },
+  "rd1": {
+   "range": [
+    2.0,
+    3.0,
+    4.0
+   ],
+   "source": "0a-mtr, months 24-60; TRL 4"
+  },
+  "pf_build": {
+   "range": [
+    3.0,
+    4.0,
+    5.5
+   ],
+   "source": "pf-results, months 84-144, less cruise and review; shape assumed"
+  },
+  "window": {
+   "range": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "source": "assumed: wait for a launch window"
+  },
+  "pf_cruise": {
+   "range": [
+    1.0,
+    1.75,
+    3.0
+   ],
+   "source": "bom-0-12: 1.5-2 yr, GPT 1-3"
+  },
+  "pf_work": {
+   "range": [
+    0.5,
+    0.6,
+    1.0
+   ],
+   "source": "bom-0-12: KDP-0B on about 6 months of surface data"
+  },
+  "pf_again": {
+   "range": [
+    2.0,
+    2.5,
+    3.5
+   ],
+   "source": "assumed: rebuild of the pathfinder"
+  },
+  "ep_rig": {
+   "range": [
+    1.5,
+    2.0,
+    3.0
+   ],
+   "source": "bom-0-11: start wear tests in year 1-2, own cells built meanwhile"
+  },
+  "ep_wear": {
+   "range": [
+    1.4,
+    2.0,
+    2.9
+   ],
+   "source": "bom-0-11: 10-20 thousand hours before KDP-0B, at 80% running time"
+  },
+  "robot_demo": {
+   "range": [
+    2.5,
+    3.5,
+    5.0
+   ],
+   "source": "assumed: mating and robotics shown in Earth orbit after rd1"
+  },
+  "review": {
+   "range": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "source": "assumed: gate review"
+  },
+  "licence_again": {
+   "range": [
+    1.0,
+    1.5,
+    2.0
+   ],
+   "source": "ruling G-1.3: one bounded reapplication; length assumed"
+  },
+  "ob": {
+   "range": [
+    3.0,
+    5.0,
+    6.5
+   ],
+   "source": "bom-0-11: 3-5 yr; bom-0-10: 6-6.5 yr"
+  },
+  "p_target": {
+   "range": [
+    0.15,
+    0.35,
+    0.55
+   ],
+   "source": "assumed: a scout wave finds no usable target (D-01 A3)"
+  },
+  "p_pf": {
+   "range": [
+    0.1,
+    0.2,
+    0.35
+   ],
+   "source": "pathfinder lost: NASA TM-2018-220034 small satellites 24%; a review of Mars missions has 26 setbacks in 44"
+  },
+  "p_licence": {
+   "range": [
+    0.1,
+    0.25,
+    0.4
+   ],
+   "source": "assumed: first licence request refused"
+  },
+  "p_econ": {
+   "range": [
+    0.1,
+    0.3,
+    0.5
+   ],
+   "source": "assumed: 0B passes demand and economics; rq-0-61 has it at 2-6 times Earth supply and ruling G-1.7 then needs the owner"
+  },
+  "p_ep": {
+   "range": [
+    0.1,
+    0.25,
+    0.5
+   ],
+   "source": "assumed: the first wear test fails and is repeated"
+  },
+  "desk_catch": {
+   "range": [
+    0.5,
+    0.7,
+    0.9
+   ],
+   "source": "assumed: desk studies see a 'no' that the gate would give"
+  },
+  "desk_false": {
+   "range": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "source": "assumed: desk studies stop a 0B that would have passed"
+  },
+  "collector": {
+   "range": [
+    2.5,
+    3.0,
+    4.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 36 months; spread assumed"
+  },
+  "blanket": {
+   "range": [
+    3.0,
+    4.0,
+    5.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 48 months; spread assumed"
+  },
+  "pilot": {
+   "range": [
+    1.0,
+    1.5,
+    3.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 12 months; bom-1-1 wants 3-10 pathfinder flights"
+  },
+  "node_design": {
+   "range": [
+    2.5,
+    3.0,
+    4.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 36 months"
+  },
+  "node_build": {
+   "range": [
+    1.5,
+    2.0,
+    3.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 24 months"
+  },
+  "robots": {
+   "range": [
+    3.0,
+    4.0,
+    5.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 48 months"
+  },
+  "control": {
+   "range": [
+    3.0,
+    4.0,
+    5.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 48 months, after collector design"
+  },
+  "tugs": {
+   "range": [
+    2.5,
+    3.0,
+    4.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 36 months"
+  },
+  "tug_fleet": {
+   "range": [
+    1.5,
+    2.0,
+    3.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 24 months"
+  },
+  "driver_design": {
+   "range": [
+    4.0,
+    5.0,
+    6.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 60 months"
+  },
+  "driver_install": {
+   "range": [
+    2.5,
+    3.0,
+    4.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 36 months"
+  },
+  "batch": {
+   "range": [
+    0.75,
+    1.0,
+    1.5
+   ],
+   "source": "content.ts PHASE_1_TIMELINE 12 months"
+  },
+  "first100": {
+   "range": [
+    3.0,
+    4.0,
+    5.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE months 108-156"
+  },
+  "to1000": {
+   "range": [
+    7.0,
+    9.5,
+    12.0
+   ],
+   "source": "content.ts PHASE_1_TIMELINE month 156 to months 240-300"
+  },
+  "d_collector": {
+   "range": [
+    0.03,
+    0.05,
+    0.08
+   ],
+   "source": "assumed: design plus pilot of 3-10 units and the pilot line"
+  },
+  "d_blanket": {
+   "range": [
+    0.05,
+    0.08,
+    0.12
+   ],
+   "source": "assumed"
+  },
+  "d_node": {
+   "range": [
+    0.15,
+    0.2,
+    0.3
+   ],
+   "source": "assumed"
+  },
+  "d_robots": {
+   "range": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "source": "assumed"
+  },
+  "d_control": {
+   "range": [
+    0.5,
+    0.6,
+    0.75
+   ],
+   "source": "assumed"
+  },
+  "d_tugs": {
+   "range": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "source": "assumed"
+  },
+  "d_lunar": {
+   "range": [
+    0.1,
+    0.15,
+    0.25
+   ],
+   "source": "assumed: drivers, plant and catcher"
+  },
+  "node_ops": {
+   "range": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "source": "assumed: share of the node's cost after launch; bom-1-4 totals cover 5-10 yr of use"
+  },
+  "nre_p1": {
+   "range": [
+    0.25,
+    0.35,
+    0.5
+   ],
+   "source": "assumed: share of bom-0-11 that Phase 1 needs too (tug propulsion, mating, autonomy, comms)"
+  },
+  "nre_r1": {
+   "range": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "source": "assumed: share of the 0B-only part spent before the mid-term review"
+  },
+  "core": {
+   "range": [
+    0.05,
+    0.1,
+    0.2
+   ],
+   "source": "assumed: $B a year for programme management; no BOM line owns it (rq-0-87)"
+  },
+  "hold": {
+   "range": [
+    0.1,
+    0.2,
+    0.32
+   ],
+   "source": "share of the yearly rate kept while waiting for the gate; top from bom-0-10, 40 of 125 people"
+  },
+  "p_node": {
+   "range": [
+    0.2,
+    0.35,
+    0.6
+   ],
+   "source": "assumed: KDP-0B changes the node; D-04 re-decides its place there"
+  },
+  "f_node": {
+   "range": [
+    0.1,
+    0.3,
+    0.6
+   ],
+   "source": "assumed: share of the node design done again"
+  },
+  "p_route": {
+   "range": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "source": "assumed: the first power goes by geostationary arrays (rq-2-37)"
+  },
+  "t_route": {
+   "range": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "source": "assumed: year in which that is settled"
+  },
+  "f_route": {
+   "range": [
+    0.2,
+    0.4,
+    0.7
+   ],
+   "source": "assumed: share of collector design and pilot done again"
+  }
+ },
+ "slips": "40 NASA missions: schedule growth median 16.1%, mean 21.5%, largest 84.2%, least 0 (Bitten, Emmons, Freaner)",
+ "options": {
+  "A sequential": {
+   "start": [
+    11.41,
+    14.69,
+    18.18
+   ],
+   "kdp": [
+    11.31,
+    13.65,
+    15.0
+   ],
+   "end0": [
+    11.41,
+    14.69,
+    18.18
+   ],
+   "node": [
+    18.54,
+    21.74,
+    25.46
+   ],
+   "first": [
+    25.63,
+    29.13,
+    33.4
+   ],
+   "end": [
+    34.94,
+    38.68,
+    43.08
+   ],
+   "total": [
+    151.36,
+    271.97,
+    511.69
+   ],
+   "pv2": [
+    91.41,
+    159.64,
+    296.72
+   ],
+   "pv7": [
+    32.03,
+    51.89,
+    91.26
+   ],
+   "peak": [
+    8.56,
+    16.64,
+    33.77
+   ],
+   "peak_year": [
+    20.5,
+    31.5,
+    38.5
+   ],
+   "peak_before_gate": [
+    1.22,
+    2.02,
+    4.05
+   ],
+   "mean_y4_10": [
+    0.84,
+    1.3,
+    2.08
+   ],
+   "mean_y10_15": [
+    0.56,
+    1.33,
+    4.35
+   ],
+   "peak_20": [
+    3.6,
+    7.69,
+    17.47
+   ],
+   "phase0": [
+    8.95,
+    15.27,
+    43.31
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_total": 310.9,
+   "share_0B_goes_ahead": 0.157
+  },
+  "A sequential + small 0A": {
+   "start": [
+    8.44,
+    11.53,
+    16.81
+   ],
+   "kdp": [
+    7.71,
+    10.72,
+    15.0
+   ],
+   "end0": [
+    8.44,
+    11.53,
+    16.81
+   ],
+   "node": [
+    15.58,
+    19.28,
+    24.73
+   ],
+   "first": [
+    22.63,
+    27.17,
+    32.76
+   ],
+   "end": [
+    31.98,
+    36.68,
+    42.3
+   ],
+   "total": [
+    144.24,
+    264.55,
+    503.71
+   ],
+   "pv2": [
+    88.53,
+    158.87,
+    300.53
+   ],
+   "pv7": [
+    31.05,
+    52.73,
+    98.25
+   ],
+   "peak": [
+    8.5,
+    16.62,
+    33.78
+   ],
+   "peak_year": [
+    18.5,
+    29.5,
+    37.5
+   ],
+   "peak_before_gate": [
+    0.71,
+    1.45,
+    3.29
+   ],
+   "mean_y4_10": [
+    0.52,
+    1.11,
+    2.05
+   ],
+   "mean_y10_15": [
+    0.68,
+    2.55,
+    8.25
+   ],
+   "peak_20": [
+    3.93,
+    8.58,
+    19.53
+   ],
+   "phase0": [
+    3.46,
+    7.92,
+    29.83
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_total": 303.5,
+   "share_0B_goes_ahead": 0.102
+  },
+  "C at KDP-0B": {
+   "start": [
+    11.31,
+    13.65,
+    15.0
+   ],
+   "kdp": [
+    11.31,
+    13.65,
+    15.0
+   ],
+   "end0": [
+    11.41,
+    14.69,
+    18.18
+   ],
+   "node": [
+    18.38,
+    21.12,
+    23.08
+   ],
+   "first": [
+    25.42,
+    28.47,
+    31.44
+   ],
+   "end": [
+    34.66,
+    37.94,
+    41.21
+   ],
+   "total": [
+    151.3,
+    271.81,
+    511.48
+   ],
+   "pv2": [
+    92.03,
+    162.1,
+    301.52
+   ],
+   "pv7": [
+    32.5,
+    53.92,
+    96.08
+   ],
+   "peak": [
+    8.74,
+    16.85,
+    33.86
+   ],
+   "peak_year": [
+    19.5,
+    30.5,
+    36.5
+   ],
+   "peak_before_gate": [
+    1.23,
+    2.06,
+    4.74
+   ],
+   "mean_y4_10": [
+    0.84,
+    1.3,
+    2.08
+   ],
+   "mean_y10_15": [
+    0.56,
+    1.38,
+    5.2
+   ],
+   "peak_20": [
+    3.8,
+    8.98,
+    19.98
+   ],
+   "phase0": [
+    8.95,
+    15.27,
+    43.31
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_total": 310.8,
+   "share_0B_goes_ahead": 0.157
+  },
+  "C at KDP-0B + small 0A": {
+   "start": [
+    7.71,
+    10.72,
+    15.0
+   ],
+   "kdp": [
+    7.71,
+    10.72,
+    15.0
+   ],
+   "end0": [
+    8.44,
+    11.53,
+    16.81
+   ],
+   "node": [
+    14.79,
+    18.49,
+    22.78
+   ],
+   "first": [
+    21.79,
+    26.36,
+    30.8
+   ],
+   "end": [
+    31.12,
+    35.83,
+    40.54
+   ],
+   "total": [
+    144.06,
+    264.5,
+    503.56
+   ],
+   "pv2": [
+    89.75,
+    161.9,
+    307.11
+   ],
+   "pv7": [
+    32.15,
+    55.65,
+    104.83
+   ],
+   "peak": [
+    8.63,
+    16.78,
+    33.81
+   ],
+   "peak_year": [
+    17.5,
+    28.5,
+    35.5
+   ],
+   "peak_before_gate": [
+    0.89,
+    1.73,
+    4.16
+   ],
+   "mean_y4_10": [
+    0.71,
+    1.31,
+    2.38
+   ],
+   "mean_y10_15": [
+    0.69,
+    3.27,
+    9.92
+   ],
+   "peak_20": [
+    4.2,
+    9.56,
+    20.91
+   ],
+   "phase0": [
+    3.46,
+    7.92,
+    29.83
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_total": 303.3,
+   "share_0B_goes_ahead": 0.102
+  },
+  "M1 year 8, design and pilot": {
+   "start": [
+    8.0,
+    8.0,
+    8.0
+   ],
+   "kdp": [
+    11.31,
+    13.65,
+    15.0
+   ],
+   "end0": [
+    11.41,
+    14.69,
+    18.18
+   ],
+   "node": [
+    15.05,
+    16.96,
+    18.79
+   ],
+   "first": [
+    22.61,
+    25.31,
+    27.96
+   ],
+   "end": [
+    32.0,
+    35.03,
+    38.02
+   ],
+   "total": [
+    151.43,
+    272.19,
+    512.6
+   ],
+   "pv2": [
+    96.57,
+    170.3,
+    317.12
+   ],
+   "pv7": [
+    37.4,
+    62.44,
+    110.47
+   ],
+   "peak": [
+    9.8,
+    19.12,
+    39.46
+   ],
+   "peak_year": [
+    23.5,
+    26.5,
+    29.5
+   ],
+   "peak_before_gate": [
+    2.45,
+    4.29,
+    9.44
+   ],
+   "mean_y4_10": [
+    1.4,
+    2.03,
+    2.97
+   ],
+   "mean_y10_15": [
+    2.08,
+    4.08,
+    9.25
+   ],
+   "peak_20": [
+    4.33,
+    8.92,
+    19.04
+   ],
+   "phase0": [
+    8.95,
+    15.27,
+    43.31
+   ],
+   "p1_at_risk": [
+    5.08,
+    10.95,
+    22.48
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    1.83
+   ],
+   "held": [
+    0.0,
+    0.14,
+    0.86
+   ],
+   "mean_total": 311.3,
+   "share_0B_goes_ahead": 0.157
+  },
+  "M1 year 8, design and pilot + small 0A": {
+   "start": [
+    8.0,
+    8.0,
+    8.0
+   ],
+   "kdp": [
+    7.71,
+    10.72,
+    15.0
+   ],
+   "end0": [
+    8.44,
+    11.53,
+    16.81
+   ],
+   "node": [
+    14.68,
+    16.16,
+    18.51
+   ],
+   "first": [
+    21.62,
+    24.3,
+    27.44
+   ],
+   "end": [
+    30.82,
+    33.93,
+    37.44
+   ],
+   "total": [
+    144.25,
+    264.63,
+    504.24
+   ],
+   "pv2": [
+    92.31,
+    166.82,
+    316.52
+   ],
+   "pv7": [
+    35.34,
+    61.05,
+    112.6
+   ],
+   "peak": [
+    9.17,
+    18.09,
+    37.26
+   ],
+   "peak_year": [
+    21.5,
+    26.5,
+    30.5
+   ],
+   "peak_before_gate": [
+    0.96,
+    3.3,
+    7.63
+   ],
+   "mean_y4_10": [
+    1.09,
+    1.79,
+    2.89
+   ],
+   "mean_y10_15": [
+    2.35,
+    4.89,
+    10.93
+   ],
+   "peak_20": [
+    4.61,
+    9.49,
+    20.34
+   ],
+   "phase0": [
+    3.46,
+    7.92,
+    29.83
+   ],
+   "p1_at_risk": [
+    0.0,
+    5.01,
+    19.26
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    1.19
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.71
+   ],
+   "mean_total": 303.7,
+   "share_0B_goes_ahead": 0.102
+  },
+  "M2 year 8, all development": {
+   "start": [
+    8.0,
+    8.0,
+    8.0
+   ],
+   "kdp": [
+    11.31,
+    13.65,
+    15.0
+   ],
+   "end0": [
+    11.41,
+    14.69,
+    18.18
+   ],
+   "node": [
+    15.05,
+    16.96,
+    18.79
+   ],
+   "first": [
+    21.67,
+    23.48,
+    25.84
+   ],
+   "end": [
+    30.76,
+    33.05,
+    35.63
+   ],
+   "total": [
+    151.25,
+    271.98,
+    512.34
+   ],
+   "pv2": [
+    99.76,
+    176.58,
+    330.53
+   ],
+   "pv7": [
+    41.37,
+    69.79,
+    126.57
+   ],
+   "peak": [
+    8.73,
+    17.04,
+    33.86
+   ],
+   "peak_year": [
+    14.5,
+    26.5,
+    31.5
+   ],
+   "peak_before_gate": [
+    3.41,
+    6.22,
+    12.89
+   ],
+   "mean_y4_10": [
+    1.7,
+    2.52,
+    3.97
+   ],
+   "mean_y10_15": [
+    3.22,
+    6.08,
+    12.76
+   ],
+   "peak_20": [
+    5.43,
+    11.53,
+    24.89
+   ],
+   "phase0": [
+    8.95,
+    15.27,
+    43.31
+   ],
+   "p1_at_risk": [
+    9.07,
+    20.7,
+    45.19
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    1.83
+   ],
+   "held": [
+    0.0,
+    0.14,
+    0.86
+   ],
+   "mean_total": 311.1,
+   "share_0B_goes_ahead": 0.157
+  },
+  "M2 year 8, all development + small 0A": {
+   "start": [
+    8.0,
+    8.0,
+    8.0
+   ],
+   "kdp": [
+    7.71,
+    10.72,
+    15.0
+   ],
+   "end0": [
+    8.44,
+    11.53,
+    16.81
+   ],
+   "node": [
+    14.68,
+    16.16,
+    18.51
+   ],
+   "first": [
+    21.5,
+    23.28,
+    25.66
+   ],
+   "end": [
+    30.56,
+    32.85,
+    35.48
+   ],
+   "total": [
+    144.08,
+    264.48,
+    503.97
+   ],
+   "pv2": [
+    93.91,
+    170.77,
+    324.46
+   ],
+   "pv7": [
+    37.56,
+    65.71,
+    122.87
+   ],
+   "peak": [
+    8.65,
+    16.89,
+    33.81
+   ],
+   "peak_year": [
+    14.5,
+    26.5,
+    31.5
+   ],
+   "peak_before_gate": [
+    0.97,
+    4.49,
+    10.71
+   ],
+   "mean_y4_10": [
+    1.2,
+    2.11,
+    3.67
+   ],
+   "mean_y10_15": [
+    3.3,
+    6.18,
+    12.72
+   ],
+   "peak_20": [
+    5.4,
+    11.21,
+    24.3
+   ],
+   "phase0": [
+    3.46,
+    7.92,
+    29.83
+   ],
+   "p1_at_risk": [
+    0.0,
+    9.15,
+    38.17
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    1.19
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.71
+   ],
+   "mean_total": 303.5,
+   "share_0B_goes_ahead": 0.102
+  },
+  "D1 target gate, design and pilot": {
+   "start": [
+    7.42,
+    9.01,
+    11.36
+   ],
+   "kdp": [
+    11.31,
+    13.65,
+    15.0
+   ],
+   "end0": [
+    11.41,
+    14.69,
+    18.18
+   ],
+   "node": [
+    15.35,
+    17.51,
+    19.7
+   ],
+   "first": [
+    22.99,
+    25.63,
+    28.43
+   ],
+   "end": [
+    32.39,
+    35.32,
+    38.37
+   ],
+   "total": [
+    151.41,
+    271.95,
+    512.18
+   ],
+   "pv2": [
+    95.68,
+    169.14,
+    314.42
+   ],
+   "pv7": [
+    36.39,
+    60.82,
+    108.44
+   ],
+   "peak": [
+    9.62,
+    18.85,
+    38.79
+   ],
+   "peak_year": [
+    23.5,
+    26.5,
+    31.5
+   ],
+   "peak_before_gate": [
+    2.11,
+    3.88,
+    8.75
+   ],
+   "mean_y4_10": [
+    0.99,
+    1.67,
+    2.77
+   ],
+   "mean_y10_15": [
+    1.81,
+    3.65,
+    8.51
+   ],
+   "peak_20": [
+    4.55,
+    9.38,
+    19.65
+   ],
+   "phase0": [
+    8.95,
+    15.27,
+    43.31
+   ],
+   "p1_at_risk": [
+    1.14,
+    8.67,
+    19.0
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    1.58
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.52
+   ],
+   "mean_total": 311.1,
+   "share_0B_goes_ahead": 0.157
+  },
+  "D1 target gate, design and pilot + small 0A": {
+   "start": [
+    7.22,
+    8.43,
+    10.74
+   ],
+   "kdp": [
+    7.71,
+    10.72,
+    15.0
+   ],
+   "end0": [
+    8.44,
+    11.53,
+    16.81
+   ],
+   "node": [
+    14.46,
+    16.86,
+    19.17
+   ],
+   "first": [
+    21.46,
+    24.8,
+    27.89
+   ],
+   "end": [
+    30.75,
+    34.35,
+    37.81
+   ],
+   "total": [
+    144.18,
+    264.58,
+    503.83
+   ],
+   "pv2": [
+    91.8,
+    166.21,
+    315.0
+   ],
+   "pv7": [
+    34.64,
+    60.12,
+    111.13
+   ],
+   "peak": [
+    9.04,
+    17.88,
+    36.69
+   ],
+   "peak_year": [
+    17.5,
+    26.5,
+    31.5
+   ],
+   "peak_before_gate": [
+    1.06,
+    2.9,
+    7.07
+   ],
+   "mean_y4_10": [
+    0.85,
+    1.58,
+    2.87
+   ],
+   "mean_y10_15": [
+    2.12,
+    4.51,
+    10.6
+   ],
+   "peak_20": [
+    4.8,
+    9.87,
+    20.88
+   ],
+   "phase0": [
+    3.46,
+    7.92,
+    29.83
+   ],
+   "p1_at_risk": [
+    0.0,
+    2.06,
+    16.58
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    0.98
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.49
+   ],
+   "mean_total": 303.6,
+   "share_0B_goes_ahead": 0.102
+  },
+  "D2 target gate, all development": {
+   "start": [
+    7.42,
+    9.01,
+    11.36
+   ],
+   "kdp": [
+    11.31,
+    13.65,
+    15.0
+   ],
+   "end0": [
+    11.41,
+    14.69,
+    18.18
+   ],
+   "node": [
+    15.35,
+    17.51,
+    19.7
+   ],
+   "first": [
+    21.93,
+    24.37,
+    27.6
+   ],
+   "end": [
+    31.1,
+    33.93,
+    37.37
+   ],
+   "total": [
+    151.31,
+    271.8,
+    512.09
+   ],
+   "pv2": [
+    97.96,
+    173.33,
+    324.97
+   ],
+   "pv7": [
+    38.92,
+    66.07,
+    121.2
+   ],
+   "peak": [
+    8.78,
+    17.08,
+    34.0
+   ],
+   "peak_year": [
+    15.5,
+    26.5,
+    32.5
+   ],
+   "peak_before_gate": [
+    2.77,
+    5.58,
+    11.88
+   ],
+   "mean_y4_10": [
+    1.02,
+    1.88,
+    3.54
+   ],
+   "mean_y10_15": [
+    2.47,
+    5.21,
+    11.57
+   ],
+   "peak_20": [
+    5.45,
+    11.6,
+    24.95
+   ],
+   "phase0": [
+    8.95,
+    15.27,
+    43.31
+   ],
+   "p1_at_risk": [
+    2.24,
+    15.88,
+    37.84
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    1.58
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.52
+   ],
+   "mean_total": 311.0,
+   "share_0B_goes_ahead": 0.157
+  },
+  "D2 target gate, all development + small 0A": {
+   "start": [
+    7.22,
+    8.43,
+    10.74
+   ],
+   "kdp": [
+    7.71,
+    10.72,
+    15.0
+   ],
+   "end0": [
+    8.44,
+    11.53,
+    16.81
+   ],
+   "node": [
+    14.46,
+    16.86,
+    19.17
+   ],
+   "first": [
+    21.35,
+    23.8,
+    27.01
+   ],
+   "end": [
+    30.53,
+    33.36,
+    36.74
+   ],
+   "total": [
+    144.02,
+    264.5,
+    503.82
+   ],
+   "pv2": [
+    93.05,
+    169.0,
+    321.42
+   ],
+   "pv7": [
+    35.99,
+    63.47,
+    119.4
+   ],
+   "peak": [
+    8.65,
+    16.93,
+    33.95
+   ],
+   "peak_year": [
+    15.5,
+    26.5,
+    32.5
+   ],
+   "peak_before_gate": [
+    1.09,
+    3.73,
+    9.89
+   ],
+   "mean_y4_10": [
+    0.88,
+    1.71,
+    3.4
+   ],
+   "mean_y10_15": [
+    2.76,
+    5.61,
+    11.99
+   ],
+   "peak_20": [
+    5.4,
+    11.26,
+    24.36
+   ],
+   "phase0": [
+    3.46,
+    7.92,
+    29.83
+   ],
+   "p1_at_risk": [
+    0.0,
+    3.84,
+    32.62
+   ],
+   "rework": [
+    0.0,
+    0.0,
+    0.98
+   ],
+   "held": [
+    0.0,
+    0.0,
+    0.49
+   ],
+   "mean_total": 303.5,
+   "share_0B_goes_ahead": 0.102
+  },
+  "B1 year 4, design and pilot": {
+   "start": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "kdp": [
+    11.31,
+    13.65,
+    15.0
+   ],
+   "end0": [
+    11.41,
+    14.69,
+    18.18
+   ],
+   "node": [
+    14.11,
+    16.81,
+    18.75
+   ],
+   "first": [
+    22.34,
+    25.26,
+    27.95
+   ],
+   "end": [
+    31.82,
+    34.99,
+    38.01
+   ],
+   "total": [
+    152.24,
+    273.47,
+    514.96
+   ],
+   "pv2": [
+    98.02,
+    172.53,
+    321.12
+   ],
+   "pv7": [
+    39.1,
+    65.46,
+    116.29
+   ],
+   "peak": [
+    9.79,
+    19.14,
+    39.56
+   ],
+   "peak_year": [
+    22.5,
+    26.5,
+    29.5
+   ],
+   "peak_before_gate": [
+    3.02,
+    4.84,
+    9.02
+   ],
+   "mean_y4_10": [
+    2.31,
+    3.52,
+    5.51
+   ],
+   "mean_y10_15": [
+    1.2,
+    2.74,
+    7.58
+   ],
+   "peak_20": [
+    4.09,
+    8.21,
+    17.98
+   ],
+   "phase0": [
+    8.95,
+    15.27,
+    43.31
+   ],
+   "p1_at_risk": [
+    8.2,
+    15.68,
+    29.99
+   ],
+   "rework": [
+    0.0,
+    0.09,
+    2.2
+   ],
+   "held": [
+    0.44,
+    1.34,
+    3.35
+   ],
+   "mean_total": 312.9,
+   "share_0B_goes_ahead": 0.157
+  },
+  "B1 year 4, design and pilot + small 0A": {
+   "start": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "kdp": [
+    7.71,
+    10.72,
+    15.0
+   ],
+   "end0": [
+    8.44,
+    11.53,
+    16.81
+   ],
+   "node": [
+    11.17,
+    14.22,
+    18.44
+   ],
+   "first": [
+    18.85,
+    23.05,
+    27.34
+   ],
+   "end": [
+    28.35,
+    32.82,
+    37.37
+   ],
+   "total": [
+    144.49,
+    265.34,
+    505.6
+   ],
+   "pv2": [
+    94.99,
+    171.25,
+    324.94
+   ],
+   "pv7": [
+    38.61,
+    67.02,
+    124.52
+   ],
+   "peak": [
+    9.68,
+    19.06,
+    39.54
+   ],
+   "peak_year": [
+    19.5,
+    24.5,
+    28.5
+   ],
+   "peak_before_gate": [
+    2.62,
+    4.54,
+    8.9
+   ],
+   "mean_y4_10": [
+    2.2,
+    3.62,
+    6.24
+   ],
+   "mean_y10_15": [
+    1.39,
+    3.95,
+    9.73
+   ],
+   "peak_20": [
+    4.45,
+    9.73,
+    23.54
+   ],
+   "phase0": [
+    3.46,
+    7.92,
+    29.83
+   ],
+   "p1_at_risk": [
+    5.87,
+    12.43,
+    25.93
+   ],
+   "rework": [
+    0.0,
+    0.09,
+    2.07
+   ],
+   "held": [
+    0.0,
+    0.43,
+    2.81
+   ],
+   "mean_total": 304.7,
+   "share_0B_goes_ahead": 0.102
+  },
+  "B2 year 4, all development": {
+   "start": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "kdp": [
+    11.31,
+    13.65,
+    15.0
+   ],
+   "end0": [
+    11.41,
+    14.69,
+    18.18
+   ],
+   "node": [
+    14.11,
+    16.81,
+    18.75
+   ],
+   "first": [
+    20.04,
+    22.83,
+    25.36
+   ],
+   "end": [
+    29.3,
+    32.3,
+    35.18
+   ],
+   "total": [
+    151.96,
+    273.1,
+    514.67
+   ],
+   "pv2": [
+    102.59,
+    181.79,
+    341.57
+   ],
+   "pv7": [
+    45.11,
+    76.86,
+    141.34
+   ],
+   "peak": [
+    8.61,
+    16.67,
+    33.19
+   ],
+   "peak_year": [
+    14.5,
+    25.5,
+    31.5
+   ],
+   "peak_before_gate": [
+    4.03,
+    6.8,
+    13.58
+   ],
+   "mean_y4_10": [
+    3.33,
+    5.35,
+    9.46
+   ],
+   "mean_y10_15": [
+    1.72,
+    3.97,
+    11.28
+   ],
+   "peak_20": [
+    5.04,
+    10.73,
+    23.83
+   ],
+   "phase0": [
+    8.95,
+    15.27,
+    43.31
+   ],
+   "p1_at_risk": [
+    15.6,
+    29.67,
+    59.21
+   ],
+   "rework": [
+    0.0,
+    0.09,
+    2.2
+   ],
+   "held": [
+    0.44,
+    1.34,
+    3.35
+   ],
+   "mean_total": 312.6,
+   "share_0B_goes_ahead": 0.157
+  },
+  "B2 year 4, all development + small 0A": {
+   "start": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "kdp": [
+    7.71,
+    10.72,
+    15.0
+   ],
+   "end0": [
+    8.44,
+    11.53,
+    16.81
+   ],
+   "node": [
+    11.17,
+    14.22,
+    18.44
+   ],
+   "first": [
+    18.29,
+    21.56,
+    24.95
+   ],
+   "end": [
+    27.55,
+    31.02,
+    34.74
+   ],
+   "total": [
+    144.3,
+    265.11,
+    505.52
+   ],
+   "pv2": [
+    98.43,
+    178.64,
+    340.35
+   ],
+   "pv7": [
+    43.3,
+    76.25,
+    144.23
+   ],
+   "peak": [
+    8.52,
+    16.62,
+    33.24
+   ],
+   "peak_year": [
+    13.5,
+    24.5,
+    30.5
+   ],
+   "peak_before_gate": [
+    3.52,
+    6.27,
+    12.53
+   ],
+   "mean_y4_10": [
+    3.06,
+    5.26,
+    9.79
+   ],
+   "mean_y10_15": [
+    1.97,
+    5.48,
+    14.8
+   ],
+   "peak_20": [
+    5.45,
+    11.87,
+    26.28
+   ],
+   "phase0": [
+    3.46,
+    7.92,
+    29.83
+   ],
+   "p1_at_risk": [
+    10.24,
+    23.06,
+    50.77
+   ],
+   "rework": [
+    0.0,
+    0.09,
+    2.07
+   ],
+   "held": [
+    0.0,
+    0.43,
+    2.81
+   ],
+   "mean_total": 304.5,
+   "share_0B_goes_ahead": 0.102
+  }
+ },
+ "phase0": {
+  "full 0A": {
+   "mtr": [
+    2.8,
+    3.5,
+    4.5
+   ],
+   "ready": [
+    6.8,
+    7.9,
+    9.6
+   ],
+   "target": [
+    7.4,
+    9.0,
+    11.4
+   ],
+   "pathfinder": [
+    11.2,
+    13.3,
+    19.2
+   ],
+   "kdp": [
+    11.3,
+    13.6,
+    15.0
+   ],
+   "end0": [
+    11.4,
+    14.7,
+    18.2
+   ],
+   "share_late": 0.318,
+   "share_no_target": 0.131,
+   "share_econ": 0.302,
+   "share_stop": 0.0,
+   "share_go": 0.157,
+   "spent_on_0A_when_0B_does_not_go": [
+    8.6,
+    14.0,
+    22.8
+   ]
+  },
+  "small 0A": {
+   "mtr": [
+    4.6,
+    5.5,
+    6.8
+   ],
+   "ready": [
+    6.8,
+    7.9,
+    9.6
+   ],
+   "target": [
+    7.4,
+    9.0,
+    11.4
+   ],
+   "pathfinder": [
+    12.5,
+    14.4,
+    20.4
+   ],
+   "kdp": [
+    7.7,
+    10.7,
+    15.0
+   ],
+   "end0": [
+    8.4,
+    11.5,
+    16.8
+   ],
+   "share_late": 0.242,
+   "share_no_target": 0.131,
+   "share_econ": 0.302,
+   "share_stop": 0.514,
+   "share_go": 0.102,
+   "spent_on_0A_when_0B_does_not_go": [
+    3.4,
+    6.9,
+    18.2
+   ]
+  }
+ },
+ "small_0A_effect": {
+  "saving_when_stopped": [
+   5.4,
+   9.3,
+   16.3
+  ],
+  "kdp_later_when_not_stopped": [
+   0.0,
+   0.0,
+   1.89
+  ],
+  "end_C_earlier": [
+   -1.49,
+   1.24,
+   6.37
+  ],
+  "end_B1_earlier": [
+   -1.49,
+   1.23,
+   6.28
+  ],
+  "end_B2_earlier": [
+   -1.44,
+   0.0,
+   4.57
+  ],
+  "wrongly_stopped": 0.012
+ },
+ "paired": {
+  "B1 year 4, design and pilot against A sequential": {
+   "years_saved": [
+    2.0,
+    3.27,
+    8.2
+   ],
+   "share_earlier": 0.994,
+   "share_saving_under_1yr": 0.021,
+   "extra_per_year_y4_10": [
+    1.09,
+    2.09,
+    4.0
+   ],
+   "extra_peak_before_gate": [
+    1.26,
+    2.63,
+    5.64
+   ],
+   "extra_peak": [
+    -0.46,
+    2.32,
+    8.13
+   ],
+   "extra_total": [
+    0.11,
+    1.48,
+    4.43
+   ],
+   "mean_extra_total": 1.98,
+   "extra_pv2": [
+    5.59,
+    11.44,
+    26.35
+   ],
+   "extra_pv7": [
+    6.24,
+    12.28,
+    26.41
+   ],
+   "p1_at_risk": [
+    8.2,
+    15.68,
+    29.99
+   ]
+  },
+  "B2 year 4, all development against A sequential": {
+   "years_saved": [
+    4.28,
+    5.91,
+    10.77
+   ],
+   "share_earlier": 1.0,
+   "share_saving_under_1yr": 0.0,
+   "extra_per_year_y4_10": [
+    2.01,
+    3.94,
+    8.0
+   ],
+   "extra_peak_before_gate": [
+    2.17,
+    4.61,
+    10.2
+   ],
+   "extra_peak": [
+    -2.02,
+    0.02,
+    1.19
+   ],
+   "extra_total": [
+    -0.24,
+    1.17,
+    4.19
+   ],
+   "mean_extra_total": 1.66,
+   "extra_pv2": [
+    10.54,
+    21.39,
+    45.61
+   ],
+   "extra_pv7": [
+    12.36,
+    24.41,
+    51.5
+   ],
+   "p1_at_risk": [
+    15.6,
+    29.67,
+    59.21
+   ]
+  },
+  "B1 year 4, design and pilot against C at KDP-0B": {
+   "years_saved": [
+    1.95,
+    3.05,
+    4.2
+   ],
+   "share_earlier": 0.994,
+   "share_saving_under_1yr": 0.024,
+   "extra_per_year_y4_10": [
+    1.09,
+    2.09,
+    4.0
+   ],
+   "extra_peak_before_gate": [
+    1.15,
+    2.48,
+    5.25
+   ],
+   "extra_peak": [
+    -0.79,
+    2.11,
+    7.98
+   ],
+   "extra_total": [
+    0.25,
+    1.57,
+    4.51
+   ],
+   "mean_extra_total": 2.08,
+   "extra_pv2": [
+    5.28,
+    10.2,
+    19.96
+   ],
+   "extra_pv7": [
+    5.95,
+    11.14,
+    21.1
+   ],
+   "p1_at_risk": [
+    8.2,
+    15.68,
+    29.99
+   ]
+  },
+  "B2 year 4, all development against C at KDP-0B": {
+   "years_saved": [
+    4.16,
+    5.63,
+    7.21
+   ],
+   "share_earlier": 1.0,
+   "share_saving_under_1yr": 0.0,
+   "extra_per_year_y4_10": [
+    2.01,
+    3.94,
+    8.0
+   ],
+   "extra_peak_before_gate": [
+    2.07,
+    4.47,
+    9.81
+   ],
+   "extra_peak": [
+    -2.11,
+    0.02,
+    0.62
+   ],
+   "extra_total": [
+    -0.11,
+    1.26,
+    4.27
+   ],
+   "mean_extra_total": 1.77,
+   "extra_pv2": [
+    10.07,
+    19.6,
+    39.73
+   ],
+   "extra_pv7": [
+    11.8,
+    22.77,
+    46.5
+   ],
+   "p1_at_risk": [
+    15.6,
+    29.67,
+    59.21
+   ]
+  },
+  "D1 target gate, design and pilot against C at KDP-0B": {
+   "years_saved": [
+    0.65,
+    2.78,
+    3.86
+   ],
+   "share_earlier": 0.993,
+   "share_saving_under_1yr": 0.151,
+   "extra_per_year_y4_10": [
+    0.0,
+    0.21,
+    1.08
+   ],
+   "extra_peak_before_gate": [
+    0.08,
+    1.7,
+    4.59
+   ],
+   "extra_peak": [
+    -0.61,
+    1.61,
+    7.23
+   ],
+   "extra_total": [
+    -0.41,
+    -0.06,
+    1.52
+   ],
+   "mean_extra_total": 0.32,
+   "extra_pv2": [
+    1.82,
+    6.72,
+    14.4
+   ],
+   "extra_pv7": [
+    1.86,
+    6.74,
+    14.03
+   ],
+   "p1_at_risk": [
+    1.14,
+    8.67,
+    19.0
+   ]
+  },
+  "D2 target gate, all development against C at KDP-0B": {
+   "years_saved": [
+    0.71,
+    4.02,
+    5.73
+   ],
+   "share_earlier": 1.0,
+   "share_saving_under_1yr": 0.131,
+   "extra_per_year_y4_10": [
+    0.0,
+    0.38,
+    1.95
+   ],
+   "extra_peak_before_gate": [
+    0.77,
+    3.22,
+    8.11
+   ],
+   "extra_peak": [
+    -0.5,
+    0.0,
+    1.11
+   ],
+   "extra_total": [
+    -0.57,
+    -0.11,
+    1.36
+   ],
+   "mean_extra_total": 0.17,
+   "extra_pv2": [
+    2.39,
+    11.33,
+    25.71
+   ],
+   "extra_pv7": [
+    2.55,
+    12.03,
+    27.62
+   ],
+   "p1_at_risk": [
+    2.24,
+    15.88,
+    37.84
+   ]
+  },
+  "M1 year 8, design and pilot against C at KDP-0B": {
+   "years_saved": [
+    1.89,
+    2.96,
+    4.08
+   ],
+   "share_earlier": 0.994,
+   "share_saving_under_1yr": 0.025,
+   "extra_per_year_y4_10": [
+    0.34,
+    0.64,
+    1.22
+   ],
+   "extra_peak_before_gate": [
+    0.52,
+    2.14,
+    5.29
+   ],
+   "extra_peak": [
+    -0.71,
+    2.06,
+    7.88
+   ],
+   "extra_total": [
+    -0.38,
+    0.15,
+    1.95
+   ],
+   "mean_extra_total": 0.53,
+   "extra_pv2": [
+    3.94,
+    7.87,
+    15.82
+   ],
+   "extra_pv7": [
+    4.24,
+    8.07,
+    15.53
+   ],
+   "p1_at_risk": [
+    5.08,
+    10.95,
+    22.48
+   ]
+  },
+  "M2 year 8, all development against C at KDP-0B": {
+   "years_saved": [
+    3.14,
+    4.84,
+    6.54
+   ],
+   "share_earlier": 1.0,
+   "share_saving_under_1yr": 0.001,
+   "extra_per_year_y4_10": [
+    0.55,
+    1.09,
+    2.34
+   ],
+   "extra_peak_before_gate": [
+    1.45,
+    3.88,
+    9.09
+   ],
+   "extra_peak": [
+    -0.84,
+    0.01,
+    1.16
+   ],
+   "extra_total": [
+    -0.6,
+    -0.11,
+    1.74
+   ],
+   "mean_extra_total": 0.32,
+   "extra_pv2": [
+    6.67,
+    14.28,
+    30.25
+   ],
+   "extra_pv7": [
+    7.48,
+    15.47,
+    32.5
+   ],
+   "p1_at_risk": [
+    9.07,
+    20.7,
+    45.19
+   ]
+  },
+  "C at KDP-0B against A sequential": {
+   "years_saved": [
+    0.0,
+    0.0,
+    5.34
+   ],
+   "share_earlier": 0.157,
+   "share_saving_under_1yr": 0.843,
+   "extra_per_year_y4_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "extra_peak_before_gate": [
+    0.0,
+    0.0,
+    0.65
+   ],
+   "extra_peak": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "extra_total": [
+    -0.57,
+    0.0,
+    0.0
+   ],
+   "mean_extra_total": -0.11,
+   "extra_pv2": [
+    0.0,
+    0.0,
+    11.99
+   ],
+   "extra_pv7": [
+    0.0,
+    0.0,
+    10.63
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "B1 year 4, design and pilot against M1 year 8, design and pilot": {
+   "years_saved": [
+    0.0,
+    0.0,
+    0.04
+   ],
+   "share_earlier": 0.094,
+   "share_saving_under_1yr": 0.969,
+   "extra_per_year_y4_10": [
+    0.74,
+    1.45,
+    2.8
+   ],
+   "extra_peak_before_gate": [
+    -1.31,
+    0.48,
+    1.49
+   ],
+   "extra_peak": [
+    -0.04,
+    0.0,
+    0.0
+   ],
+   "extra_total": [
+    0.5,
+    1.29,
+    2.89
+   ],
+   "mean_extra_total": 1.55,
+   "extra_pv2": [
+    1.09,
+    2.19,
+    4.52
+   ],
+   "extra_pv7": [
+    1.51,
+    2.92,
+    5.8
+   ],
+   "p1_at_risk": [
+    8.2,
+    15.68,
+    29.99
+   ]
+  },
+  "B2 year 4, all development against M2 year 8, all development": {
+   "years_saved": [
+    0.0,
+    0.28,
+    2.63
+   ],
+   "share_earlier": 0.539,
+   "share_saving_under_1yr": 0.649,
+   "extra_per_year_y4_10": [
+    1.45,
+    2.82,
+    5.71
+   ],
+   "extra_peak_before_gate": [
+    -1.1,
+    0.47,
+    2.33
+   ],
+   "extra_peak": [
+    -1.67,
+    0.0,
+    0.04
+   ],
+   "extra_total": [
+    0.34,
+    1.21,
+    2.84
+   ],
+   "mean_extra_total": 1.46,
+   "extra_pv2": [
+    2.02,
+    4.57,
+    11.76
+   ],
+   "extra_pv7": [
+    3.04,
+    6.57,
+    16.03
+   ],
+   "p1_at_risk": [
+    15.6,
+    29.67,
+    59.21
+   ]
+  },
+  "B1 year 4, design and pilot against A sequential + small 0A": {
+   "years_saved": [
+    2.0,
+    3.55,
+    7.28
+   ],
+   "share_earlier": 0.996,
+   "share_saving_under_1yr": 0.016,
+   "extra_per_year_y4_10": [
+    1.19,
+    2.39,
+    4.84
+   ],
+   "extra_peak_before_gate": [
+    1.35,
+    2.85,
+    6.34
+   ],
+   "extra_peak": [
+    -0.49,
+    2.25,
+    8.09
+   ],
+   "extra_total": [
+    -0.46,
+    0.71,
+    3.59
+   ],
+   "mean_extra_total": 1.24,
+   "extra_pv2": [
+    5.43,
+    11.46,
+    26.15
+   ],
+   "extra_pv7": [
+    6.48,
+    13.14,
+    28.61
+   ],
+   "p1_at_risk": [
+    5.87,
+    12.43,
+    25.93
+   ]
+  },
+  "B2 year 4, all development against A sequential + small 0A": {
+   "years_saved": [
+    3.52,
+    5.35,
+    9.14
+   ],
+   "share_earlier": 1.0,
+   "share_saving_under_1yr": 0.0,
+   "extra_per_year_y4_10": [
+    2.05,
+    4.05,
+    8.4
+   ],
+   "extra_peak_before_gate": [
+    2.19,
+    4.59,
+    10.0
+   ],
+   "extra_peak": [
+    -1.52,
+    0.0,
+    0.49
+   ],
+   "extra_total": [
+    -0.59,
+    0.48,
+    3.35
+   ],
+   "mean_extra_total": 1.03,
+   "extra_pv2": [
+    8.83,
+    18.73,
+    41.02
+   ],
+   "extra_pv7": [
+    11.27,
+    22.72,
+    48.59
+   ],
+   "p1_at_risk": [
+    10.24,
+    23.06,
+    50.77
+   ]
+  },
+  "B1 year 4, design and pilot against C at KDP-0B + small 0A": {
+   "years_saved": [
+    1.95,
+    3.01,
+    4.1
+   ],
+   "share_earlier": 0.994,
+   "share_saving_under_1yr": 0.024,
+   "extra_per_year_y4_10": [
+    1.14,
+    2.23,
+    4.3
+   ],
+   "extra_peak_before_gate": [
+    1.21,
+    2.55,
+    5.51
+   ],
+   "extra_peak": [
+    -0.67,
+    2.12,
+    7.98
+   ],
+   "extra_total": [
+    -0.32,
+    0.83,
+    3.71
+   ],
+   "mean_extra_total": 1.37,
+   "extra_pv2": [
+    4.69,
+    9.35,
+    18.78
+   ],
+   "extra_pv7": [
+    5.76,
+    10.87,
+    20.67
+   ],
+   "p1_at_risk": [
+    5.87,
+    12.43,
+    25.93
+   ]
+  },
+  "B2 year 4, all development against C at KDP-0B + small 0A": {
+   "years_saved": [
+    2.99,
+    4.55,
+    6.66
+   ],
+   "share_earlier": 1.0,
+   "share_saving_under_1yr": 0.0,
+   "extra_per_year_y4_10": [
+    1.94,
+    3.84,
+    7.91
+   ],
+   "extra_peak_before_gate": [
+    2.04,
+    4.25,
+    9.28
+   ],
+   "extra_peak": [
+    -1.61,
+    0.0,
+    0.28
+   ],
+   "extra_total": [
+    -0.44,
+    0.6,
+    3.45
+   ],
+   "mean_extra_total": 1.16,
+   "extra_pv2": [
+    7.64,
+    16.09,
+    34.76
+   ],
+   "extra_pv7": [
+    10.0,
+    20.01,
+    41.85
+   ],
+   "p1_at_risk": [
+    10.24,
+    23.06,
+    50.77
+   ]
+  },
+  "D1 target gate, design and pilot against C at KDP-0B + small 0A": {
+   "years_saved": [
+    0.0,
+    1.04,
+    3.59
+   ],
+   "share_earlier": 0.678,
+   "share_saving_under_1yr": 0.492,
+   "extra_per_year_y4_10": [
+    0.0,
+    0.03,
+    0.88
+   ],
+   "extra_peak_before_gate": [
+    0.0,
+    0.82,
+    3.67
+   ],
+   "extra_peak": [
+    -0.04,
+    0.0,
+    5.05
+   ],
+   "extra_total": [
+    -0.27,
+    0.0,
+    1.0
+   ],
+   "mean_extra_total": 0.22,
+   "extra_pv2": [
+    0.0,
+    2.7,
+    11.65
+   ],
+   "extra_pv7": [
+    0.0,
+    2.94,
+    11.35
+   ],
+   "p1_at_risk": [
+    0.0,
+    2.06,
+    16.58
+   ]
+  },
+  "D2 target gate, all development against C at KDP-0B + small 0A": {
+   "years_saved": [
+    0.0,
+    1.24,
+    5.67
+   ],
+   "share_earlier": 0.682,
+   "share_saving_under_1yr": 0.479,
+   "extra_per_year_y4_10": [
+    0.0,
+    0.06,
+    1.55
+   ],
+   "extra_peak_before_gate": [
+    0.0,
+    1.56,
+    6.62
+   ],
+   "extra_peak": [
+    -0.13,
+    0.0,
+    0.35
+   ],
+   "extra_total": [
+    -0.44,
+    0.0,
+    0.81
+   ],
+   "mean_extra_total": 0.13,
+   "extra_pv2": [
+    0.0,
+    3.73,
+    21.51
+   ],
+   "extra_pv7": [
+    0.0,
+    4.34,
+    22.63
+   ],
+   "p1_at_risk": [
+    0.0,
+    3.84,
+    32.62
+   ]
+  },
+  "M1 year 8, design and pilot against C at KDP-0B + small 0A": {
+   "years_saved": [
+    -0.29,
+    1.92,
+    3.73
+   ],
+   "share_earlier": 0.825,
+   "share_saving_under_1yr": 0.356,
+   "extra_per_year_y4_10": [
+    -0.2,
+    0.46,
+    1.05
+   ],
+   "extra_peak_before_gate": [
+    -0.0,
+    1.4,
+    4.17
+   ],
+   "extra_peak": [
+    -0.46,
+    0.21,
+    5.71
+   ],
+   "extra_total": [
+    -0.25,
+    0.01,
+    1.32
+   ],
+   "mean_extra_total": 0.33,
+   "extra_pv2": [
+    -0.82,
+    4.51,
+    12.92
+   ],
+   "extra_pv7": [
+    -1.06,
+    4.82,
+    12.76
+   ],
+   "p1_at_risk": [
+    0.0,
+    5.01,
+    19.26
+   ]
+  },
+  "M2 year 8, all development against C at KDP-0B + small 0A": {
+   "years_saved": [
+    -0.29,
+    2.63,
+    6.29
+   ],
+   "share_earlier": 0.831,
+   "share_saving_under_1yr": 0.34,
+   "extra_per_year_y4_10": [
+    -0.2,
+    0.75,
+    1.94
+   ],
+   "extra_peak_before_gate": [
+    -0.0,
+    2.5,
+    7.41
+   ],
+   "extra_peak": [
+    -0.55,
+    0.0,
+    0.64
+   ],
+   "extra_total": [
+    -0.44,
+    -0.03,
+    1.1
+   ],
+   "mean_extra_total": 0.2,
+   "extra_pv2": [
+    -0.82,
+    7.21,
+    25.09
+   ],
+   "extra_pv7": [
+    -1.06,
+    8.13,
+    26.53
+   ],
+   "p1_at_risk": [
+    0.0,
+    9.15,
+    38.17
+   ]
+  },
+  "C at KDP-0B against A sequential + small 0A": {
+   "years_saved": [
+    0.0,
+    0.0,
+    4.42
+   ],
+   "share_earlier": 0.396,
+   "share_saving_under_1yr": 0.704,
+   "extra_per_year_y4_10": [
+    0.0,
+    0.0,
+    0.89
+   ],
+   "extra_peak_before_gate": [
+    0.0,
+    0.0,
+    1.47
+   ],
+   "extra_peak": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "extra_total": [
+    -0.48,
+    0.0,
+    0.0
+   ],
+   "mean_extra_total": -0.13,
+   "extra_pv2": [
+    0.0,
+    0.0,
+    12.05
+   ],
+   "extra_pv7": [
+    0.0,
+    0.0,
+    12.2
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "B1 year 4, design and pilot against M1 year 8, design and pilot + small 0A": {
+   "years_saved": [
+    0.0,
+    0.13,
+    3.53
+   ],
+   "share_earlier": 0.502,
+   "share_saving_under_1yr": 0.565,
+   "extra_per_year_y4_10": [
+    0.84,
+    1.76,
+    3.76
+   ],
+   "extra_peak_before_gate": [
+    -0.41,
+    0.84,
+    3.8
+   ],
+   "extra_peak": [
+    -0.15,
+    0.0,
+    4.68
+   ],
+   "extra_total": [
+    -0.29,
+    0.84,
+    2.57
+   ],
+   "mean_extra_total": 1.04,
+   "extra_pv2": [
+    1.34,
+    3.75,
+    11.61
+   ],
+   "extra_pv7": [
+    1.82,
+    4.92,
+    14.91
+   ],
+   "p1_at_risk": [
+    5.87,
+    12.43,
+    25.93
+   ]
+  },
+  "B2 year 4, all development against M2 year 8, all development + small 0A": {
+   "years_saved": [
+    0.0,
+    1.91,
+    4.0
+   ],
+   "share_earlier": 0.677,
+   "share_saving_under_1yr": 0.413,
+   "extra_per_year_y4_10": [
+    1.56,
+    3.11,
+    6.51
+   ],
+   "extra_peak_before_gate": [
+    -0.24,
+    1.2,
+    5.45
+   ],
+   "extra_peak": [
+    -1.23,
+    0.0,
+    0.03
+   ],
+   "extra_total": [
+    -0.39,
+    0.77,
+    2.53
+   ],
+   "mean_extra_total": 0.96,
+   "extra_pv2": [
+    2.34,
+    6.99,
+    18.7
+   ],
+   "extra_pv7": [
+    3.51,
+    9.81,
+    25.97
+   ],
+   "p1_at_risk": [
+    10.24,
+    23.06,
+    50.77
+   ]
+  }
+ },
+ "curve": {
+  "safe, full 0A, node after kdp": [
+   {
+    "start": 0,
+    "end": [
+     31.82,
+     34.99,
+     38.01
+    ],
+    "mean_end": 34.95,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     9.4,
+     17.9,
+     34.3
+    ],
+    "peak_before_gate": [
+     3.0,
+     4.8,
+     9.0
+    ],
+    "spend_y4_10": [
+     1.8,
+     2.7,
+     4.2
+    ],
+    "held_and_rework_mean": 4.78,
+    "extra_pv2_mean": 14.9
+   },
+   {
+    "start": 1,
+    "end": [
+     31.82,
+     34.99,
+     38.01
+    ],
+    "mean_end": 34.95,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     9.1,
+     17.3,
+     33.1
+    ],
+    "peak_before_gate": [
+     3.0,
+     4.8,
+     9.0
+    ],
+    "spend_y4_10": [
+     2.0,
+     3.0,
+     4.6
+    ],
+    "held_and_rework_mean": 4.15,
+    "extra_pv2_mean": 14.0
+   },
+   {
+    "start": 2,
+    "end": [
+     31.82,
+     34.99,
+     38.01
+    ],
+    "mean_end": 34.95,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     8.8,
+     16.8,
+     32.1
+    ],
+    "peak_before_gate": [
+     3.0,
+     4.8,
+     9.0
+    ],
+    "spend_y4_10": [
+     2.2,
+     3.3,
+     5.2
+    ],
+    "held_and_rework_mean": 3.54,
+    "extra_pv2_mean": 13.2
+   },
+   {
+    "start": 3,
+    "end": [
+     31.82,
+     34.99,
+     38.01
+    ],
+    "mean_end": 34.95,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     8.5,
+     16.3,
+     31.1
+    ],
+    "peak_before_gate": [
+     3.0,
+     4.9,
+     9.0
+    ],
+    "spend_y4_10": [
+     2.3,
+     3.6,
+     5.6
+    ],
+    "held_and_rework_mean": 2.96,
+    "extra_pv2_mean": 12.4
+   },
+   {
+    "start": 4,
+    "end": [
+     31.82,
+     34.99,
+     38.01
+    ],
+    "mean_end": 34.95,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     8.2,
+     15.7,
+     30.0
+    ],
+    "peak_before_gate": [
+     3.0,
+     4.8,
+     9.0
+    ],
+    "spend_y4_10": [
+     2.3,
+     3.5,
+     5.5
+    ],
+    "held_and_rework_mean": 2.43,
+    "extra_pv2_mean": 11.7
+   },
+   {
+    "start": 5,
+    "end": [
+     31.82,
+     34.99,
+     38.01
+    ],
+    "mean_end": 34.95,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     7.8,
+     15.0,
+     28.7
+    ],
+    "peak_before_gate": [
+     2.9,
+     4.8,
+     9.3
+    ],
+    "spend_y4_10": [
+     2.1,
+     3.2,
+     4.9
+    ],
+    "held_and_rework_mean": 1.96,
+    "extra_pv2_mean": 11.0
+   },
+   {
+    "start": 6,
+    "end": [
+     31.83,
+     34.99,
+     38.01
+    ],
+    "mean_end": 34.96,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     7.1,
+     13.9,
+     27.1
+    ],
+    "peak_before_gate": [
+     2.8,
+     4.6,
+     9.6
+    ],
+    "spend_y4_10": [
+     1.9,
+     2.9,
+     4.3
+    ],
+    "held_and_rework_mean": 1.54,
+    "extra_pv2_mean": 10.4
+   },
+   {
+    "start": 7,
+    "end": [
+     31.87,
+     35.0,
+     38.01
+    ],
+    "mean_end": 34.97,
+    "years_saved_against_C": 2.99,
+    "p1_at_risk": [
+     6.2,
+     12.6,
+     25.0
+    ],
+    "peak_before_gate": [
+     2.6,
+     4.5,
+     9.7
+    ],
+    "spend_y4_10": [
+     1.7,
+     2.5,
+     3.7
+    ],
+    "held_and_rework_mean": 1.18,
+    "extra_pv2_mean": 9.8
+   },
+   {
+    "start": 8,
+    "end": [
+     32.0,
+     35.03,
+     38.02
+    ],
+    "mean_end": 35.03,
+    "years_saved_against_C": 2.93,
+    "p1_at_risk": [
+     5.1,
+     11.0,
+     22.5
+    ],
+    "peak_before_gate": [
+     2.4,
+     4.3,
+     9.4
+    ],
+    "spend_y4_10": [
+     1.4,
+     2.0,
+     3.0
+    ],
+    "held_and_rework_mean": 0.88,
+    "extra_pv2_mean": 9.1
+   },
+   {
+    "start": 9,
+    "end": [
+     32.36,
+     35.16,
+     38.05
+    ],
+    "mean_end": 35.19,
+    "years_saved_against_C": 2.78,
+    "p1_at_risk": [
+     3.6,
+     9.0,
+     19.2
+    ],
+    "peak_before_gate": [
+     2.3,
+     4.1,
+     8.8
+    ],
+    "spend_y4_10": [
+     1.1,
+     1.6,
+     2.4
+    ],
+    "held_and_rework_mean": 0.63,
+    "extra_pv2_mean": 8.2
+   },
+   {
+    "start": 10,
+    "end": [
+     32.93,
+     35.41,
+     38.17
+    ],
+    "mean_end": 35.5,
+    "years_saved_against_C": 2.46,
+    "p1_at_risk": [
+     1.8,
+     6.9,
+     15.7
+    ],
+    "peak_before_gate": [
+     2.2,
+     3.8,
+     8.1
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.43,
+    "extra_pv2_mean": 6.9
+   },
+   {
+    "start": 11,
+    "end": [
+     33.62,
+     35.86,
+     38.51
+    ],
+    "mean_end": 35.99,
+    "years_saved_against_C": 1.97,
+    "p1_at_risk": [
+     0.4,
+     4.7,
+     12.3
+    ],
+    "peak_before_gate": [
+     1.9,
+     3.5,
+     7.5
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.27,
+    "extra_pv2_mean": 5.3
+   },
+   {
+    "start": 12,
+    "end": [
+     34.39,
+     36.53,
+     39.14
+    ],
+    "mean_end": 36.69,
+    "years_saved_against_C": 1.28,
+    "p1_at_risk": [
+     0.0,
+     2.6,
+     8.8
+    ],
+    "peak_before_gate": [
+     1.6,
+     3.1,
+     6.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.15,
+    "extra_pv2_mean": 3.2
+   },
+   {
+    "start": 13,
+    "end": [
+     35.27,
+     37.41,
+     39.98
+    ],
+    "mean_end": 37.56,
+    "years_saved_against_C": 0.41,
+    "p1_at_risk": [
+     0.0,
+     0.8,
+     5.2
+    ],
+    "peak_before_gate": [
+     1.4,
+     2.7,
+     5.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.06,
+    "extra_pv2_mean": 0.6
+   },
+   {
+    "start": 14,
+    "end": [
+     36.24,
+     38.38,
+     40.95
+    ],
+    "mean_end": 38.53,
+    "years_saved_against_C": -0.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     1.8
+    ],
+    "peak_before_gate": [
+     1.3,
+     2.1,
+     4.0
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -2.1
+   },
+   {
+    "start": 15,
+    "end": [
+     37.23,
+     39.38,
+     41.95
+    ],
+    "mean_end": 39.52,
+    "years_saved_against_C": -1.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     3.3
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -5.0
+   },
+   {
+    "start": 16,
+    "end": [
+     38.23,
+     40.38,
+     42.95
+    ],
+    "mean_end": 40.52,
+    "years_saved_against_C": -2.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     3.3
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -8.1
+   }
+  ],
+  "safe, small 0A, node after kdp": [
+   {
+    "start": 0,
+    "end": [
+     28.26,
+     32.81,
+     37.37
+    ],
+    "mean_end": 32.82,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     8.8,
+     16.8,
+     32.5
+    ],
+    "peak_before_gate": [
+     2.6,
+     4.5,
+     8.7
+    ],
+    "spend_y4_10": [
+     1.8,
+     2.9,
+     5.2
+    ],
+    "held_and_rework_mean": 3.83,
+    "extra_pv2_mean": 13.9
+   },
+   {
+    "start": 1,
+    "end": [
+     28.26,
+     32.81,
+     37.37
+    ],
+    "mean_end": 32.82,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     8.4,
+     16.0,
+     31.3
+    ],
+    "peak_before_gate": [
+     2.6,
+     4.6,
+     8.9
+    ],
+    "spend_y4_10": [
+     1.9,
+     3.2,
+     5.6
+    ],
+    "held_and_rework_mean": 3.23,
+    "extra_pv2_mean": 13.1
+   },
+   {
+    "start": 2,
+    "end": [
+     28.26,
+     32.81,
+     37.37
+    ],
+    "mean_end": 32.82,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     7.7,
+     15.1,
+     29.5
+    ],
+    "peak_before_gate": [
+     2.7,
+     4.7,
+     9.3
+    ],
+    "spend_y4_10": [
+     2.1,
+     3.5,
+     6.2
+    ],
+    "held_and_rework_mean": 2.66,
+    "extra_pv2_mean": 12.3
+   },
+   {
+    "start": 3,
+    "end": [
+     28.28,
+     32.81,
+     37.37
+    ],
+    "mean_end": 32.83,
+    "years_saved_against_C": 3.01,
+    "p1_at_risk": [
+     6.9,
+     13.8,
+     27.7
+    ],
+    "peak_before_gate": [
+     2.7,
+     4.7,
+     9.3
+    ],
+    "spend_y4_10": [
+     2.3,
+     3.7,
+     6.5
+    ],
+    "held_and_rework_mean": 2.15,
+    "extra_pv2_mean": 11.6
+   },
+   {
+    "start": 4,
+    "end": [
+     28.35,
+     32.82,
+     37.37
+    ],
+    "mean_end": 32.86,
+    "years_saved_against_C": 2.97,
+    "p1_at_risk": [
+     5.9,
+     12.4,
+     25.9
+    ],
+    "peak_before_gate": [
+     2.6,
+     4.5,
+     8.9
+    ],
+    "spend_y4_10": [
+     2.2,
+     3.6,
+     6.2
+    ],
+    "held_and_rework_mean": 1.71,
+    "extra_pv2_mean": 10.8
+   },
+   {
+    "start": 5,
+    "end": [
+     28.66,
+     32.9,
+     37.37
+    ],
+    "mean_end": 32.98,
+    "years_saved_against_C": 2.86,
+    "p1_at_risk": [
+     4.5,
+     10.9,
+     24.3
+    ],
+    "peak_before_gate": [
+     2.5,
+     4.3,
+     8.5
+    ],
+    "spend_y4_10": [
+     1.9,
+     3.1,
+     5.2
+    ],
+    "held_and_rework_mean": 1.34,
+    "extra_pv2_mean": 9.8
+   },
+   {
+    "start": 6,
+    "end": [
+     29.2,
+     33.09,
+     37.38
+    ],
+    "mean_end": 33.23,
+    "years_saved_against_C": 2.61,
+    "p1_at_risk": [
+     2.6,
+     9.1,
+     22.8
+    ],
+    "peak_before_gate": [
+     2.3,
+     4.1,
+     8.2
+    ],
+    "spend_y4_10": [
+     1.7,
+     2.7,
+     4.4
+    ],
+    "held_and_rework_mean": 1.01,
+    "extra_pv2_mean": 8.6
+   },
+   {
+    "start": 7,
+    "end": [
+     29.96,
+     33.46,
+     37.39
+    ],
+    "mean_end": 33.6,
+    "years_saved_against_C": 2.23,
+    "p1_at_risk": [
+     0.8,
+     7.1,
+     21.2
+    ],
+    "peak_before_gate": [
+     1.8,
+     3.8,
+     8.0
+    ],
+    "spend_y4_10": [
+     1.4,
+     2.3,
+     3.7
+    ],
+    "held_and_rework_mean": 0.74,
+    "extra_pv2_mean": 7.1
+   },
+   {
+    "start": 8,
+    "end": [
+     30.82,
+     33.93,
+     37.44
+    ],
+    "mean_end": 34.07,
+    "years_saved_against_C": 1.76,
+    "p1_at_risk": [
+     0.0,
+     5.0,
+     19.3
+    ],
+    "peak_before_gate": [
+     1.0,
+     3.3,
+     7.6
+    ],
+    "spend_y4_10": [
+     1.1,
+     1.8,
+     2.9
+    ],
+    "held_and_rework_mean": 0.53,
+    "extra_pv2_mean": 5.4
+   },
+   {
+    "start": 9,
+    "end": [
+     31.73,
+     34.49,
+     37.58
+    ],
+    "mean_end": 34.6,
+    "years_saved_against_C": 1.23,
+    "p1_at_risk": [
+     0.0,
+     2.9,
+     16.7
+    ],
+    "peak_before_gate": [
+     0.7,
+     2.7,
+     7.1
+    ],
+    "spend_y4_10": [
+     0.7,
+     1.2,
+     2.2
+    ],
+    "held_and_rework_mean": 0.38,
+    "extra_pv2_mean": 3.5
+   },
+   {
+    "start": 10,
+    "end": [
+     32.62,
+     35.07,
+     37.86
+    ],
+    "mean_end": 35.19,
+    "years_saved_against_C": 0.64,
+    "p1_at_risk": [
+     0.0,
+     0.9,
+     13.8
+    ],
+    "peak_before_gate": [
+     0.7,
+     2.0,
+     6.3
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.27,
+    "extra_pv2_mean": 1.4
+   },
+   {
+    "start": 11,
+    "end": [
+     33.49,
+     35.72,
+     38.35
+    ],
+    "mean_end": 35.85,
+    "years_saved_against_C": -0.02,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     11.0
+    ],
+    "peak_before_gate": [
+     0.7,
+     1.6,
+     5.9
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.18,
+    "extra_pv2_mean": -0.9
+   },
+   {
+    "start": 12,
+    "end": [
+     34.35,
+     36.5,
+     39.08
+    ],
+    "mean_end": 36.64,
+    "years_saved_against_C": -0.8,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     7.8
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.4,
+     5.6
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.11,
+    "extra_pv2_mean": -3.5
+   },
+   {
+    "start": 13,
+    "end": [
+     35.26,
+     37.41,
+     39.98
+    ],
+    "mean_end": 37.55,
+    "years_saved_against_C": -1.71,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     4.6
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.4,
+     5.0
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.05,
+    "extra_pv2_mean": -6.3
+   },
+   {
+    "start": 14,
+    "end": [
+     36.24,
+     38.38,
+     40.95
+    ],
+    "mean_end": 38.53,
+    "years_saved_against_C": -2.69,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     1.6
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.3,
+     3.4
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -9.2
+   },
+   {
+    "start": 15,
+    "end": [
+     37.23,
+     39.38,
+     41.95
+    ],
+    "mean_end": 39.52,
+    "years_saved_against_C": -3.69,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.2,
+     2.7
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -12.2
+   },
+   {
+    "start": 16,
+    "end": [
+     38.23,
+     40.38,
+     42.95
+    ],
+    "mean_end": 40.52,
+    "years_saved_against_C": -4.69,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.2,
+     2.7
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -15.2
+   }
+  ],
+  "safe, full 0A, node after ready": [
+   {
+    "start": 0,
+    "end": [
+     27.46,
+     29.96,
+     33.25
+    ],
+    "mean_end": 30.2,
+    "years_saved_against_C": 7.77,
+    "p1_at_risk": [
+     8.3,
+     15.7,
+     30.0
+    ],
+    "peak_before_gate": [
+     3.1,
+     5.1,
+     9.3
+    ],
+    "spend_y4_10": [
+     2.4,
+     4.0,
+     7.0
+    ],
+    "held_and_rework_mean": 2.67,
+    "extra_pv2_mean": 28.7
+   },
+   {
+    "start": 1,
+    "end": [
+     27.46,
+     29.96,
+     33.25
+    ],
+    "mean_end": 30.2,
+    "years_saved_against_C": 7.77,
+    "p1_at_risk": [
+     7.8,
+     14.7,
+     28.3
+    ],
+    "peak_before_gate": [
+     3.2,
+     5.2,
+     9.7
+    ],
+    "spend_y4_10": [
+     2.6,
+     4.2,
+     7.5
+    ],
+    "held_and_rework_mean": 2.09,
+    "extra_pv2_mean": 27.9
+   },
+   {
+    "start": 2,
+    "end": [
+     27.47,
+     29.97,
+     33.26
+    ],
+    "mean_end": 30.2,
+    "years_saved_against_C": 7.77,
+    "p1_at_risk": [
+     6.9,
+     13.3,
+     25.9
+    ],
+    "peak_before_gate": [
+     3.2,
+     5.4,
+     10.4
+    ],
+    "spend_y4_10": [
+     2.8,
+     4.6,
+     8.0
+    ],
+    "held_and_rework_mean": 1.57,
+    "extra_pv2_mean": 27.1
+   },
+   {
+    "start": 3,
+    "end": [
+     27.49,
+     29.98,
+     33.27
+    ],
+    "mean_end": 30.21,
+    "years_saved_against_C": 7.76,
+    "p1_at_risk": [
+     5.9,
+     11.5,
+     22.7
+    ],
+    "peak_before_gate": [
+     3.3,
+     5.4,
+     10.4
+    ],
+    "spend_y4_10": [
+     2.9,
+     4.8,
+     8.4
+    ],
+    "held_and_rework_mean": 1.13,
+    "extra_pv2_mean": 26.4
+   },
+   {
+    "start": 4,
+    "end": [
+     27.6,
+     30.04,
+     33.29
+    ],
+    "mean_end": 30.27,
+    "years_saved_against_C": 7.69,
+    "p1_at_risk": [
+     4.8,
+     9.6,
+     19.3
+    ],
+    "peak_before_gate": [
+     3.1,
+     5.1,
+     9.6
+    ],
+    "spend_y4_10": [
+     2.8,
+     4.5,
+     7.9
+    ],
+    "held_and_rework_mean": 0.77,
+    "extra_pv2_mean": 25.6
+   },
+   {
+    "start": 5,
+    "end": [
+     27.93,
+     30.26,
+     33.39
+    ],
+    "mean_end": 30.5,
+    "years_saved_against_C": 7.47,
+    "p1_at_risk": [
+     3.5,
+     7.4,
+     15.7
+    ],
+    "peak_before_gate": [
+     3.0,
+     4.8,
+     8.6
+    ],
+    "spend_y4_10": [
+     2.5,
+     3.9,
+     6.5
+    ],
+    "held_and_rework_mean": 0.51,
+    "extra_pv2_mean": 24.3
+   },
+   {
+    "start": 6,
+    "end": [
+     28.52,
+     30.77,
+     33.69
+    ],
+    "mean_end": 30.98,
+    "years_saved_against_C": 6.98,
+    "p1_at_risk": [
+     1.8,
+     5.0,
+     11.8
+    ],
+    "peak_before_gate": [
+     2.8,
+     4.5,
+     8.1
+    ],
+    "spend_y4_10": [
+     2.2,
+     3.3,
+     5.4
+    ],
+    "held_and_rework_mean": 0.3,
+    "extra_pv2_mean": 22.5
+   },
+   {
+    "start": 7,
+    "end": [
+     29.35,
+     31.51,
+     34.27
+    ],
+    "mean_end": 31.71,
+    "years_saved_against_C": 6.25,
+    "p1_at_risk": [
+     0.4,
+     2.5,
+     8.1
+    ],
+    "peak_before_gate": [
+     2.2,
+     3.9,
+     7.4
+    ],
+    "spend_y4_10": [
+     1.9,
+     2.9,
+     4.5
+    ],
+    "held_and_rework_mean": 0.14,
+    "extra_pv2_mean": 20.2
+   },
+   {
+    "start": 8,
+    "end": [
+     30.27,
+     32.43,
+     35.08
+    ],
+    "mean_end": 32.59,
+    "years_saved_against_C": 5.37,
+    "p1_at_risk": [
+     0.0,
+     0.6,
+     4.7
+    ],
+    "peak_before_gate": [
+     1.5,
+     3.0,
+     6.1
+    ],
+    "spend_y4_10": [
+     1.6,
+     2.4,
+     3.6
+    ],
+    "held_and_rework_mean": 0.05,
+    "extra_pv2_mean": 17.5
+   },
+   {
+    "start": 9,
+    "end": [
+     31.25,
+     33.39,
+     35.99
+    ],
+    "mean_end": 33.54,
+    "years_saved_against_C": 4.42,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "peak_before_gate": [
+     1.2,
+     2.1,
+     4.4
+    ],
+    "spend_y4_10": [
+     1.2,
+     1.8,
+     2.7
+    ],
+    "held_and_rework_mean": 0.02,
+    "extra_pv2_mean": 14.4
+   },
+   {
+    "start": 10,
+    "end": [
+     32.24,
+     34.38,
+     36.96
+    ],
+    "mean_end": 34.53,
+    "years_saved_against_C": 3.44,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.3
+    ],
+    "peak_before_gate": [
+     1.2,
+     1.9,
+     3.3
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.01,
+    "extra_pv2_mean": 11.2
+   },
+   {
+    "start": 11,
+    "end": [
+     33.23,
+     35.38,
+     37.95
+    ],
+    "mean_end": 35.52,
+    "years_saved_against_C": 2.44,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.9
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": 7.9
+   },
+   {
+    "start": 12,
+    "end": [
+     34.23,
+     36.38,
+     38.95
+    ],
+    "mean_end": 36.52,
+    "years_saved_against_C": 1.44,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": 4.6
+   },
+   {
+    "start": 13,
+    "end": [
+     35.23,
+     37.38,
+     39.95
+    ],
+    "mean_end": 37.52,
+    "years_saved_against_C": 0.44,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": 1.3
+   },
+   {
+    "start": 14,
+    "end": [
+     36.23,
+     38.38,
+     40.95
+    ],
+    "mean_end": 38.52,
+    "years_saved_against_C": -0.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -1.9
+   },
+   {
+    "start": 15,
+    "end": [
+     37.23,
+     39.38,
+     41.95
+    ],
+    "mean_end": 39.52,
+    "years_saved_against_C": -1.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -5.0
+   },
+   {
+    "start": 16,
+    "end": [
+     38.23,
+     40.38,
+     42.95
+    ],
+    "mean_end": 40.52,
+    "years_saved_against_C": -2.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -8.1
+   }
+  ],
+  "all, full 0A, node after kdp": [
+   {
+    "start": 0,
+    "end": [
+     29.26,
+     32.3,
+     35.18
+    ],
+    "mean_end": 32.27,
+    "years_saved_against_C": 5.7,
+    "p1_at_risk": [
+     17.1,
+     32.3,
+     64.0
+    ],
+    "peak_before_gate": [
+     4.1,
+     6.9,
+     13.4
+    ],
+    "spend_y4_10": [
+     2.6,
+     4.0,
+     6.5
+    ],
+    "held_and_rework_mean": 4.78,
+    "extra_pv2_mean": 27.4
+   },
+   {
+    "start": 1,
+    "end": [
+     29.26,
+     32.3,
+     35.18
+    ],
+    "mean_end": 32.27,
+    "years_saved_against_C": 5.7,
+    "p1_at_risk": [
+     16.8,
+     31.7,
+     63.0
+    ],
+    "peak_before_gate": [
+     4.1,
+     6.9,
+     13.4
+    ],
+    "spend_y4_10": [
+     2.9,
+     4.6,
+     7.6
+    ],
+    "held_and_rework_mean": 4.15,
+    "extra_pv2_mean": 26.3
+   },
+   {
+    "start": 2,
+    "end": [
+     29.26,
+     32.3,
+     35.18
+    ],
+    "mean_end": 32.27,
+    "years_saved_against_C": 5.7,
+    "p1_at_risk": [
+     16.5,
+     31.1,
+     61.9
+    ],
+    "peak_before_gate": [
+     4.1,
+     6.9,
+     13.4
+    ],
+    "spend_y4_10": [
+     3.2,
+     5.0,
+     8.6
+    ],
+    "held_and_rework_mean": 3.54,
+    "extra_pv2_mean": 25.2
+   },
+   {
+    "start": 3,
+    "end": [
+     29.27,
+     32.3,
+     35.18
+    ],
+    "mean_end": 32.27,
+    "years_saved_against_C": 5.69,
+    "p1_at_risk": [
+     16.1,
+     30.5,
+     60.7
+    ],
+    "peak_before_gate": [
+     4.1,
+     6.8,
+     13.4
+    ],
+    "spend_y4_10": [
+     3.4,
+     5.4,
+     9.4
+    ],
+    "held_and_rework_mean": 2.96,
+    "extra_pv2_mean": 24.1
+   },
+   {
+    "start": 4,
+    "end": [
+     29.3,
+     32.3,
+     35.18
+    ],
+    "mean_end": 32.28,
+    "years_saved_against_C": 5.68,
+    "p1_at_risk": [
+     15.6,
+     29.7,
+     59.2
+    ],
+    "peak_before_gate": [
+     4.0,
+     6.8,
+     13.6
+    ],
+    "spend_y4_10": [
+     3.3,
+     5.3,
+     9.5
+    ],
+    "held_and_rework_mean": 2.43,
+    "extra_pv2_mean": 23.1
+   },
+   {
+    "start": 5,
+    "end": [
+     29.38,
+     32.33,
+     35.19
+    ],
+    "mean_end": 32.32,
+    "years_saved_against_C": 5.64,
+    "p1_at_risk": [
+     14.8,
+     28.5,
+     57.6
+    ],
+    "peak_before_gate": [
+     3.9,
+     6.8,
+     13.9
+    ],
+    "spend_y4_10": [
+     3.0,
+     4.7,
+     8.2
+    ],
+    "held_and_rework_mean": 1.96,
+    "extra_pv2_mean": 22.0
+   },
+   {
+    "start": 6,
+    "end": [
+     29.63,
+     32.42,
+     35.22
+    ],
+    "mean_end": 32.45,
+    "years_saved_against_C": 5.52,
+    "p1_at_risk": [
+     13.5,
+     26.7,
+     54.7
+    ],
+    "peak_before_gate": [
+     3.8,
+     6.7,
+     14.1
+    ],
+    "spend_y4_10": [
+     2.6,
+     4.0,
+     6.8
+    ],
+    "held_and_rework_mean": 1.54,
+    "extra_pv2_mean": 20.8
+   },
+   {
+    "start": 7,
+    "end": [
+     30.1,
+     32.65,
+     35.34
+    ],
+    "mean_end": 32.71,
+    "years_saved_against_C": 5.26,
+    "p1_at_risk": [
+     11.6,
+     24.1,
+     50.6
+    ],
+    "peak_before_gate": [
+     3.6,
+     6.5,
+     13.7
+    ],
+    "spend_y4_10": [
+     2.1,
+     3.3,
+     5.4
+    ],
+    "held_and_rework_mean": 1.18,
+    "extra_pv2_mean": 19.1
+   },
+   {
+    "start": 8,
+    "end": [
+     30.76,
+     33.05,
+     35.63
+    ],
+    "mean_end": 33.15,
+    "years_saved_against_C": 4.81,
+    "p1_at_risk": [
+     9.1,
+     20.7,
+     45.2
+    ],
+    "peak_before_gate": [
+     3.4,
+     6.2,
+     12.9
+    ],
+    "spend_y4_10": [
+     1.7,
+     2.5,
+     4.0
+    ],
+    "held_and_rework_mean": 0.88,
+    "extra_pv2_mean": 17.0
+   },
+   {
+    "start": 9,
+    "end": [
+     31.49,
+     33.67,
+     36.24
+    ],
+    "mean_end": 33.8,
+    "years_saved_against_C": 4.17,
+    "p1_at_risk": [
+     6.3,
+     16.7,
+     38.8
+    ],
+    "peak_before_gate": [
+     3.2,
+     5.8,
+     11.8
+    ],
+    "spend_y4_10": [
+     1.2,
+     1.8,
+     2.8
+    ],
+    "held_and_rework_mean": 0.63,
+    "extra_pv2_mean": 14.4
+   },
+   {
+    "start": 10,
+    "end": [
+     32.34,
+     34.47,
+     37.07
+    ],
+    "mean_end": 34.62,
+    "years_saved_against_C": 3.34,
+    "p1_at_risk": [
+     3.2,
+     12.4,
+     31.1
+    ],
+    "peak_before_gate": [
+     2.8,
+     5.3,
+     10.9
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.43,
+    "extra_pv2_mean": 11.3
+   },
+   {
+    "start": 11,
+    "end": [
+     33.28,
+     35.42,
+     38.0
+    ],
+    "mean_end": 35.57,
+    "years_saved_against_C": 2.4,
+    "p1_at_risk": [
+     0.6,
+     8.3,
+     23.3
+    ],
+    "peak_before_gate": [
+     2.2,
+     4.8,
+     10.0
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.27,
+    "extra_pv2_mean": 8.0
+   },
+   {
+    "start": 12,
+    "end": [
+     34.26,
+     36.4,
+     38.97
+    ],
+    "mean_end": 36.54,
+    "years_saved_against_C": 1.42,
+    "p1_at_risk": [
+     0.0,
+     4.6,
+     16.1
+    ],
+    "peak_before_gate": [
+     1.7,
+     4.1,
+     9.1
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.15,
+    "extra_pv2_mean": 4.6
+   },
+   {
+    "start": 13,
+    "end": [
+     35.24,
+     37.38,
+     39.96
+    ],
+    "mean_end": 37.53,
+    "years_saved_against_C": 0.44,
+    "p1_at_risk": [
+     0.0,
+     1.5,
+     9.3
+    ],
+    "peak_before_gate": [
+     1.5,
+     3.2,
+     7.9
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.06,
+    "extra_pv2_mean": 1.3
+   },
+   {
+    "start": 14,
+    "end": [
+     36.23,
+     38.38,
+     40.95
+    ],
+    "mean_end": 38.52,
+    "years_saved_against_C": -0.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     3.5
+    ],
+    "peak_before_gate": [
+     1.3,
+     2.4,
+     5.5
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -1.9
+   },
+   {
+    "start": 15,
+    "end": [
+     37.23,
+     39.38,
+     41.95
+    ],
+    "mean_end": 39.52,
+    "years_saved_against_C": -1.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     3.3
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -5.0
+   },
+   {
+    "start": 16,
+    "end": [
+     38.23,
+     40.38,
+     42.95
+    ],
+    "mean_end": 40.52,
+    "years_saved_against_C": -2.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     3.3
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -8.1
+   }
+  ],
+  "all, small 0A, node after kdp": [
+   {
+    "start": 0,
+    "end": [
+     27.07,
+     30.84,
+     34.73
+    ],
+    "mean_end": 30.88,
+    "years_saved_against_C": 4.96,
+    "p1_at_risk": [
+     15.9,
+     30.5,
+     61.3
+    ],
+    "peak_before_gate": [
+     3.6,
+     6.5,
+     13.1
+    ],
+    "spend_y4_10": [
+     2.6,
+     4.3,
+     8.2
+    ],
+    "held_and_rework_mean": 3.83,
+    "extra_pv2_mean": 24.7
+   },
+   {
+    "start": 1,
+    "end": [
+     27.07,
+     30.84,
+     34.73
+    ],
+    "mean_end": 30.88,
+    "years_saved_against_C": 4.95,
+    "p1_at_risk": [
+     15.2,
+     29.4,
+     59.4
+    ],
+    "peak_before_gate": [
+     3.7,
+     6.6,
+     13.5
+    ],
+    "spend_y4_10": [
+     2.9,
+     4.9,
+     9.3
+    ],
+    "held_and_rework_mean": 3.23,
+    "extra_pv2_mean": 23.5
+   },
+   {
+    "start": 2,
+    "end": [
+     27.11,
+     30.85,
+     34.73
+    ],
+    "mean_end": 30.9,
+    "years_saved_against_C": 4.94,
+    "p1_at_risk": [
+     14.1,
+     27.7,
+     57.0
+    ],
+    "peak_before_gate": [
+     3.7,
+     6.7,
+     13.6
+    ],
+    "spend_y4_10": [
+     3.1,
+     5.3,
+     10.1
+    ],
+    "held_and_rework_mean": 2.66,
+    "extra_pv2_mean": 22.3
+   },
+   {
+    "start": 3,
+    "end": [
+     27.23,
+     30.9,
+     34.73
+    ],
+    "mean_end": 30.95,
+    "years_saved_against_C": 4.88,
+    "p1_at_risk": [
+     12.5,
+     25.7,
+     54.0
+    ],
+    "peak_before_gate": [
+     3.7,
+     6.6,
+     13.2
+    ],
+    "spend_y4_10": [
+     3.2,
+     5.6,
+     10.4
+    ],
+    "held_and_rework_mean": 2.15,
+    "extra_pv2_mean": 21.0
+   },
+   {
+    "start": 4,
+    "end": [
+     27.55,
+     31.02,
+     34.74
+    ],
+    "mean_end": 31.1,
+    "years_saved_against_C": 4.73,
+    "p1_at_risk": [
+     10.2,
+     23.1,
+     50.8
+    ],
+    "peak_before_gate": [
+     3.5,
+     6.3,
+     12.5
+    ],
+    "spend_y4_10": [
+     3.1,
+     5.3,
+     9.8
+    ],
+    "held_and_rework_mean": 1.71,
+    "extra_pv2_mean": 19.4
+   },
+   {
+    "start": 5,
+    "end": [
+     28.09,
+     31.3,
+     34.78
+    ],
+    "mean_end": 31.39,
+    "years_saved_against_C": 4.45,
+    "p1_at_risk": [
+     7.5,
+     20.1,
+     47.9
+    ],
+    "peak_before_gate": [
+     3.3,
+     5.9,
+     11.9
+    ],
+    "spend_y4_10": [
+     2.6,
+     4.4,
+     8.0
+    ],
+    "held_and_rework_mean": 1.34,
+    "extra_pv2_mean": 17.4
+   },
+   {
+    "start": 6,
+    "end": [
+     28.84,
+     31.7,
+     34.88
+    ],
+    "mean_end": 31.81,
+    "years_saved_against_C": 4.03,
+    "p1_at_risk": [
+     4.5,
+     16.8,
+     44.9
+    ],
+    "peak_before_gate": [
+     3.0,
+     5.6,
+     11.5
+    ],
+    "spend_y4_10": [
+     2.1,
+     3.6,
+     6.5
+    ],
+    "held_and_rework_mean": 1.01,
+    "extra_pv2_mean": 15.2
+   },
+   {
+    "start": 7,
+    "end": [
+     29.7,
+     32.24,
+     35.09
+    ],
+    "mean_end": 32.34,
+    "years_saved_against_C": 3.49,
+    "p1_at_risk": [
+     1.5,
+     13.1,
+     42.0
+    ],
+    "peak_before_gate": [
+     2.4,
+     5.2,
+     11.2
+    ],
+    "spend_y4_10": [
+     1.7,
+     2.9,
+     5.0
+    ],
+    "held_and_rework_mean": 0.74,
+    "extra_pv2_mean": 12.7
+   },
+   {
+    "start": 8,
+    "end": [
+     30.56,
+     32.85,
+     35.48
+    ],
+    "mean_end": 32.97,
+    "years_saved_against_C": 2.87,
+    "p1_at_risk": [
+     0.0,
+     9.2,
+     38.2
+    ],
+    "peak_before_gate": [
+     1.0,
+     4.5,
+     10.7
+    ],
+    "spend_y4_10": [
+     1.2,
+     2.1,
+     3.7
+    ],
+    "held_and_rework_mean": 0.53,
+    "extra_pv2_mean": 10.1
+   },
+   {
+    "start": 9,
+    "end": [
+     31.41,
+     33.58,
+     36.15
+    ],
+    "mean_end": 33.71,
+    "years_saved_against_C": 2.12,
+    "p1_at_risk": [
+     0.0,
+     5.2,
+     33.1
+    ],
+    "peak_before_gate": [
+     0.7,
+     3.6,
+     10.0
+    ],
+    "spend_y4_10": [
+     0.7,
+     1.4,
+     2.5
+    ],
+    "held_and_rework_mean": 0.38,
+    "extra_pv2_mean": 7.3
+   },
+   {
+    "start": 10,
+    "end": [
+     32.3,
+     34.44,
+     37.01
+    ],
+    "mean_end": 34.59,
+    "years_saved_against_C": 1.24,
+    "p1_at_risk": [
+     0.0,
+     1.6,
+     26.8
+    ],
+    "peak_before_gate": [
+     0.7,
+     2.6,
+     9.1
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.27,
+    "extra_pv2_mean": 4.1
+   },
+   {
+    "start": 11,
+    "end": [
+     33.27,
+     35.41,
+     37.98
+    ],
+    "mean_end": 35.55,
+    "years_saved_against_C": 0.28,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     20.3
+    ],
+    "peak_before_gate": [
+     0.7,
+     1.7,
+     8.4
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.18,
+    "extra_pv2_mean": 0.8
+   },
+   {
+    "start": 12,
+    "end": [
+     34.26,
+     36.39,
+     38.96
+    ],
+    "mean_end": 36.54,
+    "years_saved_against_C": -0.7,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     14.1
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.4,
+     7.9
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.11,
+    "extra_pv2_mean": -2.6
+   },
+   {
+    "start": 13,
+    "end": [
+     35.24,
+     37.38,
+     39.95
+    ],
+    "mean_end": 37.53,
+    "years_saved_against_C": -1.69,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     8.2
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.4,
+     7.0
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.05,
+    "extra_pv2_mean": -5.8
+   },
+   {
+    "start": 14,
+    "end": [
+     36.23,
+     38.38,
+     40.95
+    ],
+    "mean_end": 38.52,
+    "years_saved_against_C": -2.69,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     3.1
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.3,
+     4.9
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -9.0
+   },
+   {
+    "start": 15,
+    "end": [
+     37.23,
+     39.38,
+     41.95
+    ],
+    "mean_end": 39.52,
+    "years_saved_against_C": -3.69,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.2,
+     2.7
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -12.2
+   },
+   {
+    "start": 16,
+    "end": [
+     38.23,
+     40.38,
+     42.95
+    ],
+    "mean_end": 40.52,
+    "years_saved_against_C": -4.69,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     0.6,
+     1.2,
+     2.7
+    ],
+    "spend_y4_10": [
+     0.4,
+     0.8,
+     1.8
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -15.2
+   }
+  ],
+  "all, full 0A, node after ready": [
+   {
+    "start": 0,
+    "end": [
+     26.3,
+     28.77,
+     31.89
+    ],
+    "mean_end": 28.97,
+    "years_saved_against_C": 9.0,
+    "p1_at_risk": [
+     15.0,
+     28.6,
+     57.7
+    ],
+    "peak_before_gate": [
+     4.2,
+     7.1,
+     14.0
+    ],
+    "spend_y4_10": [
+     3.3,
+     5.5,
+     10.8
+    ],
+    "held_and_rework_mean": 2.67,
+    "extra_pv2_mean": 37.7
+   },
+   {
+    "start": 1,
+    "end": [
+     26.31,
+     28.78,
+     31.9
+    ],
+    "mean_end": 28.98,
+    "years_saved_against_C": 8.99,
+    "p1_at_risk": [
+     14.0,
+     27.0,
+     55.0
+    ],
+    "peak_before_gate": [
+     4.3,
+     7.3,
+     14.6
+    ],
+    "spend_y4_10": [
+     3.6,
+     6.1,
+     11.8
+    ],
+    "held_and_rework_mean": 2.09,
+    "extra_pv2_mean": 36.5
+   },
+   {
+    "start": 2,
+    "end": [
+     26.34,
+     28.8,
+     31.92
+    ],
+    "mean_end": 29.01,
+    "years_saved_against_C": 8.96,
+    "p1_at_risk": [
+     12.5,
+     24.6,
+     50.7
+    ],
+    "peak_before_gate": [
+     4.3,
+     7.4,
+     15.0
+    ],
+    "spend_y4_10": [
+     3.8,
+     6.5,
+     12.4
+    ],
+    "held_and_rework_mean": 1.57,
+    "extra_pv2_mean": 35.3
+   },
+   {
+    "start": 3,
+    "end": [
+     26.51,
+     28.91,
+     31.97
+    ],
+    "mean_end": 29.11,
+    "years_saved_against_C": 8.86,
+    "p1_at_risk": [
+     10.5,
+     21.2,
+     44.9
+    ],
+    "peak_before_gate": [
+     4.2,
+     7.2,
+     14.1
+    ],
+    "spend_y4_10": [
+     3.9,
+     6.5,
+     12.3
+    ],
+    "held_and_rework_mean": 1.13,
+    "extra_pv2_mean": 33.7
+   },
+   {
+    "start": 4,
+    "end": [
+     26.87,
+     29.18,
+     32.13
+    ],
+    "mean_end": 29.39,
+    "years_saved_against_C": 8.57,
+    "p1_at_risk": [
+     8.2,
+     17.1,
+     37.9
+    ],
+    "peak_before_gate": [
+     4.0,
+     6.6,
+     12.6
+    ],
+    "spend_y4_10": [
+     3.6,
+     6.0,
+     11.0
+    ],
+    "held_and_rework_mean": 0.77,
+    "extra_pv2_mean": 31.5
+   },
+   {
+    "start": 5,
+    "end": [
+     27.5,
+     29.74,
+     32.57
+    ],
+    "mean_end": 29.92,
+    "years_saved_against_C": 8.04,
+    "p1_at_risk": [
+     5.8,
+     12.9,
+     30.3
+    ],
+    "peak_before_gate": [
+     3.7,
+     6.1,
+     11.2
+    ],
+    "spend_y4_10": [
+     3.0,
+     4.8,
+     8.5
+    ],
+    "held_and_rework_mean": 0.51,
+    "extra_pv2_mean": 28.6
+   },
+   {
+    "start": 6,
+    "end": [
+     28.33,
+     30.51,
+     33.24
+    ],
+    "mean_end": 30.68,
+    "years_saved_against_C": 7.28,
+    "p1_at_risk": [
+     3.1,
+     8.6,
+     22.6
+    ],
+    "peak_before_gate": [
+     3.3,
+     5.5,
+     10.2
+    ],
+    "spend_y4_10": [
+     2.6,
+     4.0,
+     6.8
+    ],
+    "held_and_rework_mean": 0.3,
+    "extra_pv2_mean": 25.3
+   },
+   {
+    "start": 7,
+    "end": [
+     29.27,
+     31.42,
+     34.06
+    ],
+    "mean_end": 31.58,
+    "years_saved_against_C": 6.39,
+    "p1_at_risk": [
+     0.7,
+     4.5,
+     15.4
+    ],
+    "peak_before_gate": [
+     2.5,
+     4.7,
+     9.1
+    ],
+    "spend_y4_10": [
+     2.1,
+     3.3,
+     5.4
+    ],
+    "held_and_rework_mean": 0.14,
+    "extra_pv2_mean": 21.8
+   },
+   {
+    "start": 8,
+    "end": [
+     30.25,
+     32.39,
+     34.98
+    ],
+    "mean_end": 32.54,
+    "years_saved_against_C": 5.43,
+    "p1_at_risk": [
+     0.0,
+     1.2,
+     8.7
+    ],
+    "peak_before_gate": [
+     1.6,
+     3.4,
+     7.4
+    ],
+    "spend_y4_10": [
+     1.7,
+     2.5,
+     4.0
+    ],
+    "held_and_rework_mean": 0.05,
+    "extra_pv2_mean": 18.3
+   },
+   {
+    "start": 9,
+    "end": [
+     31.24,
+     33.38,
+     35.96
+    ],
+    "mean_end": 33.53,
+    "years_saved_against_C": 4.44,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     3.7
+    ],
+    "peak_before_gate": [
+     1.3,
+     2.2,
+     5.2
+    ],
+    "spend_y4_10": [
+     1.2,
+     1.8,
+     2.8
+    ],
+    "held_and_rework_mean": 0.02,
+    "extra_pv2_mean": 14.7
+   },
+   {
+    "start": 10,
+    "end": [
+     32.24,
+     34.38,
+     36.95
+    ],
+    "mean_end": 34.52,
+    "years_saved_against_C": 3.44,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.5
+    ],
+    "peak_before_gate": [
+     1.2,
+     1.9,
+     3.5
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.01,
+    "extra_pv2_mean": 11.3
+   },
+   {
+    "start": 11,
+    "end": [
+     33.23,
+     35.38,
+     37.95
+    ],
+    "mean_end": 35.52,
+    "years_saved_against_C": 2.44,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     3.0
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": 7.9
+   },
+   {
+    "start": 12,
+    "end": [
+     34.23,
+     36.38,
+     38.95
+    ],
+    "mean_end": 36.52,
+    "years_saved_against_C": 1.44,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.9
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": 4.6
+   },
+   {
+    "start": 13,
+    "end": [
+     35.23,
+     37.38,
+     39.95
+    ],
+    "mean_end": 37.52,
+    "years_saved_against_C": 0.44,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": 1.3
+   },
+   {
+    "start": 14,
+    "end": [
+     36.23,
+     38.38,
+     40.95
+    ],
+    "mean_end": 38.52,
+    "years_saved_against_C": -0.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -1.9
+   },
+   {
+    "start": 15,
+    "end": [
+     37.23,
+     39.38,
+     41.95
+    ],
+    "mean_end": 39.52,
+    "years_saved_against_C": -1.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -5.0
+   },
+   {
+    "start": 16,
+    "end": [
+     38.23,
+     40.38,
+     42.95
+    ],
+    "mean_end": 40.52,
+    "years_saved_against_C": -2.56,
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_before_gate": [
+     1.1,
+     1.8,
+     2.8
+    ],
+    "spend_y4_10": [
+     0.8,
+     1.3,
+     2.1
+    ],
+    "held_and_rework_mean": 0.0,
+    "extra_pv2_mean": -8.1
+   }
+  ]
+ },
+ "node_after_tug_and_mating_evidence": {
+  "KDP_0B": [
+   11.3,
+   13.6,
+   15.0
+  ],
+  "share_KDP_at_sunset": 0.318,
+  "end_C": [
+   34.7,
+   37.9,
+   41.2
+  ],
+  "A sequential": {
+   "end": [
+    34.9,
+    38.7,
+    43.1
+   ],
+   "years_saved": [
+    -5.3,
+    0.0,
+    0.0
+   ],
+   "extra_y4_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "M1 year 8, design and pilot": {
+   "end": [
+    30.3,
+    32.4,
+    35.1
+   ],
+   "years_saved": [
+    3.2,
+    5.6,
+    7.0
+   ],
+   "extra_y4_10": [
+    0.4,
+    0.9,
+    2.0
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.6,
+    4.7
+   ]
+  },
+  "M2 year 8, all development": {
+   "end": [
+    30.2,
+    32.4,
+    35.0
+   ],
+   "years_saved": [
+    3.3,
+    5.6,
+    7.0
+   ],
+   "extra_y4_10": [
+    0.5,
+    1.1,
+    2.3
+   ],
+   "p1_at_risk": [
+    0.0,
+    1.2,
+    8.7
+   ]
+  },
+  "D1 target gate, design and pilot": {
+   "end": [
+    30.6,
+    33.6,
+    37.3
+   ],
+   "years_saved": [
+    0.7,
+    4.2,
+    6.6
+   ],
+   "extra_y4_10": [
+    0.0,
+    0.3,
+    1.7
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    3.1
+   ]
+  },
+  "D2 target gate, all development": {
+   "end": [
+    30.6,
+    33.6,
+    37.3
+   ],
+   "years_saved": [
+    0.7,
+    4.2,
+    6.7
+   ],
+   "extra_y4_10": [
+    0.0,
+    0.4,
+    1.9
+   ],
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    5.7
+   ]
+  },
+  "B1 year 4, design and pilot": {
+   "end": [
+    27.6,
+    30.0,
+    33.3
+   ],
+   "years_saved": [
+    5.2,
+    7.8,
+    10.2
+   ],
+   "extra_y4_10": [
+    1.5,
+    3.1,
+    6.4
+   ],
+   "p1_at_risk": [
+    4.8,
+    9.6,
+    19.3
+   ]
+  },
+  "B2 year 4, all development": {
+   "end": [
+    26.9,
+    29.2,
+    32.1
+   ],
+   "years_saved": [
+    6.3,
+    8.7,
+    11.0
+   ],
+   "extra_y4_10": [
+    2.3,
+    4.5,
+    9.5
+   ],
+   "p1_at_risk": [
+    8.2,
+    17.1,
+    37.9
+   ]
+  },
+  "B1_all_phase1_money_spent_before_KDP_0B": [
+   18.8,
+   38.2,
+   78.5
+  ]
+ },
+ "small_0A_start_rule": {
+  "year 4": {
+   "end": [
+    28.3,
+    32.8,
+    37.4
+   ],
+   "mean_end": 32.86,
+   "p1_at_risk": [
+    5.9,
+    12.4,
+    25.9
+   ],
+   "spend_y4_10": [
+    2.2,
+    3.6,
+    6.2
+   ],
+   "mean_held_and_rework": 1.71
+  },
+  "year 8": {
+   "end": [
+    30.8,
+    33.9,
+    37.4
+   ],
+   "mean_end": 34.07,
+   "p1_at_risk": [
+    0.0,
+    5.0,
+    19.3
+   ],
+   "spend_y4_10": [
+    1.1,
+    1.8,
+    2.9
+   ],
+   "mean_held_and_rework": 0.53
+  },
+  "year 4 if the desk studies stop 0B, else year 8": {
+   "end": [
+    28.4,
+    32.9,
+    37.4
+   ],
+   "mean_end": 32.89,
+   "p1_at_risk": [
+    5.2,
+    10.8,
+    22.0
+   ],
+   "spend_y4_10": [
+    1.6,
+    2.6,
+    5.6
+   ],
+   "mean_held_and_rework": 0.9
+  }
+ },
+ "value_a_year_must_have": {
+  "B1 year 4, design and pilot against A sequential": {
+   "0%": 0.5,
+   "2%": 7.7,
+   "7%": 47.1
+  },
+  "B2 year 4, all development against A sequential": {
+   "0%": 0.3,
+   "2%": 8.0,
+   "7%": 49.5
+  },
+  "B1 year 4, design and pilot against C at KDP-0B": {
+   "0%": 0.7,
+   "2%": 8.0,
+   "7%": 48.8
+  },
+  "B2 year 4, all development against C at KDP-0B": {
+   "0%": 0.3,
+   "2%": 8.1,
+   "7%": 50.6
+  },
+  "D1 target gate, design and pilot against C at KDP-0B": {
+   "0%": 0.1,
+   "2%": 6.2,
+   "7%": 35.2
+  },
+  "D2 target gate, all development against C at KDP-0B": {
+   "0%": 0.0,
+   "2%": 7.1,
+   "7%": 42.2
+  },
+  "M1 year 8, design and pilot against C at KDP-0B": {
+   "0%": 0.2,
+   "2%": 6.4,
+   "7%": 36.9
+  },
+  "M2 year 8, all development against C at KDP-0B": {
+   "0%": 0.1,
+   "2%": 7.2,
+   "7%": 42.7
+  },
+  "B2 year 4, all development against M2 year 8, all development": {
+   "0%": 1.7,
+   "2%": 13.1,
+   "7%": 84.0
+  }
+ },
+ "value_of_power_from_1000_collectors": {
+  "GW": [
+   2.9159999999999995,
+   4.859999999999999
+  ],
+  "usd_B_per_year_at_50_and_100_usd_per_MWh": [
+   1.2780828,
+   4.260276
+  ]
+ },
+ "loss_if_programme_stops_at_gate": {
+  "M1 year 8, design and pilot": {
+   "10% chance": 1.3,
+   "25% chance": 3.2,
+   "50% chance": 6.3
+  },
+  "M2 year 8, all development": {
+   "10% chance": 2.5,
+   "25% chance": 6.3,
+   "50% chance": 12.5
+  },
+  "D1 target gate, design and pilot": {
+   "10% chance": 1.0,
+   "25% chance": 2.5,
+   "50% chance": 4.9
+  },
+  "D2 target gate, all development": {
+   "10% chance": 1.9,
+   "25% chance": 4.8,
+   "50% chance": 9.7
+  },
+  "B1 year 4, design and pilot": {
+   "10% chance": 1.8,
+   "25% chance": 4.4,
+   "50% chance": 8.9
+  },
+  "B2 year 4, all development": {
+   "10% chance": 3.5,
+   "25% chance": 8.7,
+   "50% chance": 17.4
+  }
+ },
+ "end_with_yearly_cap": {
+  "2B": {
+   "A sequential": [
+    81.5,
+    140.8,
+    255.4
+   ],
+   "C at KDP-0B": [
+    81.5,
+    140.8,
+    255.4
+   ],
+   "M1 year 8, design and pilot": [
+    78.7,
+    138.2,
+    253.3
+   ],
+   "M2 year 8, all development": [
+    78.3,
+    137.9,
+    253.3
+   ],
+   "D1 target gate, design and pilot": [
+    79.2,
+    138.6,
+    253.8
+   ],
+   "D2 target gate, all development": [
+    78.7,
+    138.3,
+    253.8
+   ],
+   "B1 year 4, design and pilot": [
+    78.4,
+    137.7,
+    253.9
+   ],
+   "B2 year 4, all development": [
+    77.5,
+    137.6,
+    253.7
+   ]
+  },
+  "5B": {
+   "A sequential": [
+    45.2,
+    65.4,
+    110.3
+   ],
+   "C at KDP-0B": [
+    44.7,
+    65.2,
+    110.2
+   ],
+   "M1 year 8, design and pilot": [
+    42.3,
+    62.4,
+    106.6
+   ],
+   "M2 year 8, all development": [
+    40.1,
+    60.6,
+    106.0
+   ],
+   "D1 target gate, design and pilot": [
+    42.7,
+    63.0,
+    107.4
+   ],
+   "D2 target gate, all development": [
+    41.2,
+    61.6,
+    106.8
+   ],
+   "B1 year 4, design and pilot": [
+    42.2,
+    62.0,
+    105.2
+   ],
+   "B2 year 4, all development": [
+    39.2,
+    59.0,
+    103.8
+   ]
+  },
+  "10B": {
+   "A sequential": [
+    37.6,
+    45.0,
+    63.6
+   ],
+   "C at KDP-0B": [
+    37.2,
+    43.9,
+    63.2
+   ],
+   "M1 year 8, design and pilot": [
+    34.6,
+    41.5,
+    60.8
+   ],
+   "M2 year 8, all development": [
+    32.7,
+    39.1,
+    58.2
+   ],
+   "D1 target gate, design and pilot": [
+    34.9,
+    41.8,
+    61.2
+   ],
+   "D2 target gate, all development": [
+    33.4,
+    40.1,
+    59.4
+   ],
+   "B1 year 4, design and pilot": [
+    34.5,
+    41.5,
+    60.5
+   ],
+   "B2 year 4, all development": [
+    31.7,
+    38.3,
+    56.7
+   ]
+  },
+  "15B": {
+   "A sequential": [
+    36.0,
+    40.7,
+    50.5
+   ],
+   "C at KDP-0B": [
+    35.7,
+    39.9,
+    49.5
+   ],
+   "M1 year 8, design and pilot": [
+    33.1,
+    37.1,
+    47.1
+   ],
+   "M2 year 8, all development": [
+    31.6,
+    34.8,
+    44.6
+   ],
+   "D1 target gate, design and pilot": [
+    33.5,
+    37.3,
+    47.4
+   ],
+   "D2 target gate, all development": [
+    32.1,
+    35.9,
+    45.7
+   ],
+   "B1 year 4, design and pilot": [
+    32.9,
+    37.0,
+    47.0
+   ],
+   "B2 year 4, all development": [
+    30.3,
+    34.1,
+    43.7
+   ]
+  },
+  "20B": {
+   "A sequential": [
+    35.5,
+    39.6,
+    46.2
+   ],
+   "C at KDP-0B": [
+    35.1,
+    38.8,
+    44.2
+   ],
+   "M1 year 8, design and pilot": [
+    32.6,
+    35.9,
+    41.5
+   ],
+   "M2 year 8, all development": [
+    31.1,
+    33.7,
+    39.0
+   ],
+   "D1 target gate, design and pilot": [
+    32.9,
+    36.2,
+    41.8
+   ],
+   "D2 target gate, all development": [
+    31.5,
+    34.7,
+    40.5
+   ],
+   "B1 year 4, design and pilot": [
+    32.3,
+    35.9,
+    41.4
+   ],
+   "B2 year 4, all development": [
+    29.8,
+    33.1,
+    38.3
+   ]
+  }
+ },
+ "one_year_slip_moves_end": {
+  "A sequential": {
+   "first100": 1.0,
+   "to1000": 1.0,
+   "batch": 0.96,
+   "collector": 0.84,
+   "control": 0.84,
+   "review": 0.42,
+   "scout_pdr": 0.32,
+   "scout_build": 0.32,
+   "scout_flight": 0.32,
+   "window": 0.29,
+   "pf_cruise": 0.29,
+   "pf_work": 0.29,
+   "rd1": 0.23,
+   "node_design": 0.23,
+   "node_build": 0.23,
+   "pf_build": 0.22,
+   "ob": 0.16,
+   "blanket": 0.16,
+   "pilot": 0.16,
+   "tugs": 0.16,
+   "tug_fleet": 0.16,
+   "robots": 0.02,
+   "robot_demo": 0.01,
+   "driver_design": 0.01,
+   "driver_install": 0.01,
+   "desk": 0.0,
+   "pf_again": 0.0,
+   "ep_rig": 0.0,
+   "ep_wear": 0.0
+  },
+  "C at KDP-0B": {
+   "first100": 1.0,
+   "to1000": 1.0,
+   "batch": 0.96,
+   "collector": 0.84,
+   "control": 0.84,
+   "review": 0.62,
+   "window": 0.49,
+   "pf_cruise": 0.49,
+   "pf_work": 0.49,
+   "scout_pdr": 0.46,
+   "scout_build": 0.46,
+   "scout_flight": 0.46,
+   "rd1": 0.32,
+   "pf_build": 0.31,
+   "node_design": 0.23,
+   "node_build": 0.23,
+   "blanket": 0.16,
+   "pilot": 0.16,
+   "tugs": 0.16,
+   "tug_fleet": 0.16,
+   "robots": 0.02,
+   "robot_demo": 0.01,
+   "driver_design": 0.01,
+   "driver_install": 0.01,
+   "desk": 0.0,
+   "pf_again": 0.0,
+   "ep_rig": 0.0,
+   "ob": 0.0,
+   "ep_wear": 0.0
+  },
+  "D2 target gate, all development": {
+   "first100": 1.0,
+   "to1000": 1.0,
+   "batch": 0.97,
+   "scout_pdr": 0.83,
+   "scout_build": 0.83,
+   "scout_flight": 0.83,
+   "collector": 0.67,
+   "control": 0.67,
+   "node_build": 0.48,
+   "node_design": 0.29,
+   "review": 0.14,
+   "tug_fleet": 0.13,
+   "window": 0.13,
+   "pf_cruise": 0.13,
+   "pf_work": 0.13,
+   "rd1": 0.11,
+   "pf_build": 0.11,
+   "blanket": 0.11,
+   "pilot": 0.11,
+   "tugs": 0.11,
+   "robot_demo": 0.01,
+   "robots": 0.01,
+   "driver_design": 0.01,
+   "driver_install": 0.01,
+   "desk": 0.0,
+   "pf_again": 0.0,
+   "ep_rig": 0.0,
+   "ob": 0.0,
+   "ep_wear": 0.0
+  },
+  "B1 year 4, design and pilot": {
+   "to1000": 1.0,
+   "first100": 0.83,
+   "review": 0.62,
+   "batch": 0.58,
+   "tugs": 0.53,
+   "tug_fleet": 0.53,
+   "window": 0.49,
+   "pf_cruise": 0.49,
+   "pf_work": 0.49,
+   "scout_pdr": 0.46,
+   "scout_build": 0.46,
+   "scout_flight": 0.46,
+   "driver_design": 0.4,
+   "driver_install": 0.4,
+   "robots": 0.37,
+   "control": 0.37,
+   "rd1": 0.32,
+   "pf_build": 0.31,
+   "node_build": 0.03,
+   "robot_demo": 0.01,
+   "node_design": 0.01,
+   "desk": 0.0,
+   "pf_again": 0.0,
+   "ep_rig": 0.0,
+   "ob": 0.0,
+   "collector": 0.0,
+   "blanket": 0.0,
+   "pilot": 0.0,
+   "ep_wear": 0.0
+  },
+  "B2 year 4, all development": {
+   "first100": 1.0,
+   "to1000": 1.0,
+   "batch": 0.96,
+   "node_build": 0.94,
+   "review": 0.57,
+   "window": 0.47,
+   "pf_cruise": 0.47,
+   "pf_work": 0.47,
+   "scout_pdr": 0.42,
+   "scout_build": 0.42,
+   "scout_flight": 0.42,
+   "rd1": 0.36,
+   "pf_build": 0.29,
+   "tug_fleet": 0.16,
+   "node_design": 0.13,
+   "robot_demo": 0.09,
+   "tugs": 0.09,
+   "collector": 0.04,
+   "control": 0.04,
+   "ep_wear": 0.02,
+   "desk": 0.0,
+   "pf_again": 0.0,
+   "ep_rig": 0.0,
+   "ob": 0.0,
+   "blanket": 0.0,
+   "pilot": 0.0,
+   "robots": 0.0,
+   "driver_design": 0.0,
+   "driver_install": 0.0
+  },
+  "B1 year 4, design and pilot + small 0A": {
+   "to1000": 1.0,
+   "first100": 0.84,
+   "review": 0.68,
+   "batch": 0.61,
+   "rd1": 0.6,
+   "tugs": 0.51,
+   "tug_fleet": 0.51,
+   "robot_demo": 0.47,
+   "control": 0.39,
+   "driver_design": 0.39,
+   "driver_install": 0.39,
+   "robots": 0.35,
+   "window": 0.14,
+   "pf_cruise": 0.14,
+   "pf_work": 0.14,
+   "ep_wear": 0.13,
+   "desk": 0.12,
+   "pf_build": 0.12,
+   "scout_pdr": 0.1,
+   "scout_build": 0.1,
+   "scout_flight": 0.1,
+   "collector": 0.09,
+   "node_build": 0.06,
+   "ep_rig": 0.04,
+   "node_design": 0.04,
+   "pilot": 0.02,
+   "blanket": 0.01,
+   "pf_again": 0.0,
+   "ob": 0.0
+  }
+ },
+ "ranks": {
+  "end_B1": {
+   "to1000": 0.4,
+   "first100": 0.39,
+   "driver_design": 0.31,
+   "scout_build": 0.3,
+   "tugs": 0.27,
+   "pf_build": 0.27,
+   "control": 0.27,
+   "driver_install": 0.26,
+   "robots": 0.25,
+   "rd1": 0.23
+  },
+  "years_saved_B1_against_C": {
+   "collector": 0.45,
+   "control": 0.43,
+   "first100": 0.2,
+   "batch": 0.17,
+   "driver_design": -0.14,
+   "node_design": 0.12,
+   "tugs": -0.12,
+   "blanket": 0.11,
+   "node_build": 0.1,
+   "tug_fleet": -0.1
+  },
+  "p1_at_risk_B1": {
+   "cost: collectors": 0.83,
+   "cost: node": 0.76,
+   "cost: blankets": 0.64,
+   "cost: tugs": 0.53,
+   "cost: robots": 0.53,
+   "cost: control": 0.53,
+   "cost: drivers": 0.52,
+   "cost: catcher": 0.5,
+   "cost: plant": 0.5,
+   "d_collector": 0.18
+  },
+  "extra_y4_10_B1": {
+   "cost: collectors": 0.78,
+   "cost: node": 0.76,
+   "cost: blankets": 0.67,
+   "cost: tugs": 0.53,
+   "cost: robots": 0.53,
+   "cost: control": 0.53,
+   "cost: drivers": 0.52,
+   "cost: catcher": 0.5,
+   "cost: plant": 0.49,
+   "blanket": -0.19
+  }
+ },
+ "break": {
+  "base": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.319,
+   "end_C": [
+    34.7,
+    38.0,
+    41.3
+   ],
+   "A sequential": {
+    "end": [
+     34.9,
+     38.7,
+     43.2
+    ],
+    "years_saved": [
+     -5.4,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     32.0,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.1
+    ],
+    "extra_y4_10": [
+     0.3,
+     0.6,
+     1.2
+    ],
+    "p1_at_risk": [
+     5.1,
+     11.1,
+     22.3
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     30.7,
+     33.1,
+     35.7
+    ],
+    "years_saved": [
+     3.2,
+     4.9,
+     6.6
+    ],
+    "extra_y4_10": [
+     0.6,
+     1.1,
+     2.4
+    ],
+    "p1_at_risk": [
+     9.3,
+     20.7,
+     45.6
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     32.4,
+     35.3,
+     38.4
+    ],
+    "years_saved": [
+     0.6,
+     2.8,
+     3.9
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.2,
+     1.1
+    ],
+    "p1_at_risk": [
+     1.2,
+     8.8,
+     19.0
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     31.1,
+     33.9,
+     37.3
+    ],
+    "years_saved": [
+     0.7,
+     4.0,
+     5.8
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.4,
+     2.0
+    ],
+    "p1_at_risk": [
+     2.4,
+     16.0,
+     38.7
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     31.8,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.2
+    ],
+    "extra_y4_10": [
+     1.1,
+     2.1,
+     4.0
+    ],
+    "p1_at_risk": [
+     8.4,
+     15.8,
+     29.6
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     29.3,
+     32.3,
+     35.3
+    ],
+    "years_saved": [
+     4.2,
+     5.6,
+     7.3
+    ],
+    "extra_y4_10": [
+     2.0,
+     3.9,
+     8.1
+    ],
+    "p1_at_risk": [
+     15.7,
+     29.6,
+     59.6
+    ]
+   }
+  },
+  "no schedule slips": {
+   "KDP_0B": [
+    10.3,
+    12.2,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.211,
+   "end_C": [
+    31.5,
+    34.2,
+    37.2
+   ],
+   "A sequential": {
+    "end": [
+     31.7,
+     35.0,
+     38.8
+    ],
+    "years_saved": [
+     -4.8,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     29.3,
+     31.6,
+     34.5
+    ],
+    "years_saved": [
+     1.8,
+     2.5,
+     3.2
+    ],
+    "extra_y4_10": [
+     0.4,
+     0.8,
+     1.4
+    ],
+    "p1_at_risk": [
+     4.1,
+     10.2,
+     21.6
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     28.6,
+     30.4,
+     32.6
+    ],
+    "years_saved": [
+     2.2,
+     3.8,
+     5.1
+    ],
+    "extra_y4_10": [
+     0.7,
+     1.3,
+     2.8
+    ],
+    "p1_at_risk": [
+     7.2,
+     19.0,
+     44.4
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     29.5,
+     31.8,
+     34.5
+    ],
+    "years_saved": [
+     0.7,
+     2.5,
+     3.2
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.7,
+     1.9
+    ],
+    "p1_at_risk": [
+     1.4,
+     10.3,
+     21.7
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     28.3,
+     30.6,
+     33.0
+    ],
+    "years_saved": [
+     0.7,
+     3.9,
+     5.1
+    ],
+    "extra_y4_10": [
+     0.0,
+     1.2,
+     3.5
+    ],
+    "p1_at_risk": [
+     2.9,
+     19.3,
+     44.3
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     29.0,
+     31.6,
+     34.5
+    ],
+    "years_saved": [
+     2.0,
+     2.7,
+     3.3
+    ],
+    "extra_y4_10": [
+     1.3,
+     2.5,
+     4.6
+    ],
+    "p1_at_risk": [
+     8.5,
+     16.1,
+     30.2
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     26.8,
+     29.5,
+     32.6
+    ],
+    "years_saved": [
+     3.6,
+     4.7,
+     5.6
+    ],
+    "extra_y4_10": [
+     2.5,
+     4.6,
+     9.4
+    ],
+    "p1_at_risk": [
+     16.1,
+     30.1,
+     60.6
+    ]
+   }
+  },
+  "no cost growth": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.319,
+   "end_C": [
+    34.7,
+    38.0,
+    41.3
+   ],
+   "A sequential": {
+    "end": [
+     34.9,
+     38.7,
+     43.2
+    ],
+    "years_saved": [
+     -5.4,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     32.0,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.1
+    ],
+    "extra_y4_10": [
+     0.3,
+     0.5,
+     0.7
+    ],
+    "p1_at_risk": [
+     4.7,
+     8.4,
+     13.7
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     30.7,
+     33.1,
+     35.7
+    ],
+    "years_saved": [
+     3.2,
+     4.9,
+     6.6
+    ],
+    "extra_y4_10": [
+     0.5,
+     0.8,
+     1.4
+    ],
+    "p1_at_risk": [
+     8.1,
+     15.7,
+     27.6
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     32.4,
+     35.3,
+     38.4
+    ],
+    "years_saved": [
+     0.6,
+     2.8,
+     3.9
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.2,
+     0.7
+    ],
+    "p1_at_risk": [
+     0.8,
+     6.7,
+     12.0
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     31.1,
+     33.9,
+     37.3
+    ],
+    "years_saved": [
+     0.7,
+     4.0,
+     5.8
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.3,
+     1.3
+    ],
+    "p1_at_risk": [
+     1.6,
+     12.3,
+     24.0
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     31.8,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.2
+    ],
+    "extra_y4_10": [
+     1.0,
+     1.6,
+     2.4
+    ],
+    "p1_at_risk": [
+     7.8,
+     11.8,
+     17.6
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     29.3,
+     32.3,
+     35.3
+    ],
+    "years_saved": [
+     4.2,
+     5.6,
+     7.3
+    ],
+    "extra_y4_10": [
+     1.9,
+     2.9,
+     4.8
+    ],
+    "p1_at_risk": [
+     14.6,
+     21.9,
+     34.9
+    ]
+   }
+  },
+  "development shares at the low end": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.319,
+   "end_C": [
+    34.7,
+    38.0,
+    41.3
+   ],
+   "A sequential": {
+    "end": [
+     34.9,
+     38.7,
+     43.2
+    ],
+    "years_saved": [
+     -5.4,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     32.0,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.1
+    ],
+    "extra_y4_10": [
+     0.2,
+     0.4,
+     0.7
+    ],
+    "p1_at_risk": [
+     3.2,
+     6.9,
+     13.6
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     30.7,
+     33.1,
+     35.7
+    ],
+    "years_saved": [
+     3.2,
+     4.9,
+     6.6
+    ],
+    "extra_y4_10": [
+     0.4,
+     0.8,
+     1.9
+    ],
+    "p1_at_risk": [
+     7.2,
+     16.4,
+     36.9
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     32.4,
+     35.3,
+     38.4
+    ],
+    "years_saved": [
+     0.6,
+     2.8,
+     3.9
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.1,
+     0.7
+    ],
+    "p1_at_risk": [
+     0.7,
+     5.5,
+     11.7
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     31.1,
+     33.9,
+     37.3
+    ],
+    "years_saved": [
+     0.7,
+     4.0,
+     5.8
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.3,
+     1.6
+    ],
+    "p1_at_risk": [
+     1.9,
+     12.5,
+     31.4
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     31.8,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.2
+    ],
+    "extra_y4_10": [
+     0.7,
+     1.3,
+     2.4
+    ],
+    "p1_at_risk": [
+     5.2,
+     9.7,
+     18.1
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     29.3,
+     32.3,
+     35.3
+    ],
+    "years_saved": [
+     4.2,
+     5.6,
+     7.3
+    ],
+    "extra_y4_10": [
+     1.6,
+     3.1,
+     6.6
+    ],
+    "p1_at_risk": [
+     12.3,
+     23.4,
+     48.3
+    ]
+   }
+  },
+  "development shares at the high end": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.319,
+   "end_C": [
+    34.7,
+    38.0,
+    41.3
+   ],
+   "A sequential": {
+    "end": [
+     34.9,
+     38.7,
+     43.2
+    ],
+    "years_saved": [
+     -5.4,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     32.0,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.1
+    ],
+    "extra_y4_10": [
+     0.5,
+     0.9,
+     1.8
+    ],
+    "p1_at_risk": [
+     7.5,
+     16.0,
+     31.8
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     30.7,
+     33.1,
+     35.7
+    ],
+    "years_saved": [
+     3.2,
+     4.9,
+     6.6
+    ],
+    "extra_y4_10": [
+     0.7,
+     1.4,
+     2.9
+    ],
+    "p1_at_risk": [
+     11.8,
+     25.8,
+     55.5
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     32.4,
+     35.3,
+     38.4
+    ],
+    "years_saved": [
+     0.6,
+     2.8,
+     3.9
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.3,
+     1.5
+    ],
+    "p1_at_risk": [
+     1.8,
+     12.7,
+     27.2
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     31.1,
+     33.9,
+     37.3
+    ],
+    "years_saved": [
+     0.7,
+     4.0,
+     5.8
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.5,
+     2.5
+    ],
+    "p1_at_risk": [
+     3.0,
+     19.9,
+     46.8
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     31.8,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.2
+    ],
+    "extra_y4_10": [
+     1.6,
+     3.0,
+     5.7
+    ],
+    "p1_at_risk": [
+     12.3,
+     22.9,
+     42.5
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     29.3,
+     32.3,
+     35.3
+    ],
+    "years_saved": [
+     4.2,
+     5.6,
+     7.3
+    ],
+    "extra_y4_10": [
+     2.6,
+     4.9,
+     9.9
+    ],
+    "p1_at_risk": [
+     19.8,
+     36.9,
+     72.8
+    ]
+   }
+  },
+  "no slips, every first try succeeds, shortest pathfinder path": {
+   "KDP_0B": [
+    8.8,
+    9.6,
+    10.5
+   ],
+   "share_KDP_at_sunset": 0.0,
+   "end_C": [
+    29.7,
+    31.4,
+    33.2
+   ],
+   "A sequential": {
+    "end": [
+     30.0,
+     32.2,
+     36.9
+    ],
+    "years_saved": [
+     -5.2,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     -0.3,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     28.3,
+     29.9,
+     31.4
+    ],
+    "years_saved": [
+     0.8,
+     1.6,
+     2.3
+    ],
+    "extra_y4_10": [
+     0.3,
+     0.6,
+     1.3
+    ],
+    "p1_at_risk": [
+     1.0,
+     3.2,
+     7.9
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     28.3,
+     29.8,
+     31.4
+    ],
+    "years_saved": [
+     0.8,
+     1.6,
+     2.5
+    ],
+    "extra_y4_10": [
+     0.4,
+     1.0,
+     2.3
+    ],
+    "p1_at_risk": [
+     1.9,
+     5.7,
+     14.9
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     27.6,
+     29.2,
+     31.0
+    ],
+    "years_saved": [
+     1.9,
+     2.2,
+     2.5
+    ],
+    "extra_y4_10": [
+     0.5,
+     1.0,
+     2.0
+    ],
+    "p1_at_risk": [
+     2.9,
+     5.5,
+     10.4
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     27.4,
+     29.1,
+     30.9
+    ],
+    "years_saved": [
+     2.0,
+     2.3,
+     2.5
+    ],
+    "extra_y4_10": [
+     0.8,
+     1.6,
+     3.5
+    ],
+    "p1_at_risk": [
+     4.7,
+     9.4,
+     20.0
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     27.1,
+     28.8,
+     30.5
+    ],
+    "years_saved": [
+     2.0,
+     2.7,
+     3.3
+    ],
+    "extra_y4_10": [
+     1.4,
+     2.7,
+     5.1
+    ],
+    "p1_at_risk": [
+     7.2,
+     13.6,
+     26.0
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     25.1,
+     26.9,
+     28.7
+    ],
+    "years_saved": [
+     3.5,
+     4.6,
+     5.4
+    ],
+    "extra_y4_10": [
+     2.6,
+     5.0,
+     10.2
+    ],
+    "p1_at_risk": [
+     13.6,
+     26.0,
+     53.2
+    ]
+   }
+  },
+  "node redesigned at the gate, 60% of it": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.319,
+   "end_C": [
+    34.7,
+    38.0,
+    41.3
+   ],
+   "A sequential": {
+    "end": [
+     34.9,
+     38.7,
+     43.2
+    ],
+    "years_saved": [
+     -5.4,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     32.1,
+     35.1,
+     38.2
+    ],
+    "years_saved": [
+     1.8,
+     2.8,
+     4.0
+    ],
+    "extra_y4_10": [
+     0.3,
+     0.6,
+     1.2
+    ],
+    "p1_at_risk": [
+     5.1,
+     11.1,
+     22.3
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     31.6,
+     34.3,
+     37.1
+    ],
+    "years_saved": [
+     2.5,
+     3.6,
+     5.0
+    ],
+    "extra_y4_10": [
+     0.6,
+     1.1,
+     2.4
+    ],
+    "p1_at_risk": [
+     9.3,
+     20.7,
+     45.6
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     32.5,
+     35.4,
+     38.5
+    ],
+    "years_saved": [
+     0.6,
+     2.6,
+     3.8
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.2,
+     1.1
+    ],
+    "p1_at_risk": [
+     1.2,
+     8.8,
+     19.0
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     32.0,
+     34.8,
+     37.9
+    ],
+    "years_saved": [
+     0.7,
+     3.3,
+     4.6
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.4,
+     2.0
+    ],
+    "p1_at_risk": [
+     2.4,
+     16.0,
+     38.7
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     31.9,
+     35.1,
+     38.2
+    ],
+    "years_saved": [
+     1.9,
+     2.9,
+     4.1
+    ],
+    "extra_y4_10": [
+     1.1,
+     2.1,
+     4.0
+    ],
+    "p1_at_risk": [
+     8.4,
+     15.8,
+     29.6
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     31.0,
+     34.1,
+     37.0
+    ],
+    "years_saved": [
+     2.8,
+     3.8,
+     5.3
+    ],
+    "extra_y4_10": [
+     2.0,
+     3.9,
+     8.1
+    ],
+    "p1_at_risk": [
+     15.7,
+     29.6,
+     59.6
+    ]
+   }
+  },
+  "route changes in year 8, 70% of collector work redone": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.319,
+   "end_C": [
+    34.7,
+    38.0,
+    41.3
+   ],
+   "A sequential": {
+    "end": [
+     34.9,
+     38.7,
+     43.2
+    ],
+    "years_saved": [
+     -5.4,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     32.0,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.1
+    ],
+    "extra_y4_10": [
+     0.3,
+     0.6,
+     1.2
+    ],
+    "p1_at_risk": [
+     5.1,
+     11.1,
+     22.3
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     30.7,
+     33.1,
+     35.7
+    ],
+    "years_saved": [
+     3.2,
+     4.9,
+     6.6
+    ],
+    "extra_y4_10": [
+     0.6,
+     1.1,
+     2.4
+    ],
+    "p1_at_risk": [
+     9.3,
+     20.7,
+     45.6
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     32.4,
+     35.3,
+     38.4
+    ],
+    "years_saved": [
+     0.6,
+     2.8,
+     3.9
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.2,
+     1.1
+    ],
+    "p1_at_risk": [
+     1.2,
+     8.8,
+     19.0
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     31.1,
+     33.9,
+     37.3
+    ],
+    "years_saved": [
+     0.7,
+     4.0,
+     5.8
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.4,
+     2.0
+    ],
+    "p1_at_risk": [
+     2.4,
+     16.0,
+     38.7
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     31.8,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.2
+    ],
+    "extra_y4_10": [
+     1.1,
+     2.1,
+     4.0
+    ],
+    "p1_at_risk": [
+     8.9,
+     16.9,
+     32.4
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     29.3,
+     32.3,
+     35.3
+    ],
+    "years_saved": [
+     4.1,
+     5.6,
+     7.2
+    ],
+    "extra_y4_10": [
+     2.0,
+     3.9,
+     8.1
+    ],
+    "p1_at_risk": [
+     16.3,
+     30.9,
+     62.3
+    ]
+   }
+  },
+  "0B always passes demand and economics": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.319,
+   "end_C": [
+    34.7,
+    38.0,
+    41.3
+   ],
+   "A sequential": {
+    "end": [
+     36.6,
+     41.1,
+     45.6
+    ],
+    "years_saved": [
+     -6.7,
+     -4.2,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     32.0,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.1
+    ],
+    "extra_y4_10": [
+     0.3,
+     0.6,
+     1.2
+    ],
+    "p1_at_risk": [
+     5.1,
+     11.1,
+     22.3
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     30.7,
+     33.1,
+     35.7
+    ],
+    "years_saved": [
+     3.2,
+     4.9,
+     6.6
+    ],
+    "extra_y4_10": [
+     0.6,
+     1.1,
+     2.4
+    ],
+    "p1_at_risk": [
+     9.3,
+     20.7,
+     45.6
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     32.4,
+     35.3,
+     38.4
+    ],
+    "years_saved": [
+     0.6,
+     2.8,
+     3.9
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.2,
+     1.1
+    ],
+    "p1_at_risk": [
+     1.2,
+     8.8,
+     19.0
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     31.1,
+     33.9,
+     37.3
+    ],
+    "years_saved": [
+     0.7,
+     4.0,
+     5.8
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.4,
+     2.0
+    ],
+    "p1_at_risk": [
+     2.4,
+     16.0,
+     38.7
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     31.8,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.2
+    ],
+    "extra_y4_10": [
+     1.1,
+     2.1,
+     4.0
+    ],
+    "p1_at_risk": [
+     8.4,
+     15.8,
+     29.6
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     29.3,
+     32.3,
+     35.3
+    ],
+    "years_saved": [
+     4.2,
+     5.6,
+     7.3
+    ],
+    "extra_y4_10": [
+     2.0,
+     3.9,
+     8.1
+    ],
+    "p1_at_risk": [
+     15.7,
+     29.6,
+     59.6
+    ]
+   }
+  }
+ },
+ "collectors_at_consensus_price": {
+  "C at KDP-0B": {
+   "peak": [
+    5.6,
+    11.5,
+    23.8
+   ],
+   "mean_total": 170.7,
+   "value_a_year_must_have": null
+  },
+  "M1 year 8, design and pilot": {
+   "peak": [
+    4.8,
+    9.9,
+    21.2
+   ],
+   "mean_total": 171.2,
+   "value_a_year_must_have": {
+    "0%": 0.2,
+    "2%": 3.1,
+    "7%": 21.8
+   }
+  },
+  "B1 year 4, design and pilot": {
+   "peak": [
+    4.5,
+    9.3,
+    20.3
+   ],
+   "mean_total": 172.8,
+   "value_a_year_must_have": {
+    "0%": 0.7,
+    "2%": 4.7,
+    "7%": 33.6
+   }
+  }
+ },
+ "mean_rework_and_held_B1": [
+  0.74,
+  1.69
+ ],
+ "curve_if_KDP_0B_comes_early": [
+  {
+   "start": 0,
+   "end": [
+    27.11,
+    28.78,
+    30.46
+   ],
+   "mean_end": 28.79,
+   "years_saved_against_C": 2.62,
+   "p1_at_risk": [
+    9.1,
+    17.2,
+    32.6
+   ],
+   "peak_before_gate": [
+    3.8,
+    6.3,
+    12.7
+   ],
+   "spend_y4_10": [
+    2.0,
+    3.1,
+    5.6
+   ],
+   "held_and_rework_mean": 3.99,
+   "extra_pv2_mean": 13.2
+  },
+  {
+   "start": 1,
+   "end": [
+    27.11,
+    28.78,
+    30.46
+   ],
+   "mean_end": 28.79,
+   "years_saved_against_C": 2.62,
+   "p1_at_risk": [
+    8.8,
+    16.6,
+    31.2
+   ],
+   "peak_before_gate": [
+    3.8,
+    6.3,
+    12.6
+   ],
+   "spend_y4_10": [
+    2.2,
+    3.5,
+    6.0
+   ],
+   "held_and_rework_mean": 3.24,
+   "extra_pv2_mean": 12.3
+  },
+  {
+   "start": 2,
+   "end": [
+    27.11,
+    28.78,
+    30.46
+   ],
+   "mean_end": 28.79,
+   "years_saved_against_C": 2.62,
+   "p1_at_risk": [
+    8.5,
+    15.9,
+    30.1
+   ],
+   "peak_before_gate": [
+    3.9,
+    6.3,
+    12.7
+   ],
+   "spend_y4_10": [
+    2.4,
+    3.9,
+    6.6
+   ],
+   "held_and_rework_mean": 2.49,
+   "extra_pv2_mean": 11.3
+  },
+  {
+   "start": 3,
+   "end": [
+    27.11,
+    28.78,
+    30.46
+   ],
+   "mean_end": 28.79,
+   "years_saved_against_C": 2.62,
+   "p1_at_risk": [
+    8.0,
+    15.1,
+    28.5
+   ],
+   "peak_before_gate": [
+    3.9,
+    6.4,
+    13.0
+   ],
+   "spend_y4_10": [
+    2.7,
+    4.3,
+    7.3
+   ],
+   "held_and_rework_mean": 1.82,
+   "extra_pv2_mean": 10.4
+  },
+  {
+   "start": 4,
+   "end": [
+    27.11,
+    28.78,
+    30.46
+   ],
+   "mean_end": 28.79,
+   "years_saved_against_C": 2.62,
+   "p1_at_risk": [
+    7.2,
+    13.6,
+    26.0
+   ],
+   "peak_before_gate": [
+    3.8,
+    6.6,
+    14.0
+   ],
+   "spend_y4_10": [
+    2.8,
+    4.4,
+    7.5
+   ],
+   "held_and_rework_mean": 1.25,
+   "extra_pv2_mean": 9.7
+  },
+  {
+   "start": 5,
+   "end": [
+    27.11,
+    28.79,
+    30.46
+   ],
+   "mean_end": 28.79,
+   "years_saved_against_C": 2.62,
+   "p1_at_risk": [
+    5.9,
+    11.5,
+    21.9
+   ],
+   "peak_before_gate": [
+    3.5,
+    6.5,
+    14.8
+   ],
+   "spend_y4_10": [
+    2.6,
+    4.0,
+    6.8
+   ],
+   "held_and_rework_mean": 0.83,
+   "extra_pv2_mean": 9.0
+  },
+  {
+   "start": 6,
+   "end": [
+    27.2,
+    28.82,
+    30.47
+   ],
+   "mean_end": 28.84,
+   "years_saved_against_C": 2.57,
+   "p1_at_risk": [
+    4.6,
+    9.0,
+    17.2
+   ],
+   "peak_before_gate": [
+    3.1,
+    5.7,
+    13.3
+   ],
+   "spend_y4_10": [
+    2.2,
+    3.4,
+    5.5
+   ],
+   "held_and_rework_mean": 0.53,
+   "extra_pv2_mean": 8.3
+  },
+  {
+   "start": 7,
+   "end": [
+    27.61,
+    29.12,
+    30.71
+   ],
+   "mean_end": 29.15,
+   "years_saved_against_C": 2.26,
+   "p1_at_risk": [
+    2.9,
+    6.2,
+    12.7
+   ],
+   "peak_before_gate": [
+    2.9,
+    5.2,
+    11.6
+   ],
+   "spend_y4_10": [
+    1.9,
+    2.9,
+    4.7
+   ],
+   "held_and_rework_mean": 0.31,
+   "extra_pv2_mean": 6.8
+  },
+  {
+   "start": 8,
+   "end": [
+    28.34,
+    29.86,
+    31.43
+   ],
+   "mean_end": 29.87,
+   "years_saved_against_C": 1.55,
+   "p1_at_risk": [
+    1.0,
+    3.2,
+    7.9
+   ],
+   "peak_before_gate": [
+    2.5,
+    4.7,
+    11.0
+   ],
+   "spend_y4_10": [
+    1.6,
+    2.3,
+    3.8
+   ],
+   "held_and_rework_mean": 0.13,
+   "extra_pv2_mean": 4.5
+  },
+  {
+   "start": 9,
+   "end": [
+    29.26,
+    30.8,
+    32.39
+   ],
+   "mean_end": 30.81,
+   "years_saved_against_C": 0.61,
+   "p1_at_risk": [
+    0.0,
+    0.9,
+    3.5
+   ],
+   "peak_before_gate": [
+    1.9,
+    3.6,
+    9.6
+   ],
+   "spend_y4_10": [
+    1.2,
+    1.7,
+    2.9
+   ],
+   "held_and_rework_mean": 0.02,
+   "extra_pv2_mean": 1.7
+  },
+  {
+   "start": 10,
+   "end": [
+    30.25,
+    31.8,
+    33.39
+   ],
+   "mean_end": 31.8,
+   "years_saved_against_C": -0.39,
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.8
+   ],
+   "peak_before_gate": [
+    1.6,
+    2.7,
+    6.7
+   ],
+   "spend_y4_10": [
+    0.8,
+    1.3,
+    2.4
+   ],
+   "held_and_rework_mean": 0.0,
+   "extra_pv2_mean": -1.5
+  },
+  {
+   "start": 11,
+   "end": [
+    31.25,
+    32.8,
+    34.39
+   ],
+   "mean_end": 32.8,
+   "years_saved_against_C": -1.39,
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "peak_before_gate": [
+    1.5,
+    2.5,
+    5.3
+   ],
+   "spend_y4_10": [
+    0.8,
+    1.3,
+    2.4
+   ],
+   "held_and_rework_mean": 0.0,
+   "extra_pv2_mean": -4.9
+  },
+  {
+   "start": 12,
+   "end": [
+    32.25,
+    33.8,
+    35.39
+   ],
+   "mean_end": 33.8,
+   "years_saved_against_C": -2.39,
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "peak_before_gate": [
+    1.5,
+    2.5,
+    5.2
+   ],
+   "spend_y4_10": [
+    0.8,
+    1.3,
+    2.4
+   ],
+   "held_and_rework_mean": 0.0,
+   "extra_pv2_mean": -8.4
+  },
+  {
+   "start": 13,
+   "end": [
+    33.25,
+    34.8,
+    36.39
+   ],
+   "mean_end": 34.8,
+   "years_saved_against_C": -3.39,
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "peak_before_gate": [
+    1.5,
+    2.5,
+    5.2
+   ],
+   "spend_y4_10": [
+    0.8,
+    1.3,
+    2.4
+   ],
+   "held_and_rework_mean": 0.0,
+   "extra_pv2_mean": -11.8
+  },
+  {
+   "start": 14,
+   "end": [
+    34.25,
+    35.8,
+    37.39
+   ],
+   "mean_end": 35.8,
+   "years_saved_against_C": -4.39,
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "peak_before_gate": [
+    1.5,
+    2.5,
+    5.2
+   ],
+   "spend_y4_10": [
+    0.8,
+    1.3,
+    2.4
+   ],
+   "held_and_rework_mean": 0.0,
+   "extra_pv2_mean": -15.1
+  },
+  {
+   "start": 15,
+   "end": [
+    35.25,
+    36.8,
+    38.39
+   ],
+   "mean_end": 36.8,
+   "years_saved_against_C": -5.39,
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "peak_before_gate": [
+    1.5,
+    2.5,
+    5.2
+   ],
+   "spend_y4_10": [
+    0.8,
+    1.3,
+    2.4
+   ],
+   "held_and_rework_mean": 0.0,
+   "extra_pv2_mean": -18.4
+  },
+  {
+   "start": 16,
+   "end": [
+    36.25,
+    37.8,
+    39.39
+   ],
+   "mean_end": 37.8,
+   "years_saved_against_C": -6.39,
+   "p1_at_risk": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "peak_before_gate": [
+    1.5,
+    2.5,
+    5.2
+   ],
+   "spend_y4_10": [
+    0.8,
+    1.3,
+    2.4
+   ],
+   "held_and_rework_mean": 0.0,
+   "extra_pv2_mean": -21.6
+  }
+ ],
+ "small_0A_under_other_assumptions": {
+  "base": {
+   "mean_saving": 7.8,
+   "mean_years_earlier": 0.95,
+   "share_0B_goes": [
+    0.162,
+    0.102
+   ]
+  },
+  "0B worth it 10%": {
+   "mean_saving": 7.8,
+   "mean_years_earlier": 1.34,
+   "share_0B_goes": [
+    0.054,
+    0.033
+   ]
+  },
+  "0B worth it 50%": {
+   "mean_saving": 7.9,
+   "mean_years_earlier": 0.57,
+   "share_0B_goes": [
+    0.266,
+    0.166
+   ]
+  },
+  "0B always worth it": {
+   "mean_saving": 8.0,
+   "mean_years_earlier": -0.39,
+   "share_0B_goes": [
+    0.529,
+    0.333
+   ]
+  },
+  "desk studies catch 30%": {
+   "mean_saving": 4.8,
+   "mean_years_earlier": 0.11,
+   "share_0B_goes": [
+    0.162,
+    0.102
+   ]
+  },
+  "desk studies catch 90%": {
+   "mean_saving": 9.4,
+   "mean_years_earlier": 1.4,
+   "share_0B_goes": [
+    0.162,
+    0.102
+   ]
+  }
+ },
+ "stable": {
+  "20,000 draws, other seed": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.317,
+   "end_C": [
+    34.7,
+    38.0,
+    41.2
+   ],
+   "A sequential": {
+    "end": [
+     35.0,
+     38.7,
+     43.1
+    ],
+    "years_saved": [
+     -5.3,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     32.1,
+     35.0,
+     38.0
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.1
+    ],
+    "extra_y4_10": [
+     0.3,
+     0.6,
+     1.2
+    ],
+    "p1_at_risk": [
+     5.1,
+     10.8,
+     22.2
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     30.8,
+     33.1,
+     35.7
+    ],
+    "years_saved": [
+     3.1,
+     4.9,
+     6.5
+    ],
+    "extra_y4_10": [
+     0.5,
+     1.1,
+     2.3
+    ],
+    "p1_at_risk": [
+     9.1,
+     20.7,
+     44.8
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     32.4,
+     35.3,
+     38.4
+    ],
+    "years_saved": [
+     0.7,
+     2.8,
+     3.9
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.2,
+     1.1
+    ],
+    "p1_at_risk": [
+     1.2,
+     8.6,
+     18.9
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     31.1,
+     34.0,
+     37.4
+    ],
+    "years_saved": [
+     0.7,
+     4.0,
+     5.7
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.4,
+     1.9
+    ],
+    "p1_at_risk": [
+     2.3,
+     15.7,
+     37.7
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     31.8,
+     35.0,
+     38.0
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.2
+    ],
+    "extra_y4_10": [
+     1.1,
+     2.1,
+     3.9
+    ],
+    "p1_at_risk": [
+     8.3,
+     15.6,
+     29.5
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     29.3,
+     32.3,
+     35.2
+    ],
+    "years_saved": [
+     4.2,
+     5.6,
+     7.2
+    ],
+    "extra_y4_10": [
+     2.0,
+     3.9,
+     7.9
+    ],
+    "p1_at_risk": [
+     15.6,
+     29.5,
+     58.0
+    ]
+   }
+  },
+  "40,000 draws": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "share_KDP_at_sunset": 0.316,
+   "end_C": [
+    34.7,
+    38.0,
+    41.3
+   ],
+   "A sequential": {
+    "end": [
+     35.0,
+     38.7,
+     43.1
+    ],
+    "years_saved": [
+     -5.3,
+     0.0,
+     0.0
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "p1_at_risk": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "M1 year 8, design and pilot": {
+    "end": [
+     32.0,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     1.9,
+     3.0,
+     4.1
+    ],
+    "extra_y4_10": [
+     0.3,
+     0.6,
+     1.2
+    ],
+    "p1_at_risk": [
+     5.2,
+     11.0,
+     22.4
+    ]
+   },
+   "M2 year 8, all development": {
+    "end": [
+     30.8,
+     33.1,
+     35.7
+    ],
+    "years_saved": [
+     3.1,
+     4.9,
+     6.5
+    ],
+    "extra_y4_10": [
+     0.6,
+     1.1,
+     2.3
+    ],
+    "p1_at_risk": [
+     9.3,
+     20.7,
+     44.9
+    ]
+   },
+   "D1 target gate, design and pilot": {
+    "end": [
+     32.4,
+     35.3,
+     38.4
+    ],
+    "years_saved": [
+     0.7,
+     2.8,
+     3.9
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.2,
+     1.1
+    ],
+    "p1_at_risk": [
+     1.2,
+     8.6,
+     19.0
+    ]
+   },
+   "D2 target gate, all development": {
+    "end": [
+     31.2,
+     33.9,
+     37.4
+    ],
+    "years_saved": [
+     0.7,
+     4.0,
+     5.8
+    ],
+    "extra_y4_10": [
+     0.0,
+     0.4,
+     2.0
+    ],
+    "p1_at_risk": [
+     2.4,
+     15.9,
+     37.6
+    ]
+   },
+   "B1 year 4, design and pilot": {
+    "end": [
+     31.8,
+     35.0,
+     38.1
+    ],
+    "years_saved": [
+     2.0,
+     3.0,
+     4.2
+    ],
+    "extra_y4_10": [
+     1.1,
+     2.1,
+     4.0
+    ],
+    "p1_at_risk": [
+     8.4,
+     15.8,
+     29.7
+    ]
+   },
+   "B2 year 4, all development": {
+    "end": [
+     29.3,
+     32.3,
+     35.2
+    ],
+    "years_saved": [
+     4.2,
+     5.6,
+     7.2
+    ],
+    "extra_y4_10": [
+     2.0,
+     3.9,
+     7.9
+    ],
+    "p1_at_risk": [
+     15.8,
+     29.7,
+     58.3
+    ]
+   }
+  }
+ },
+ "mean_spend_per_year": {
+  "A sequential": [
+   1.46,
+   1.46,
+   1.46,
+   1.54,
+   1.69,
+   1.75,
+   1.63,
+   1.36,
+   1.08,
+   0.89,
+   0.85,
+   1.13,
+   1.84,
+   2.75,
+   3.62,
+   5.14,
+   6.3,
+   7.08,
+   7.63,
+   8.4,
+   9.51,
+   9.94,
+   9.56,
+   9.53,
+   9.83,
+   10.2,
+   10.77,
+   11.31,
+   11.98,
+   13.16,
+   14.47,
+   15.5,
+   16.02,
+   16.12,
+   15.67,
+   14.67,
+   13.19,
+   11.21,
+   8.95,
+   6.63,
+   4.71,
+   3.23,
+   2.16,
+   1.42,
+   0.89,
+   0.55,
+   0.31,
+   0.18,
+   0.09,
+   0.05
+  ],
+  "A sequential + small 0A": [
+   0.77,
+   0.83,
+   1.04,
+   1.1,
+   1.14,
+   1.2,
+   1.14,
+   1.01,
+   1.18,
+   1.7,
+   2.29,
+   2.83,
+   3.44,
+   4.47,
+   5.75,
+   7.29,
+   8.08,
+   8.28,
+   8.32,
+   8.74,
+   9.53,
+   9.94,
+   9.86,
+   10.28,
+   11.19,
+   12.17,
+   12.97,
+   13.51,
+   13.95,
+   14.59,
+   15.04,
+   14.9,
+   14.02,
+   12.81,
+   11.48,
+   10.13,
+   8.83,
+   7.45,
+   5.99,
+   4.51,
+   3.27,
+   2.29,
+   1.58,
+   1.08,
+   0.68,
+   0.4,
+   0.21,
+   0.11,
+   0.05,
+   0.03
+  ],
+  "C at KDP-0B": [
+   1.46,
+   1.46,
+   1.46,
+   1.54,
+   1.69,
+   1.75,
+   1.63,
+   1.36,
+   1.08,
+   0.89,
+   0.85,
+   1.18,
+   2.04,
+   3.16,
+   4.26,
+   5.93,
+   7.23,
+   8.15,
+   8.79,
+   9.52,
+   10.45,
+   10.64,
+   10.04,
+   9.81,
+   9.94,
+   10.24,
+   10.89,
+   11.64,
+   12.58,
+   13.98,
+   15.43,
+   16.47,
+   16.89,
+   16.74,
+   15.92,
+   14.45,
+   12.36,
+   9.83,
+   7.14,
+   4.6,
+   2.7,
+   1.4,
+   0.68,
+   0.31,
+   0.14,
+   0.05,
+   0.02,
+   0.01,
+   0.0,
+   0.0
+  ],
+  "C at KDP-0B + small 0A": [
+   0.77,
+   0.83,
+   1.04,
+   1.1,
+   1.14,
+   1.2,
+   1.16,
+   1.22,
+   1.74,
+   2.45,
+   2.93,
+   3.31,
+   4.11,
+   5.47,
+   6.83,
+   8.06,
+   8.6,
+   8.81,
+   9.05,
+   9.58,
+   10.31,
+   10.61,
+   10.65,
+   11.25,
+   12.1,
+   12.85,
+   13.46,
+   13.94,
+   14.33,
+   14.89,
+   15.04,
+   14.48,
+   13.26,
+   11.86,
+   10.51,
+   9.17,
+   7.83,
+   6.3,
+   4.65,
+   3.01,
+   1.76,
+   0.9,
+   0.43,
+   0.21,
+   0.09,
+   0.04,
+   0.02,
+   0.01,
+   0.0,
+   0.0
+  ],
+  "M1 year 8, design and pilot": [
+   1.46,
+   1.46,
+   1.46,
+   1.54,
+   1.69,
+   1.75,
+   1.63,
+   1.36,
+   2.61,
+   3.73,
+   3.66,
+   3.6,
+   4.43,
+   6.35,
+   7.17,
+   8.23,
+   7.59,
+   7.16,
+   7.09,
+   7.47,
+   8.59,
+   9.8,
+   11.04,
+   12.62,
+   14.22,
+   15.85,
+   17.47,
+   18.34,
+   18.18,
+   17.7,
+   17.18,
+   16.25,
+   14.67,
+   12.52,
+   9.91,
+   7.02,
+   4.33,
+   2.34,
+   1.12,
+   0.47,
+   0.18,
+   0.06,
+   0.02,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "M1 year 8, design and pilot + small 0A": [
+   0.77,
+   0.83,
+   1.04,
+   1.1,
+   1.14,
+   1.2,
+   1.14,
+   0.96,
+   2.75,
+   4.37,
+   4.58,
+   4.48,
+   5.33,
+   7.42,
+   8.41,
+   9.05,
+   8.71,
+   8.57,
+   8.41,
+   8.48,
+   9.09,
+   10.04,
+   11.51,
+   13.02,
+   14.36,
+   15.8,
+   17.33,
+   18.17,
+   18.06,
+   17.44,
+   16.23,
+   14.33,
+   11.94,
+   9.52,
+   7.21,
+   5.0,
+   3.06,
+   1.59,
+   0.74,
+   0.31,
+   0.12,
+   0.04,
+   0.02,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "M2 year 8, all development": [
+   1.46,
+   1.46,
+   1.46,
+   1.54,
+   1.69,
+   1.75,
+   1.63,
+   1.36,
+   4.27,
+   5.77,
+   5.94,
+   5.94,
+   6.66,
+   8.39,
+   9.92,
+   12.26,
+   11.61,
+   11.07,
+   10.7,
+   10.47,
+   10.11,
+   9.65,
+   9.97,
+   11.62,
+   14.07,
+   16.0,
+   17.01,
+   17.49,
+   17.64,
+   17.39,
+   16.23,
+   13.88,
+   10.51,
+   6.96,
+   3.96,
+   1.9,
+   0.84,
+   0.33,
+   0.14,
+   0.05,
+   0.02,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "M2 year 8, all development + small 0A": [
+   0.77,
+   0.83,
+   1.04,
+   1.1,
+   1.14,
+   1.2,
+   1.14,
+   0.96,
+   3.99,
+   5.59,
+   5.78,
+   5.71,
+   6.67,
+   8.86,
+   10.18,
+   11.48,
+   10.94,
+   10.77,
+   10.62,
+   10.47,
+   10.08,
+   9.7,
+   10.38,
+   12.23,
+   14.51,
+   16.23,
+   17.11,
+   17.53,
+   17.63,
+   17.27,
+   15.88,
+   13.25,
+   9.76,
+   6.32,
+   3.54,
+   1.68,
+   0.73,
+   0.29,
+   0.11,
+   0.04,
+   0.02,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "D1 target gate, design and pilot": [
+   1.46,
+   1.46,
+   1.46,
+   1.54,
+   1.69,
+   1.75,
+   1.64,
+   1.57,
+   1.84,
+   2.31,
+   2.75,
+   3.32,
+   4.37,
+   5.69,
+   6.71,
+   8.4,
+   8.33,
+   7.91,
+   7.62,
+   7.74,
+   8.64,
+   9.68,
+   10.6,
+   11.9,
+   13.41,
+   15.08,
+   16.81,
+   17.81,
+   17.82,
+   17.56,
+   17.27,
+   16.65,
+   15.36,
+   13.42,
+   10.84,
+   7.88,
+   5.1,
+   2.94,
+   1.51,
+   0.72,
+   0.33,
+   0.13,
+   0.05,
+   0.02,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "D1 target gate, design and pilot + small 0A": [
+   0.77,
+   0.83,
+   1.04,
+   1.1,
+   1.14,
+   1.2,
+   1.17,
+   1.41,
+   2.33,
+   3.37,
+   4.0,
+   4.5,
+   5.45,
+   6.81,
+   7.92,
+   9.36,
+   9.37,
+   9.03,
+   8.67,
+   8.58,
+   9.18,
+   10.15,
+   11.15,
+   12.24,
+   13.49,
+   15.01,
+   16.72,
+   17.71,
+   17.68,
+   17.08,
+   16.01,
+   14.47,
+   12.54,
+   10.41,
+   8.16,
+   5.86,
+   3.72,
+   2.05,
+   1.03,
+   0.49,
+   0.22,
+   0.09,
+   0.04,
+   0.01,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "D2 target gate, all development": [
+   1.46,
+   1.46,
+   1.46,
+   1.54,
+   1.69,
+   1.75,
+   1.66,
+   1.79,
+   2.52,
+   3.47,
+   4.36,
+   5.21,
+   6.21,
+   7.5,
+   8.77,
+   10.88,
+   11.38,
+   11.19,
+   10.72,
+   10.34,
+   10.08,
+   10.0,
+   10.22,
+   11.07,
+   12.6,
+   14.21,
+   15.53,
+   16.45,
+   16.96,
+   17.05,
+   16.43,
+   15.0,
+   12.73,
+   9.83,
+   6.94,
+   4.54,
+   2.76,
+   1.56,
+   0.82,
+   0.44,
+   0.22,
+   0.09,
+   0.04,
+   0.02,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "D2 target gate, all development + small 0A": [
+   0.77,
+   0.83,
+   1.04,
+   1.1,
+   1.14,
+   1.2,
+   1.19,
+   1.6,
+   2.8,
+   4.04,
+   4.83,
+   5.51,
+   6.58,
+   8.02,
+   9.16,
+   10.74,
+   10.98,
+   10.86,
+   10.6,
+   10.34,
+   10.1,
+   10.19,
+   10.73,
+   11.87,
+   13.49,
+   15.0,
+   16.11,
+   16.82,
+   17.08,
+   16.83,
+   15.74,
+   13.76,
+   11.1,
+   8.16,
+   5.49,
+   3.43,
+   2.0,
+   1.09,
+   0.56,
+   0.3,
+   0.15,
+   0.07,
+   0.03,
+   0.01,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "B1 year 4, design and pilot": [
+   1.46,
+   1.46,
+   1.46,
+   1.54,
+   3.22,
+   4.6,
+   4.47,
+   3.88,
+   3.28,
+   3.17,
+   2.72,
+   2.57,
+   3.41,
+   4.57,
+   5.43,
+   7.33,
+   7.3,
+   7.1,
+   7.07,
+   7.47,
+   8.67,
+   10.02,
+   11.33,
+   12.84,
+   14.37,
+   15.92,
+   17.47,
+   18.32,
+   18.12,
+   17.57,
+   16.97,
+   15.97,
+   14.38,
+   12.28,
+   9.75,
+   6.93,
+   4.28,
+   2.32,
+   1.12,
+   0.47,
+   0.18,
+   0.06,
+   0.02,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "B1 year 4, design and pilot + small 0A": [
+   0.77,
+   0.83,
+   1.04,
+   1.1,
+   2.66,
+   4.05,
+   3.99,
+   3.71,
+   4.17,
+   5.52,
+   5.63,
+   4.68,
+   4.14,
+   4.7,
+   6.04,
+   8.31,
+   8.78,
+   8.83,
+   9.3,
+   10.62,
+   12.48,
+   13.78,
+   14.35,
+   14.7,
+   15.22,
+   16.08,
+   17.1,
+   17.15,
+   15.83,
+   13.87,
+   11.99,
+   10.37,
+   9.01,
+   7.65,
+   6.17,
+   4.52,
+   2.84,
+   1.51,
+   0.71,
+   0.3,
+   0.12,
+   0.04,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "B2 year 4, all development": [
+   1.46,
+   1.46,
+   1.46,
+   1.54,
+   4.88,
+   6.64,
+   6.54,
+   6.38,
+   6.34,
+   5.7,
+   4.45,
+   4.09,
+   5.02,
+   6.62,
+   8.14,
+   11.59,
+   11.6,
+   11.18,
+   10.61,
+   10.2,
+   10.21,
+   10.89,
+   11.62,
+   12.92,
+   15.01,
+   16.54,
+   17.23,
+   17.29,
+   16.79,
+   15.51,
+   13.52,
+   10.98,
+   8.02,
+   5.13,
+   2.83,
+   1.31,
+   0.55,
+   0.2,
+   0.08,
+   0.02,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "B2 year 4, all development + small 0A": [
+   0.77,
+   0.83,
+   1.04,
+   1.1,
+   4.33,
+   6.09,
+   6.05,
+   5.99,
+   6.45,
+   7.57,
+   8.01,
+   7.32,
+   6.89,
+   7.29,
+   8.23,
+   10.96,
+   10.8,
+   9.99,
+   9.9,
+   10.88,
+   11.99,
+   12.92,
+   13.45,
+   14.34,
+   15.8,
+   16.74,
+   16.72,
+   15.75,
+   13.97,
+   11.95,
+   9.82,
+   7.69,
+   5.64,
+   3.66,
+   2.03,
+   0.94,
+   0.38,
+   0.14,
+   0.05,
+   0.02,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}
