@@ -119,3 +119,20 @@ findings:
       At 30% efficiency 1,000 units of 100-1,000 m2 give 0.04-0.41 GW, not 0.5-5 GW. The price belongs to no design.
     question: >
       Fix one reference collector for the BOM: area, orbit, efficiency, power, mass and unit cost that follow from each other.
+
+  # Added 2026-12-24 from studies A-036, A-037 and A-029.
+  - id: P1-F08
+    kind: gap
+    severity: major
+    items: [bom-1-4, bom-1-1, bom-1-6]
+    title: 'The assembly node has no gate of its own, no demonstrator and no assembly test'
+    evidence:
+      - 'publications/data/node-launch-evidence: releasing node and tugs on their own evidence, with an early start, ends Phase 1 in year 29.5-30.5 instead of 35'
+      - 'Node consensus: a one-fifth demonstrator first; no timeline step, cost line or gate has one (CI-69)'
+      - '11 NASA projects took 7.6 years from start to launch; the timeline gives the node 5'
+      - 'bom-1-1 allows film at 250-340 K; at 0.70 AU it runs at 375 K, at 0.81 AU at 345 K (CI-71)'
+      - 'The switch to parts made in space at ~4,300 units does not hold on equal terms (CI-72)'
+    analysis: >
+      The evidence date is assumed and decides the gain: 2.3 years if it comes in year 8.5, 0.9 in year 11.4.
+    question: >
+      Which evidence must exist before the node is built and before it flies, who shows robotic assembly, and what do demonstrator and test cost?

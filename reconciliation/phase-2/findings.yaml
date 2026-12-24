@@ -161,3 +161,34 @@ findings:
       The spacing result rests on an assumed 0.1-5% chance that a neighbour cannot react when a unit breaks.
     question: >
       Which orbit, spacing and collision limit do you choose, and what does each cost in heat, link and repair time?
+
+  # Added 2026-12-24 from studies A-023 and A-037. Where they differ from P2-F07 to P2-F10, use these.
+  - id: P2-F11
+    kind: contradiction
+    severity: blocking
+    items: [bom-2-1, bom-2-4, bom-2-5]
+    title: 'Firm power on the ground is cheaper than every space route, unless parts are made in space at a price nobody has shown'
+    evidence:
+      - 'publications/data/earth-power-prices: ground 2035 $4.3-11 per delivered W; arrays $22 Earth-made, $6.2 at our prices; swarm $80 and $18 (rq-2-37)'
+      - 'Relays are priced at ~$340 per kg; Earth-made would be $1,200-2,430 (CI-66)'
+      - 'Ground stations $1.7 per W in the sources, 3.2 here (CI-67); our arrays weigh 2-8 times most published designs (CI-68)'
+      - 'publications/data/swarm-orbit: Venus scatters a ring at 0.68-0.79 AU; 0.81 AU is calm and 9% cheaper per MWh, if film wears as modelled'
+    analysis: >
+      The comparison favours space where it had to choose: launch is not the limit, and radiation, debris and development are left out.
+    question: >
+      What is the swarm for, if not power for Earth? Name its users and size. If you keep power for Earth, say what a kilogram made in space would cost and why.
+
+  - id: P2-F12
+    kind: gap
+    severity: major
+    items: [bom-2-1, bom-2-2]
+    title: 'No specification describes the counted collector or its safe state, and the collision limit has no basis'
+    evidence:
+      - 'Consensus: 1,000-5,000 m2 and 225-2,500 kg; the plan counts units of 50,000 m2 and ~31 t (CI-76)'
+      - 'publications/data/swarm-debris: facing the Sun is no safe state; edge-on with the laser off gives ~100 times fewer hits (CI-77)'
+      - '1 hit in 10,000 units a year adds 0.1% to normal replacement of 8.3%; no chain of collisions in one flat ring (rq-2-30)'
+      - 'The film draws tilted orbits that cross and the explorer a band 8 degrees thick; the studies assume one flat ring (CI-78)'
+    analysis: >
+      How two large film sheets behave when they touch slowly is assumed; no test was found.
+    question: >
+      Fix one reference collector, its safe state, the ring layout and the allowed rate of hits.
