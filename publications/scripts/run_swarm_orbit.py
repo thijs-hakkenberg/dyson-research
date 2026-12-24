@@ -109,6 +109,24 @@ def cost():
     case["film price x3"] = versus(dict(p, film_usd=3 * p["film_usd"]))
     case["price in space x3"] = versus(dict(p, space_usd_kg=3 * p["space_usd_kg"]))
     out["cases"] = case
+    # how long must film at 0.70 AU last before the closer or the farther orbit stops paying? wear model, then nothing but life
+    out["film_life_scale"] = {}
+    for x in (0.25, 0.5, 1, 2, 4, 8):
+        z = dict(p, film_life=p["film_life"] * x); base = O.compare(z, O.REF)["usd_per_mwh"]
+        out["film_life_scale"][f"{20 * x:g} years at the middle of the range"] = {f"{r:g}": q(O.compare(z, r)["usd_per_mwh"] / base) for r in (0.65, 0.81)}
+    ratio = lambda z, r, **k: float(np.median(O.compare(z, r, **k)["usd_per_mwh"] / O.compare(z, O.REF, **k)["usd_per_mwh"])) - 1
+
+    def crossing(f, lo, hi):                                # bisection on the median cost ratio
+        sign = f(lo) > 0
+        for _ in range(16):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if (f(mid) > 0) == sign else (lo, mid)
+        return (lo + hi) / 2
+    med = float(np.median(O.compare(p, O.REF)["life"]))
+    out["crossings"] = {f"{r}": dict(film_life_at_070_years=med * crossing(lambda x: ratio(dict(p, film_life=p["film_life"] * x), r), 1.0, 12.0),
+                                     film_limit_K_with_equal_life=crossing(lambda c: ratio(p, r, cap=c, life=1.0), 345.0, 400.0)) for r in (0.65, 0.81)}
+    base, far = O.compare(p, O.REF), O.compare(p, 0.81)
+    out["design_rule_met_by_0.81"] = float(((far["usd_per_mwh"] < 0.95 * base["usd_per_mwh"]) & (far["built_a_year"] <= base["built_a_year"])).mean())
     out["drivers"] = {f"{r}_usd_per_mwh": O.E.drivers(p, O.compare(p, r)["usd_per_mwh"] / O.compare(p, O.REF)["usd_per_mwh"]) for r in (0.65, 0.81)}
     out["stability"] = {"40,000 draws": versus(O.draw(40_000)), "seed 2": versus(O.draw(seed=2))}
     out["seconds"] = round(time.time() - t0)
