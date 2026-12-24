@@ -1,0 +1,5245 @@
+{
+ "units": "programme years; billions of constant dollars; lists are P10, P50, P90",
+ "draws": 20000,
+ "inputs": {
+  "to_cdr": {
+   "range": [
+    0.3,
+    0.41,
+    0.57
+   ],
+   "source": "share of the cost before launch that is spent by critical design review, 11 NASA projects (GAO-20-405): least, median, most"
+  },
+  "node_ops": {
+   "range": [
+    0.17,
+    0.32,
+    0.44
+   ],
+   "source": "share after launch: NASA P90; space station without and with shuttle flights (GAO/NSIAD-98-147)"
+  },
+  "d_collector": {
+   "range": [
+    0.01,
+    0.03,
+    0.06
+   ],
+   "source": "6 military satellite programmes scaled to 1,000 units (GAO-06-391); cost relations with 3-10 pilot units give 0.02-0.045"
+  },
+  "d_blanket": {
+   "range": [
+    0.003,
+    0.01,
+    0.02
+   ],
+   "source": "same, 5,000 units; cost relations 0.003-0.021"
+  },
+  "d_robots": {
+   "range": [
+    0.1,
+    0.2,
+    0.36
+   ],
+   "source": "same, 50 units; cost relations 0.12-0.20"
+  },
+  "d_tugs": {
+   "range": [
+    0.17,
+    0.3,
+    0.53
+   ],
+   "source": "same, 20 units; cost relations 0.17-0.27"
+  },
+  "d_lunar": {
+   "range": [
+    0.3,
+    0.41,
+    0.57
+   ],
+   "source": "as to_cdr: few units"
+  },
+  "p_change": {
+   "range": [
+    0.2,
+    0.35,
+    0.6
+   ],
+   "source": "assumed: if 0B goes ahead, KDP-0B changes the node (D-04); same range as before"
+  },
+  "f_change": {
+   "range": [
+    0.1,
+    0.3,
+    0.6
+   ],
+   "source": "assumed: share of the node work that is then done again"
+  },
+  "f_scar": {
+   "range": [
+    0.0,
+    0.02,
+    0.05
+   ],
+   "source": "assumed: share of the node that only serves 0B metal, lost if 0B is cancelled"
+  },
+  "immature": {
+   "range": [
+    0.0,
+    0.26,
+    1.7
+   ],
+   "source": "extra cost and time of a build that starts before its technology is ready: unit cost growth 27% against under 1% (GAO-06-391); OSAM-1 grew from at most $753M to $2.05B (NASA OIG IG-24-002)"
+  },
+  "p_wrong": {
+   "range": [
+    0.05,
+    0.15,
+    0.3
+   ],
+   "source": "assumed: a node flown without KDP-0B's evidence has a design fault that this evidence would have shown"
+  },
+  "f_wrong": {
+   "range": [
+    0.1,
+    0.4,
+    1.0
+   ],
+   "source": "assumed: share of the node build then done again"
+  },
+  "small_cost": {
+   "range": [
+    0.2,
+    0.38,
+    0.5
+   ],
+   "source": "cost of a one-fifth node against the full one: linear, and cost relations (0.35-0.41); top assumed"
+  }
+ },
+ "panel_years_to_TRL6": {
+  "T01": [
+   6,
+   12
+  ],
+  "T02": [
+   4,
+   10
+  ],
+  "T03": [
+   3,
+   10
+  ],
+  "T10": [
+   4,
+   12
+  ],
+  "T12": [
+   3,
+   12
+  ],
+  "T21": [
+   4,
+   12
+  ],
+  "T25": [
+   4,
+   9
+  ],
+  "T26": [
+   1,
+   5
+  ]
+ },
+ "development_shares": {
+  "nasa": {
+   "formulation": [
+    0.14,
+    0.19,
+    0.34
+   ],
+   "to_cdr": [
+    0.31,
+    0.41,
+    0.47
+   ],
+   "operations": [
+    0.04,
+    0.09,
+    0.17
+   ],
+   "years": [
+    5.67,
+    7.58,
+    10.25
+   ],
+   "time_to_confirmation": [
+    0.37,
+    0.41,
+    0.43
+   ],
+   "time_to_cdr": [
+    0.48,
+    0.5,
+    0.58
+   ]
+  },
+  "nasa_projects": {
+   "DART": {
+    "formulation": 0.136,
+    "to_cdr": 0.342,
+    "operations": 0.048,
+    "years": 6.0,
+    "time_to_confirmation": 0.417,
+    "time_to_cdr": 0.556
+   },
+   "Europa Clipper": {
+    "formulation": 0.336,
+    "to_cdr": 0.445,
+    "operations": 0.145,
+    "years": 10.25,
+    "time_to_confirmation": 0.407,
+    "time_to_cdr": 0.504
+   },
+   "JWST": {
+    "formulation": 0.204,
+    "to_cdr": 0.309,
+    "operations": 0.089,
+    "years": 22.0,
+    "time_to_confirmation": 0.424,
+    "time_to_cdr": 0.5
+   },
+   "Landsat 9": {
+    "formulation": 0.27,
+    "to_cdr": 0.332,
+    "operations": 0.018,
+    "years": 6.667,
+    "time_to_confirmation": 0.413,
+    "time_to_cdr": 0.462
+   },
+   "LCRD": {
+    "formulation": 0.569,
+    "to_cdr": 0.569,
+    "operations": 0.04,
+    "years": 8.083,
+    "time_to_confirmation": 0.536,
+    "time_to_cdr": 0.495
+   },
+   "Lucy": {
+    "formulation": 0.134,
+    "to_cdr": 0.415,
+    "operations": 0.277,
+    "years": 4.917,
+    "time_to_confirmation": 0.373,
+    "time_to_cdr": 0.576
+   },
+   "Mars 2020": {
+    "formulation": 0.163,
+    "to_cdr": 0.3,
+    "operations": 0.107,
+    "years": 6.667,
+    "time_to_confirmation": 0.388,
+    "time_to_cdr": 0.487
+   },
+   "NISAR": {
+    "formulation": 0.154,
+    "to_cdr": 0.456,
+    "operations": 0.105,
+    "years": 8.5,
+    "time_to_confirmation": 0.284,
+    "time_to_cdr": 0.539
+   },
+   "PACE": {
+    "formulation": 0.318,
+    "to_cdr": 0.395,
+    "operations": 0.08,
+    "years": 7.583,
+    "time_to_confirmation": 0.418,
+    "time_to_cdr": 0.484
+   },
+   "Psyche": {
+    "formulation": 0.174,
+    "to_cdr": 0.428,
+    "operations": 0.171,
+    "years": 5.667,
+    "time_to_confirmation": 0.426,
+    "time_to_cdr": 0.603
+   },
+   "SWOT": {
+    "formulation": 0.193,
+    "to_cdr": 0.466,
+    "operations": 0.062,
+    "years": 9.417,
+    "time_to_confirmation": 0.372,
+    "time_to_cdr": 0.584
+   }
+  },
+  "iss_after_assembly": [
+   0.32,
+   0.44
+  ],
+  "collectors": {
+   "units": 1000,
+   "military": {
+    "AEHF": 0.034,
+    "GPS II": 0.044,
+    "MUOS": 0.019,
+    "NPOESS": 0.062,
+    "SBIRS High": 0.018,
+    "WGS": 0.003
+   },
+   "military_range": [
+    0.011,
+    0.026,
+    0.053
+   ],
+   "cer": {
+    "uncrewed Earth orbital, 10000 kg, 0 pilot units": 0.012,
+    "uncrewed Earth orbital, 10000 kg, 3 pilot units": 0.022,
+    "uncrewed Earth orbital, 10000 kg, 10 pilot units": 0.039,
+    "uncrewed Earth orbital, 31000 kg, 0 pilot units": 0.011,
+    "uncrewed Earth orbital, 31000 kg, 3 pilot units": 0.021,
+    "uncrewed Earth orbital, 31000 kg, 10 pilot units": 0.038,
+    "uncrewed Earth orbital, 60000 kg, 0 pilot units": 0.01,
+    "uncrewed Earth orbital, 60000 kg, 3 pilot units": 0.02,
+    "uncrewed Earth orbital, 60000 kg, 10 pilot units": 0.037,
+    "uncrewed planetary, 10000 kg, 0 pilot units": 0.018,
+    "uncrewed planetary, 10000 kg, 3 pilot units": 0.028,
+    "uncrewed planetary, 10000 kg, 10 pilot units": 0.045,
+    "uncrewed planetary, 31000 kg, 0 pilot units": 0.016,
+    "uncrewed planetary, 31000 kg, 3 pilot units": 0.026,
+    "uncrewed planetary, 31000 kg, 10 pilot units": 0.043,
+    "uncrewed planetary, 60000 kg, 0 pilot units": 0.014,
+    "uncrewed planetary, 60000 kg, 3 pilot units": 0.024,
+    "uncrewed planetary, 60000 kg, 10 pilot units": 0.042
+   },
+   "cer_range": [
+    0.01,
+    0.045
+   ]
+  },
+  "blankets": {
+   "units": 5000,
+   "military": {
+    "AEHF": 0.01,
+    "GPS II": 0.013,
+    "MUOS": 0.005,
+    "NPOESS": 0.019,
+    "SBIRS High": 0.005,
+    "WGS": 0.001
+   },
+   "military_range": [
+    0.003,
+    0.008,
+    0.016
+   ],
+   "cer": {
+    "uncrewed Earth orbital, 1000 kg, 0 pilot units": 0.005,
+    "uncrewed Earth orbital, 1000 kg, 5 pilot units": 0.009,
+    "uncrewed Earth orbital, 1000 kg, 20 pilot units": 0.019,
+    "uncrewed Earth orbital, 6000 kg, 0 pilot units": 0.004,
+    "uncrewed Earth orbital, 6000 kg, 5 pilot units": 0.008,
+    "uncrewed Earth orbital, 6000 kg, 20 pilot units": 0.018,
+    "uncrewed Earth orbital, 12000 kg, 0 pilot units": 0.003,
+    "uncrewed Earth orbital, 12000 kg, 5 pilot units": 0.008,
+    "uncrewed Earth orbital, 12000 kg, 20 pilot units": 0.017,
+    "uncrewed planetary, 1000 kg, 0 pilot units": 0.007,
+    "uncrewed planetary, 1000 kg, 5 pilot units": 0.011,
+    "uncrewed planetary, 1000 kg, 20 pilot units": 0.021,
+    "uncrewed planetary, 6000 kg, 0 pilot units": 0.005,
+    "uncrewed planetary, 6000 kg, 5 pilot units": 0.01,
+    "uncrewed planetary, 6000 kg, 20 pilot units": 0.019,
+    "uncrewed planetary, 12000 kg, 0 pilot units": 0.005,
+    "uncrewed planetary, 12000 kg, 5 pilot units": 0.01,
+    "uncrewed planetary, 12000 kg, 20 pilot units": 0.019
+   },
+   "cer_range": [
+    0.003,
+    0.021
+   ]
+  },
+  "robots": {
+   "units": 50,
+   "military": {
+    "AEHF": 0.263,
+    "GPS II": 0.316,
+    "MUOS": 0.161,
+    "NPOESS": 0.4,
+    "SBIRS High": 0.158,
+    "WGS": 0.033
+   },
+   "military_range": [
+    0.096,
+    0.212,
+    0.358
+   ],
+   "cer": {
+    "uncrewed Earth orbital, 500 kg, 0 pilot units": 0.147,
+    "uncrewed Earth orbital, 2000 kg, 0 pilot units": 0.128,
+    "uncrewed Earth orbital, 5000 kg, 0 pilot units": 0.117,
+    "uncrewed planetary, 500 kg, 0 pilot units": 0.202,
+    "uncrewed planetary, 2000 kg, 0 pilot units": 0.178,
+    "uncrewed planetary, 5000 kg, 0 pilot units": 0.164
+   },
+   "cer_range": [
+    0.117,
+    0.202
+   ]
+  },
+  "tugs": {
+   "units": 20,
+   "military": {
+    "AEHF": 0.423,
+    "GPS II": 0.487,
+    "MUOS": 0.283,
+    "NPOESS": 0.578,
+    "SBIRS High": 0.279,
+    "WGS": 0.066
+   },
+   "military_range": [
+    0.173,
+    0.353,
+    0.533
+   ],
+   "cer": {
+    "uncrewed Earth orbital, 10000 kg, 0 pilot units": 0.202,
+    "uncrewed Earth orbital, 30000 kg, 0 pilot units": 0.183,
+    "uncrewed Earth orbital, 60000 kg, 0 pilot units": 0.172,
+    "uncrewed planetary, 10000 kg, 0 pilot units": 0.272,
+    "uncrewed planetary, 30000 kg, 0 pilot units": 0.248,
+    "uncrewed planetary, 60000 kg, 0 pilot units": 0.234
+   },
+   "cer_range": [
+    0.172,
+    0.272
+   ]
+  },
+  "one large unit": {
+   "units": 1,
+   "military": {
+    "AEHF": 0.901,
+    "GPS II": 0.922,
+    "MUOS": 0.83,
+    "NPOESS": 0.944,
+    "SBIRS High": 0.828,
+    "WGS": 0.469
+   },
+   "military_range": [
+    0.648,
+    0.866,
+    0.933
+   ],
+   "cer": {
+    "uncrewed Earth orbital, 120000 kg, 0 pilot units": 0.704,
+    "uncrewed Earth orbital, 300000 kg, 0 pilot units": 0.682,
+    "uncrewed Earth orbital, 450000 kg, 0 pilot units": 0.672,
+    "uncrewed planetary, 120000 kg, 0 pilot units": 0.778,
+    "uncrewed planetary, 300000 kg, 0 pilot units": 0.76,
+    "uncrewed planetary, 450000 kg, 0 pilot units": 0.751,
+    "crewed, 120000 kg, 0 pilot units": 0.906,
+    "crewed, 300000 kg, 0 pilot units": 0.897,
+    "crewed, 450000 kg, 0 pilot units": 0.892
+   },
+   "cer_range": [
+    0.672,
+    0.906
+   ]
+  }
+ },
+ "gate": {
+  "kdp": [
+   11.3,
+   13.6,
+   15.0
+  ],
+  "evidence_reviewed": [
+   7.4,
+   8.5,
+   10.2
+  ],
+  "wait_for_gate_after_evidence": [
+   2.5,
+   4.8,
+   7.0
+  ],
+  "go": 0.157
+ },
+ "plan": {
+  "end": [
+   32.0,
+   35.0,
+   38.0
+  ],
+  "node": [
+   14.9,
+   16.7,
+   18.0
+  ],
+  "first_100": [
+   22.6,
+   25.3,
+   28.0
+  ],
+  "years_saved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mean_years_saved": 0.0,
+  "share_later_than_base": 0.0,
+  "years_saved_if_0B_goes": 0.0,
+  "years_saved_if_not": 0.0,
+  "spend_y4_10": [
+   1.2,
+   1.8,
+   2.7
+  ],
+  "spend_y10_15": [
+   1.9,
+   4.0,
+   10.2
+  ],
+  "peak": [
+   9.6,
+   18.6,
+   37.3
+  ],
+  "at_risk": [
+   3.7,
+   8.5,
+   18.0
+  ],
+  "mean_at_risk": 10.0,
+  "node_at_risk": [
+   2.1,
+   5.0,
+   11.1
+  ],
+  "mean_extra_cost": 0.0,
+  "extra_cost_per_year_saved": null,
+  "mean_loss_if_0B_cancelled": 0.0,
+  "loss_if_design_wrong": null,
+  "value_a_year_needs": null,
+  "turning_chance": {
+   "1B": 0.0,
+   "2B": 0.0,
+   "4B": 0.0,
+   "8B": 0.0,
+   "15B": 0.0
+  }
+ },
+ "against_plan": {
+  "W node waits": {
+   "end": [
+    29.0,
+    32.0,
+    34.6
+   ],
+   "node": [
+    13.8,
+    16.4,
+    18.0
+   ],
+   "first_100": [
+    19.8,
+    22.5,
+    24.7
+   ],
+   "years_saved": [
+    1.95,
+    3.08,
+    4.36
+   ],
+   "mean_years_saved": 3.13,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 2.72,
+   "years_saved_if_not": 3.21,
+   "spend_y4_10": [
+    3.7,
+    6.3,
+    13.2
+   ],
+   "spend_y10_15": [
+    1.7,
+    3.7,
+    9.7
+   ],
+   "peak": [
+    8.7,
+    16.7,
+    32.9
+   ],
+   "at_risk": [
+    17.4,
+    35.4,
+    81.5
+   ],
+   "mean_at_risk": 45.3,
+   "node_at_risk": [
+    2.6,
+    5.6,
+    12.0
+   ],
+   "mean_extra_cost": 1.3,
+   "extra_cost_per_year_saved": 0.41,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": {
+    "0%": 0.4,
+    "2%": 9.8,
+    "7%": 64.0
+   },
+   "turning_chance": {
+    "1B": 0.05,
+    "2B": 0.12,
+    "4B": 0.24,
+    "8B": 0.4,
+    "15B": 0.56
+   }
+  },
+  "H built on evidence, launched after KDP-0B": {
+   "end": [
+    28.1,
+    30.8,
+    33.4
+   ],
+   "node": [
+    11.8,
+    14.2,
+    15.6
+   ],
+   "first_100": [
+    18.9,
+    21.4,
+    23.6
+   ],
+   "years_saved": [
+    3.16,
+    4.07,
+    5.44
+   ],
+   "mean_years_saved": 4.2,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 3.87,
+   "years_saved_if_not": 4.26,
+   "spend_y4_10": [
+    3.9,
+    6.8,
+    14.0
+   ],
+   "spend_y10_15": [
+    2.3,
+    4.7,
+    10.6
+   ],
+   "peak": [
+    8.9,
+    17.2,
+    34.3
+   ],
+   "at_risk": [
+    21.4,
+    43.0,
+    94.6
+   ],
+   "mean_at_risk": 53.4,
+   "node_at_risk": [
+    6.3,
+    13.7,
+    29.6
+   ],
+   "mean_extra_cost": 2.32,
+   "extra_cost_per_year_saved": 0.55,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": 0.4,
+    "2%": 8.9,
+    "7%": 55.2
+   },
+   "turning_chance": {
+    "1B": 0.04,
+    "2B": 0.12,
+    "4B": 0.25,
+    "8B": 0.42,
+    "15B": 0.58
+   }
+  },
+  "H2 node and tugs built on evidence, launched after KDP-0B": {
+   "end": [
+    27.7,
+    30.1,
+    32.8
+   ],
+   "node": [
+    11.8,
+    14.2,
+    15.6
+   ],
+   "first_100": [
+    18.5,
+    20.6,
+    22.9
+   ],
+   "years_saved": [
+    3.28,
+    4.89,
+    6.29
+   ],
+   "mean_years_saved": 4.82,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 4.27,
+   "years_saved_if_not": 4.92,
+   "spend_y4_10": [
+    3.9,
+    6.8,
+    14.0
+   ],
+   "spend_y10_15": [
+    2.6,
+    4.9,
+    10.8
+   ],
+   "peak": [
+    9.2,
+    18.0,
+    36.0
+   ],
+   "at_risk": [
+    21.9,
+    44.1,
+    96.2
+   ],
+   "mean_at_risk": 54.5,
+   "node_at_risk": [
+    6.3,
+    13.7,
+    29.6
+   ],
+   "mean_extra_cost": 2.24,
+   "extra_cost_per_year_saved": 0.47,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": 0.4,
+    "2%": 8.3,
+    "7%": 49.9
+   },
+   "turning_chance": {
+    "1B": 0.05,
+    "2B": 0.14,
+    "4B": 0.28,
+    "8B": 0.45,
+    "15B": 0.61
+   }
+  },
+  "E1 node on evidence, tugs wait": {
+   "end": [
+    28.0,
+    30.8,
+    33.3
+   ],
+   "node": [
+    10.6,
+    11.7,
+    13.5
+   ],
+   "first_100": [
+    18.9,
+    21.3,
+    23.5
+   ],
+   "years_saved": [
+    3.31,
+    4.13,
+    5.49
+   ],
+   "mean_years_saved": 4.28,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 4.2,
+   "years_saved_if_not": 4.29,
+   "spend_y4_10": [
+    3.9,
+    6.8,
+    14.0
+   ],
+   "spend_y10_15": [
+    2.7,
+    5.0,
+    10.9
+   ],
+   "peak": [
+    8.9,
+    17.3,
+    34.4
+   ],
+   "at_risk": [
+    22.0,
+    44.3,
+    96.6
+   ],
+   "mean_at_risk": 54.8,
+   "node_at_risk": [
+    6.1,
+    13.2,
+    28.4
+   ],
+   "mean_extra_cost": 0.7,
+   "extra_cost_per_year_saved": 0.16,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": 0.1,
+    "2%": 8.4,
+    "7%": 53.9
+   },
+   "turning_chance": {
+    "1B": 0.07,
+    "2B": 0.15,
+    "4B": 0.27,
+    "8B": 0.43,
+    "15B": 0.59
+   }
+  },
+  "E2 node and tugs on evidence": {
+   "end": [
+    27.3,
+    29.5,
+    32.2
+   ],
+   "node": [
+    10.6,
+    11.7,
+    13.5
+   ],
+   "first_100": [
+    17.8,
+    19.5,
+    22.4
+   ],
+   "years_saved": [
+    3.66,
+    5.53,
+    7.12
+   ],
+   "mean_years_saved": 5.41,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 5.12,
+   "years_saved_if_not": 5.46,
+   "spend_y4_10": [
+    3.9,
+    6.8,
+    14.0
+   ],
+   "spend_y10_15": [
+    3.0,
+    5.5,
+    11.3
+   ],
+   "peak": [
+    9.3,
+    18.1,
+    36.4
+   ],
+   "at_risk": [
+    22.8,
+    46.2,
+    100.2
+   ],
+   "mean_at_risk": 56.9,
+   "node_at_risk": [
+    6.1,
+    13.3,
+    28.5
+   ],
+   "mean_extra_cost": 0.57,
+   "extra_cost_per_year_saved": 0.11,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": 0.0,
+    "2%": 7.5,
+    "7%": 46.0
+   },
+   "turning_chance": {
+    "1B": 0.09,
+    "2B": 0.18,
+    "4B": 0.31,
+    "8B": 0.48,
+    "15B": 0.63
+   }
+  },
+  "E3 node, tugs and lunar on evidence": {
+   "end": [
+    26.8,
+    29.1,
+    32.1
+   ],
+   "node": [
+    10.6,
+    11.7,
+    13.5
+   ],
+   "first_100": [
+    17.8,
+    19.5,
+    22.4
+   ],
+   "years_saved": [
+    3.66,
+    5.66,
+    7.78
+   ],
+   "mean_years_saved": 5.66,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 5.23,
+   "years_saved_if_not": 5.74,
+   "spend_y4_10": [
+    3.9,
+    6.9,
+    14.4
+   ],
+   "spend_y10_15": [
+    3.9,
+    7.5,
+    16.0
+   ],
+   "peak": [
+    8.7,
+    16.9,
+    33.1
+   ],
+   "at_risk": [
+    25.9,
+    55.4,
+    128.4
+   ],
+   "mean_at_risk": 71.1,
+   "node_at_risk": [
+    6.1,
+    13.3,
+    28.5
+   ],
+   "mean_extra_cost": 0.54,
+   "extra_cost_per_year_saved": 0.1,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": 0.0,
+    "2%": 7.8,
+    "7%": 47.8
+   },
+   "turning_chance": {
+    "1B": 0.08,
+    "2B": 0.15,
+    "4B": 0.27,
+    "8B": 0.42,
+    "15B": 0.58
+   }
+  },
+  "F node built at once, node and tugs fly on evidence": {
+   "end": [
+    27.3,
+    29.5,
+    32.2
+   ],
+   "node": [
+    10.6,
+    11.6,
+    13.2
+   ],
+   "first_100": [
+    17.8,
+    19.5,
+    22.4
+   ],
+   "years_saved": [
+    3.66,
+    5.53,
+    7.12
+   ],
+   "mean_years_saved": 5.41,
+   "share_later_than_base": 0.001,
+   "years_saved_if_0B_goes": 5.11,
+   "years_saved_if_not": 5.46,
+   "spend_y4_10": [
+    4.0,
+    6.9,
+    14.2
+   ],
+   "spend_y10_15": [
+    3.0,
+    5.5,
+    11.3
+   ],
+   "peak": [
+    9.3,
+    18.1,
+    36.4
+   ],
+   "at_risk": [
+    23.3,
+    47.0,
+    101.6
+   ],
+   "mean_at_risk": 57.8,
+   "node_at_risk": [
+    6.5,
+    14.1,
+    30.4
+   ],
+   "mean_extra_cost": 1.3,
+   "extra_cost_per_year_saved": 0.24,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": 0.2,
+    "2%": 7.8,
+    "7%": 46.8
+   },
+   "turning_chance": {
+    "1B": 0.08,
+    "2B": 0.17,
+    "4B": 0.3,
+    "8B": 0.47,
+    "15B": 0.63
+   }
+  },
+  "S small node and tugs on evidence, full node after KDP-0B": {
+   "end": [
+    27.3,
+    29.5,
+    32.2
+   ],
+   "node": [
+    13.8,
+    16.4,
+    18.0
+   ],
+   "first_100": [
+    18.1,
+    19.7,
+    22.4
+   ],
+   "years_saved": [
+    3.75,
+    5.41,
+    7.03
+   ],
+   "mean_years_saved": 5.35,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 5.06,
+   "years_saved_if_not": 5.41,
+   "spend_y4_10": [
+    3.8,
+    6.7,
+    13.7
+   ],
+   "spend_y10_15": [
+    3.0,
+    5.6,
+    12.2
+   ],
+   "peak": [
+    9.5,
+    18.4,
+    36.8
+   ],
+   "at_risk": [
+    21.6,
+    44.0,
+    96.2
+   ],
+   "mean_at_risk": 54.4,
+   "node_at_risk": [
+    4.6,
+    10.1,
+    21.5
+   ],
+   "mean_extra_cost": 6.43,
+   "extra_cost_per_year_saved": 1.2,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": {
+    "0%": 1.2,
+    "2%": 9.1,
+    "7%": 49.1
+   },
+   "turning_chance": {
+    "1B": 0.0,
+    "2B": 0.09,
+    "4B": 0.25,
+    "8B": 0.45,
+    "15B": 0.62
+   }
+  },
+  "T only the tug fleet on evidence": {
+   "end": [
+    29.0,
+    31.9,
+    34.6
+   ],
+   "node": [
+    13.8,
+    16.4,
+    18.0
+   ],
+   "first_100": [
+    19.8,
+    22.5,
+    24.7
+   ],
+   "years_saved": [
+    1.95,
+    3.08,
+    4.39
+   ],
+   "mean_years_saved": 3.14,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 2.72,
+   "years_saved_if_not": 3.22,
+   "spend_y4_10": [
+    3.7,
+    6.3,
+    13.2
+   ],
+   "spend_y10_15": [
+    1.9,
+    3.8,
+    9.8
+   ],
+   "peak": [
+    8.7,
+    16.6,
+    32.8
+   ],
+   "at_risk": [
+    18.0,
+    36.5,
+    83.4
+   ],
+   "mean_at_risk": 46.4,
+   "node_at_risk": [
+    2.6,
+    5.6,
+    12.0
+   ],
+   "mean_extra_cost": 1.3,
+   "extra_cost_per_year_saved": 0.41,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": {
+    "0%": 0.4,
+    "2%": 9.8,
+    "7%": 64.2
+   },
+   "turning_chance": {
+    "1B": 0.05,
+    "2B": 0.12,
+    "4B": 0.24,
+    "8B": 0.4,
+    "15B": 0.56
+   }
+  }
+ },
+ "against_W_same_start": {
+  "H built on evidence, launched after KDP-0B": {
+   "end": [
+    28.1,
+    30.8,
+    33.4
+   ],
+   "node": [
+    11.8,
+    14.2,
+    15.6
+   ],
+   "first_100": [
+    18.9,
+    21.4,
+    23.6
+   ],
+   "years_saved": [
+    0.0,
+    1.06,
+    2.02
+   ],
+   "mean_years_saved": 1.06,
+   "share_later_than_base": 0.006,
+   "years_saved_if_0B_goes": 1.15,
+   "years_saved_if_not": 1.04,
+   "spend_y4_10": [
+    3.9,
+    6.8,
+    14.0
+   ],
+   "spend_y10_15": [
+    2.3,
+    4.7,
+    10.6
+   ],
+   "peak": [
+    8.9,
+    17.2,
+    34.3
+   ],
+   "at_risk": [
+    21.4,
+    43.0,
+    94.6
+   ],
+   "mean_at_risk": 53.4,
+   "node_at_risk": [
+    6.3,
+    13.7,
+    29.6
+   ],
+   "mean_extra_cost": 1.02,
+   "extra_cost_per_year_saved": 0.96,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": 0.5,
+    "2%": 6.5,
+    "7%": 32.3
+   },
+   "turning_chance": {
+    "1B": 0.01,
+    "2B": 0.12,
+    "4B": 0.28,
+    "8B": 0.48,
+    "15B": 0.65
+   }
+  },
+  "H2 node and tugs built on evidence, launched after KDP-0B": {
+   "end": [
+    27.7,
+    30.1,
+    32.8
+   ],
+   "node": [
+    11.8,
+    14.2,
+    15.6
+   ],
+   "first_100": [
+    18.5,
+    20.6,
+    22.9
+   ],
+   "years_saved": [
+    0.0,
+    1.84,
+    2.89
+   ],
+   "mean_years_saved": 1.68,
+   "share_later_than_base": 0.006,
+   "years_saved_if_0B_goes": 1.55,
+   "years_saved_if_not": 1.71,
+   "spend_y4_10": [
+    3.9,
+    6.8,
+    14.0
+   ],
+   "spend_y10_15": [
+    2.6,
+    4.9,
+    10.8
+   ],
+   "peak": [
+    9.2,
+    18.0,
+    36.0
+   ],
+   "at_risk": [
+    21.9,
+    44.1,
+    96.2
+   ],
+   "mean_at_risk": 54.5,
+   "node_at_risk": [
+    6.3,
+    13.7,
+    29.6
+   ],
+   "mean_extra_cost": 0.94,
+   "extra_cost_per_year_saved": 0.56,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": 0.3,
+    "2%": 5.6,
+    "7%": 27.3
+   },
+   "turning_chance": {
+    "1B": 0.07,
+    "2B": 0.21,
+    "4B": 0.39,
+    "8B": 0.58,
+    "15B": 0.73
+   }
+  },
+  "E1 node on evidence, tugs wait": {
+   "end": [
+    28.0,
+    30.8,
+    33.3
+   ],
+   "node": [
+    10.6,
+    11.7,
+    13.5
+   ],
+   "first_100": [
+    18.9,
+    21.3,
+    23.5
+   ],
+   "years_saved": [
+    0.0,
+    1.12,
+    2.19
+   ],
+   "mean_years_saved": 1.14,
+   "share_later_than_base": 0.004,
+   "years_saved_if_0B_goes": 1.48,
+   "years_saved_if_not": 1.08,
+   "spend_y4_10": [
+    3.9,
+    6.8,
+    14.0
+   ],
+   "spend_y10_15": [
+    2.7,
+    5.0,
+    10.9
+   ],
+   "peak": [
+    8.9,
+    17.3,
+    34.4
+   ],
+   "at_risk": [
+    22.0,
+    44.3,
+    96.6
+   ],
+   "mean_at_risk": 54.8,
+   "node_at_risk": [
+    6.1,
+    13.2,
+    28.4
+   ],
+   "mean_extra_cost": -0.6,
+   "extra_cost_per_year_saved": -0.53,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": -0.9,
+    "2%": 4.7,
+    "7%": 29.5
+   },
+   "turning_chance": {
+    "1B": 0.16,
+    "2B": 0.23,
+    "4B": 0.35,
+    "8B": 0.51,
+    "15B": 0.65
+   }
+  },
+  "E2 node and tugs on evidence": {
+   "end": [
+    27.3,
+    29.5,
+    32.2
+   ],
+   "node": [
+    10.6,
+    11.7,
+    13.5
+   ],
+   "first_100": [
+    17.8,
+    19.5,
+    22.4
+   ],
+   "years_saved": [
+    0.0,
+    2.39,
+    4.1
+   ],
+   "mean_years_saved": 2.27,
+   "share_later_than_base": 0.004,
+   "years_saved_if_0B_goes": 2.4,
+   "years_saved_if_not": 2.25,
+   "spend_y4_10": [
+    3.9,
+    6.8,
+    14.0
+   ],
+   "spend_y10_15": [
+    3.0,
+    5.5,
+    11.3
+   ],
+   "peak": [
+    9.3,
+    18.1,
+    36.4
+   ],
+   "at_risk": [
+    22.8,
+    46.2,
+    100.2
+   ],
+   "mean_at_risk": 56.9,
+   "node_at_risk": [
+    6.1,
+    13.3,
+    28.5
+   ],
+   "mean_extra_cost": -0.73,
+   "extra_cost_per_year_saved": -0.32,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": -0.5,
+    "2%": 4.6,
+    "7%": 25.2
+   },
+   "turning_chance": {
+    "1B": 0.21,
+    "2B": 0.31,
+    "4B": 0.46,
+    "8B": 0.62,
+    "15B": 0.75
+   }
+  },
+  "E3 node, tugs and lunar on evidence": {
+   "end": [
+    26.8,
+    29.1,
+    32.1
+   ],
+   "node": [
+    10.6,
+    11.7,
+    13.5
+   ],
+   "first_100": [
+    17.8,
+    19.5,
+    22.4
+   ],
+   "years_saved": [
+    0.0,
+    2.53,
+    4.79
+   ],
+   "mean_years_saved": 2.53,
+   "share_later_than_base": 0.004,
+   "years_saved_if_0B_goes": 2.52,
+   "years_saved_if_not": 2.53,
+   "spend_y4_10": [
+    3.9,
+    6.9,
+    14.4
+   ],
+   "spend_y10_15": [
+    3.9,
+    7.5,
+    16.0
+   ],
+   "peak": [
+    8.7,
+    16.9,
+    33.1
+   ],
+   "at_risk": [
+    25.9,
+    55.4,
+    128.4
+   ],
+   "mean_at_risk": 71.1,
+   "node_at_risk": [
+    6.1,
+    13.3,
+    28.5
+   ],
+   "mean_extra_cost": -0.76,
+   "extra_cost_per_year_saved": -0.3,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": -0.5,
+    "2%": 5.5,
+    "7%": 31.2
+   },
+   "turning_chance": {
+    "1B": 0.11,
+    "2B": 0.18,
+    "4B": 0.3,
+    "8B": 0.45,
+    "15B": 0.6
+   }
+  },
+  "F node built at once, node and tugs fly on evidence": {
+   "end": [
+    27.3,
+    29.5,
+    32.2
+   ],
+   "node": [
+    10.6,
+    11.6,
+    13.2
+   ],
+   "first_100": [
+    17.8,
+    19.5,
+    22.4
+   ],
+   "years_saved": [
+    0.0,
+    2.39,
+    4.1
+   ],
+   "mean_years_saved": 2.27,
+   "share_later_than_base": 0.006,
+   "years_saved_if_0B_goes": 2.4,
+   "years_saved_if_not": 2.25,
+   "spend_y4_10": [
+    4.0,
+    6.9,
+    14.2
+   ],
+   "spend_y10_15": [
+    3.0,
+    5.5,
+    11.3
+   ],
+   "peak": [
+    9.3,
+    18.1,
+    36.4
+   ],
+   "at_risk": [
+    23.3,
+    47.0,
+    101.6
+   ],
+   "mean_at_risk": 57.8,
+   "node_at_risk": [
+    6.5,
+    14.1,
+    30.4
+   ],
+   "mean_extra_cost": -0.0,
+   "extra_cost_per_year_saved": -0.0,
+   "mean_loss_if_0B_cancelled": 0.53,
+   "loss_if_design_wrong": [
+    1.4,
+    3.6,
+    8.5
+   ],
+   "value_a_year_needs": {
+    "0%": -0.2,
+    "2%": 5.1,
+    "7%": 26.8
+   },
+   "turning_chance": {
+    "1B": 0.15,
+    "2B": 0.27,
+    "4B": 0.42,
+    "8B": 0.59,
+    "15B": 0.73
+   }
+  },
+  "S small node and tugs on evidence, full node after KDP-0B": {
+   "end": [
+    27.3,
+    29.5,
+    32.2
+   ],
+   "node": [
+    13.8,
+    16.4,
+    18.0
+   ],
+   "first_100": [
+    18.1,
+    19.7,
+    22.4
+   ],
+   "years_saved": [
+    0.0,
+    2.3,
+    3.97
+   ],
+   "mean_years_saved": 2.22,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 2.35,
+   "years_saved_if_not": 2.19,
+   "spend_y4_10": [
+    3.8,
+    6.7,
+    13.7
+   ],
+   "spend_y10_15": [
+    3.0,
+    5.6,
+    12.2
+   ],
+   "peak": [
+    9.5,
+    18.4,
+    36.8
+   ],
+   "at_risk": [
+    21.6,
+    44.0,
+    96.2
+   ],
+   "mean_at_risk": 54.4,
+   "node_at_risk": [
+    4.6,
+    10.1,
+    21.5
+   ],
+   "mean_extra_cost": 5.13,
+   "extra_cost_per_year_saved": 2.31,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": {
+    "0%": 2.3,
+    "2%": 8.1,
+    "7%": 31.3
+   },
+   "turning_chance": {
+    "1B": 0.0,
+    "2B": 0.0,
+    "4B": 0.29,
+    "8B": 0.58,
+    "15B": 0.76
+   }
+  },
+  "T only the tug fleet on evidence": {
+   "end": [
+    29.0,
+    31.9,
+    34.6
+   ],
+   "node": [
+    13.8,
+    16.4,
+    18.0
+   ],
+   "first_100": [
+    19.8,
+    22.5,
+    24.7
+   ],
+   "years_saved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_years_saved": 0.01,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 0.01,
+   "years_saved_if_not": 0.01,
+   "spend_y4_10": [
+    3.7,
+    6.3,
+    13.2
+   ],
+   "spend_y10_15": [
+    1.9,
+    3.8,
+    9.8
+   ],
+   "peak": [
+    8.7,
+    16.6,
+    32.8
+   ],
+   "at_risk": [
+    18.0,
+    36.5,
+    83.4
+   ],
+   "mean_at_risk": 46.4,
+   "node_at_risk": [
+    2.6,
+    5.6,
+    12.0
+   ],
+   "mean_extra_cost": -0.0,
+   "extra_cost_per_year_saved": null,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": null,
+   "turning_chance": {
+    "1B": 0.01,
+    "2B": 0.01,
+    "4B": 0.03,
+    "8B": 0.05,
+    "15B": 0.1
+   }
+  }
+ },
+ "what_waiting_buys": {
+  "share_of_draws_where_the_gate_changes_the_node": 0.058,
+  "rework_when_it_does": [
+   1.0,
+   2.5,
+   6.8
+  ],
+  "mean_over_all_draws": 0.2,
+  "design_fault_mean_over_all_draws": 0.76,
+  "node_after_gate_share": 0.185
+ },
+ "grid_mean_years_saved_against_plan": {
+  "start 4, other development free": {
+   "W node waits": 3.13,
+   "H built on evidence, launched after KDP-0B": 4.2,
+   "H2 node and tugs built on evidence, launched after KDP-0B": 4.82,
+   "E1 node on evidence, tugs wait": 4.28,
+   "E2 node and tugs on evidence": 5.41
+  },
+  "start 4, other development evidence": {
+   "W node waits": 2.96,
+   "H built on evidence, launched after KDP-0B": 3.82,
+   "H2 node and tugs built on evidence, launched after KDP-0B": 4.28,
+   "E1 node on evidence, tugs wait": 3.89,
+   "E2 node and tugs on evidence": 4.65
+  },
+  "start 4, other development kdp": {
+   "W node waits": 0.08,
+   "H built on evidence, launched after KDP-0B": 0.08,
+   "H2 node and tugs built on evidence, launched after KDP-0B": 0.08,
+   "E1 node on evidence, tugs wait": 0.08,
+   "E2 node and tugs on evidence": 0.08
+  },
+  "start 6, other development free": {
+   "W node waits": 2.93,
+   "H built on evidence, launched after KDP-0B": 3.67,
+   "H2 node and tugs built on evidence, launched after KDP-0B": 4.05,
+   "E1 node on evidence, tugs wait": 3.71,
+   "E2 node and tugs on evidence": 4.26
+  },
+  "start 6, other development evidence": {
+   "W node waits": 2.81,
+   "H built on evidence, launched after KDP-0B": 3.48,
+   "H2 node and tugs built on evidence, launched after KDP-0B": 3.8,
+   "E1 node on evidence, tugs wait": 3.51,
+   "E2 node and tugs on evidence": 3.97
+  },
+  "start 6, other development kdp": {
+   "W node waits": 0.07,
+   "H built on evidence, launched after KDP-0B": 0.07,
+   "H2 node and tugs built on evidence, launched after KDP-0B": 0.07,
+   "E1 node on evidence, tugs wait": 0.07,
+   "E2 node and tugs on evidence": 0.07
+  },
+  "start 8, other development free": {
+   "W node waits": 2.11,
+   "H built on evidence, launched after KDP-0B": 2.33,
+   "H2 node and tugs built on evidence, launched after KDP-0B": 2.38,
+   "E1 node on evidence, tugs wait": 2.33,
+   "E2 node and tugs on evidence": 2.39
+  },
+  "start 8, other development evidence": {
+   "W node waits": 2.07,
+   "H built on evidence, launched after KDP-0B": 2.28,
+   "H2 node and tugs built on evidence, launched after KDP-0B": 2.33,
+   "E1 node on evidence, tugs wait": 2.29,
+   "E2 node and tugs on evidence": 2.34
+  },
+  "start 8, other development kdp": {
+   "W node waits": 0.0,
+   "H built on evidence, launched after KDP-0B": -0.01,
+   "H2 node and tugs built on evidence, launched after KDP-0B": -0.01,
+   "E1 node on evidence, tugs wait": -0.01,
+   "E2 node and tugs on evidence": -0.01
+  }
+ },
+ "lunar_work": {
+  "lunar design from year 4": {
+   "W": {
+    "end": [
+     29.0,
+     32.0,
+     34.6
+    ],
+    "node": [
+     13.8,
+     16.4,
+     18.0
+    ],
+    "first_100": [
+     19.8,
+     22.5,
+     24.7
+    ],
+    "years_saved": [
+     1.95,
+     3.08,
+     4.36
+    ],
+    "mean_years_saved": 3.13,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 2.72,
+    "years_saved_if_not": 3.21,
+    "spend_y4_10": [
+     3.7,
+     6.3,
+     13.2
+    ],
+    "spend_y10_15": [
+     1.7,
+     3.7,
+     9.7
+    ],
+    "peak": [
+     8.7,
+     16.7,
+     32.9
+    ],
+    "at_risk": [
+     17.4,
+     35.4,
+     81.5
+    ],
+    "mean_at_risk": 45.3,
+    "node_at_risk": [
+     2.6,
+     5.6,
+     12.0
+    ],
+    "mean_extra_cost": 1.3,
+    "extra_cost_per_year_saved": 0.41,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": 0.4,
+     "2%": 9.8,
+     "7%": 64.0
+    },
+    "turning_chance": {
+     "1B": 0.05,
+     "2B": 0.12,
+     "4B": 0.24,
+     "8B": 0.4,
+     "15B": 0.56
+    }
+   },
+   "E2": {
+    "end": [
+     27.3,
+     29.5,
+     32.2
+    ],
+    "node": [
+     10.6,
+     11.7,
+     13.5
+    ],
+    "first_100": [
+     17.8,
+     19.5,
+     22.4
+    ],
+    "years_saved": [
+     3.66,
+     5.53,
+     7.12
+    ],
+    "mean_years_saved": 5.41,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 5.12,
+    "years_saved_if_not": 5.46,
+    "spend_y4_10": [
+     3.9,
+     6.8,
+     14.0
+    ],
+    "spend_y10_15": [
+     3.0,
+     5.5,
+     11.3
+    ],
+    "peak": [
+     9.3,
+     18.1,
+     36.4
+    ],
+    "at_risk": [
+     22.8,
+     46.2,
+     100.2
+    ],
+    "mean_at_risk": 56.9,
+    "node_at_risk": [
+     6.1,
+     13.3,
+     28.5
+    ],
+    "mean_extra_cost": 0.57,
+    "extra_cost_per_year_saved": 0.11,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.0,
+     "2%": 7.5,
+     "7%": 46.0
+    },
+    "turning_chance": {
+     "1B": 0.09,
+     "2B": 0.18,
+     "4B": 0.31,
+     "8B": 0.48,
+     "15B": 0.63
+    }
+   },
+   "E2_against_W": {
+    "end": [
+     27.3,
+     29.5,
+     32.2
+    ],
+    "node": [
+     10.6,
+     11.7,
+     13.5
+    ],
+    "first_100": [
+     17.8,
+     19.5,
+     22.4
+    ],
+    "years_saved": [
+     0.0,
+     2.39,
+     4.1
+    ],
+    "mean_years_saved": 2.27,
+    "share_later_than_base": 0.004,
+    "years_saved_if_0B_goes": 2.4,
+    "years_saved_if_not": 2.25,
+    "spend_y4_10": [
+     3.9,
+     6.8,
+     14.0
+    ],
+    "spend_y10_15": [
+     3.0,
+     5.5,
+     11.3
+    ],
+    "peak": [
+     9.3,
+     18.1,
+     36.4
+    ],
+    "at_risk": [
+     22.8,
+     46.2,
+     100.2
+    ],
+    "mean_at_risk": 56.9,
+    "node_at_risk": [
+     6.1,
+     13.3,
+     28.5
+    ],
+    "mean_extra_cost": -0.73,
+    "extra_cost_per_year_saved": -0.32,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": -0.5,
+     "2%": 4.6,
+     "7%": 25.2
+    },
+    "turning_chance": {
+     "1B": 0.21,
+     "2B": 0.31,
+     "4B": 0.46,
+     "8B": 0.62,
+     "15B": 0.75
+    }
+   }
+  },
+  "lunar design on evidence": {
+   "W": {
+    "end": [
+     29.1,
+     32.0,
+     34.7
+    ],
+    "node": [
+     13.8,
+     16.4,
+     18.0
+    ],
+    "first_100": [
+     19.8,
+     22.5,
+     24.7
+    ],
+    "years_saved": [
+     1.88,
+     3.01,
+     4.21
+    ],
+    "mean_years_saved": 3.04,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 2.65,
+    "years_saved_if_not": 3.11,
+    "spend_y4_10": [
+     2.7,
+     4.3,
+     7.6
+    ],
+    "spend_y10_15": [
+     2.7,
+     5.6,
+     13.1
+    ],
+    "peak": [
+     9.1,
+     17.5,
+     35.0
+    ],
+    "at_risk": [
+     14.9,
+     30.9,
+     69.7
+    ],
+    "mean_at_risk": 39.1,
+    "node_at_risk": [
+     2.6,
+     5.6,
+     12.0
+    ],
+    "mean_extra_cost": 1.31,
+    "extra_cost_per_year_saved": 0.43,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": 0.4,
+     "2%": 8.3,
+     "7%": 49.4
+    },
+    "turning_chance": {
+     "1B": 0.06,
+     "2B": 0.14,
+     "4B": 0.27,
+     "8B": 0.44,
+     "15B": 0.6
+    }
+   },
+   "E2": {
+    "end": [
+     27.5,
+     29.8,
+     32.7
+    ],
+    "node": [
+     10.6,
+     11.7,
+     13.5
+    ],
+    "first_100": [
+     17.8,
+     19.5,
+     22.4
+    ],
+    "years_saved": [
+     3.09,
+     5.16,
+     6.88
+    ],
+    "mean_years_saved": 5.05,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 4.75,
+    "years_saved_if_not": 5.1,
+    "spend_y4_10": [
+     2.8,
+     4.7,
+     8.5
+    ],
+    "spend_y10_15": [
+     3.8,
+     7.3,
+     15.4
+    ],
+    "peak": [
+     9.5,
+     18.6,
+     37.4
+    ],
+    "at_risk": [
+     19.5,
+     41.4,
+     89.7
+    ],
+    "mean_at_risk": 50.6,
+    "node_at_risk": [
+     6.1,
+     13.3,
+     28.5
+    ],
+    "mean_extra_cost": 0.61,
+    "extra_cost_per_year_saved": 0.12,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.0,
+     "2%": 7.0,
+     "7%": 39.9
+    },
+    "turning_chance": {
+     "1B": 0.1,
+     "2B": 0.19,
+     "4B": 0.32,
+     "8B": 0.49,
+     "15B": 0.65
+    }
+   },
+   "E2_against_W": {
+    "end": [
+     27.5,
+     29.8,
+     32.7
+    ],
+    "node": [
+     10.6,
+     11.7,
+     13.5
+    ],
+    "first_100": [
+     17.8,
+     19.5,
+     22.4
+    ],
+    "years_saved": [
+     0.0,
+     2.03,
+     3.98
+    ],
+    "mean_years_saved": 2.01,
+    "share_later_than_base": 0.003,
+    "years_saved_if_0B_goes": 2.11,
+    "years_saved_if_not": 1.99,
+    "spend_y4_10": [
+     2.8,
+     4.7,
+     8.5
+    ],
+    "spend_y10_15": [
+     3.8,
+     7.3,
+     15.4
+    ],
+    "peak": [
+     9.5,
+     18.6,
+     37.4
+    ],
+    "at_risk": [
+     19.5,
+     41.4,
+     89.7
+    ],
+    "mean_at_risk": 50.6,
+    "node_at_risk": [
+     6.1,
+     13.3,
+     28.5
+    ],
+    "mean_extra_cost": -0.7,
+    "extra_cost_per_year_saved": -0.35,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": -0.6,
+     "2%": 5.0,
+     "7%": 27.7
+    },
+    "turning_chance": {
+     "1B": 0.19,
+     "2B": 0.29,
+     "4B": 0.43,
+     "8B": 0.59,
+     "15B": 0.73
+    }
+   }
+  },
+  "lunar design after KDP-0B": {
+   "W": {
+    "end": [
+     30.9,
+     34.0,
+     36.8
+    ],
+    "node": [
+     13.8,
+     16.4,
+     18.0
+    ],
+    "first_100": [
+     19.8,
+     22.5,
+     24.7
+    ],
+    "years_saved": [
+     0.0,
+     0.9,
+     2.68
+    ],
+    "mean_years_saved": 1.12,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 1.03,
+    "years_saved_if_not": 1.13,
+    "spend_y4_10": [
+     2.4,
+     3.6,
+     5.7
+    ],
+    "spend_y10_15": [
+     1.6,
+     3.4,
+     9.5
+    ],
+    "peak": [
+     8.7,
+     16.9,
+     34.3
+    ],
+    "at_risk": [
+     9.7,
+     18.1,
+     33.9
+    ],
+    "mean_at_risk": 20.4,
+    "node_at_risk": [
+     2.6,
+     5.6,
+     12.0
+    ],
+    "mean_extra_cost": 1.54,
+    "extra_cost_per_year_saved": 1.38,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": 1.4,
+     "2%": 13.4,
+     "7%": 77.5
+    },
+    "turning_chance": {
+     "1B": 0.0,
+     "2B": 0.06,
+     "4B": 0.22,
+     "8B": 0.42,
+     "15B": 0.59
+    }
+   },
+   "E2": {
+    "end": [
+     30.9,
+     33.9,
+     36.8
+    ],
+    "node": [
+     10.6,
+     11.7,
+     13.5
+    ],
+    "first_100": [
+     17.8,
+     19.5,
+     22.4
+    ],
+    "years_saved": [
+     0.0,
+     0.91,
+     2.79
+    ],
+    "mean_years_saved": 1.16,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 1.13,
+    "years_saved_if_not": 1.16,
+    "spend_y4_10": [
+     2.6,
+     4.0,
+     6.6
+    ],
+    "spend_y10_15": [
+     2.9,
+     5.2,
+     10.8
+    ],
+    "peak": [
+     7.6,
+     15.0,
+     30.5
+    ],
+    "at_risk": [
+     14.3,
+     28.0,
+     53.9
+    ],
+    "mean_at_risk": 31.8,
+    "node_at_risk": [
+     6.1,
+     13.2,
+     28.2
+    ],
+    "mean_extra_cost": 1.06,
+    "extra_cost_per_year_saved": 0.92,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.5,
+     "2%": 18.9,
+     "7%": 117.4
+    },
+    "turning_chance": {
+     "1B": 0.0,
+     "2B": 0.05,
+     "4B": 0.14,
+     "8B": 0.27,
+     "15B": 0.43
+    }
+   },
+   "E2_against_W": {
+    "end": [
+     30.9,
+     33.9,
+     36.8
+    ],
+    "node": [
+     10.6,
+     11.7,
+     13.5
+    ],
+    "first_100": [
+     17.8,
+     19.5,
+     22.4
+    ],
+    "years_saved": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_years_saved": 0.04,
+    "share_later_than_base": 0.001,
+    "years_saved_if_0B_goes": 0.09,
+    "years_saved_if_not": 0.03,
+    "spend_y4_10": [
+     2.6,
+     4.0,
+     6.6
+    ],
+    "spend_y10_15": [
+     2.9,
+     5.2,
+     10.8
+    ],
+    "peak": [
+     7.6,
+     15.0,
+     30.5
+    ],
+    "at_risk": [
+     14.3,
+     28.0,
+     53.9
+    ],
+    "mean_at_risk": 31.8,
+    "node_at_risk": [
+     6.1,
+     13.2,
+     28.2
+    ],
+    "mean_extra_cost": -0.47,
+    "extra_cost_per_year_saved": null,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": null,
+    "turning_chance": {
+     "1B": 0.04,
+     "2B": 0.05,
+     "4B": 0.05,
+     "8B": 0.07,
+     "15B": 0.09
+    }
+   }
+  },
+  "first 1,000 collectors need no lunar supply, design after KDP-0B": {
+   "W": {
+    "end": [
+     29.0,
+     32.0,
+     34.6
+    ],
+    "node": [
+     13.8,
+     16.4,
+     18.0
+    ],
+    "first_100": [
+     19.8,
+     22.5,
+     24.7
+    ],
+    "years_saved": [
+     1.95,
+     3.08,
+     4.36
+    ],
+    "mean_years_saved": 3.13,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 2.72,
+    "years_saved_if_not": 3.21,
+    "spend_y4_10": [
+     2.4,
+     3.6,
+     5.7
+    ],
+    "spend_y10_15": [
+     1.6,
+     3.4,
+     9.5
+    ],
+    "peak": [
+     10.1,
+     19.6,
+     39.3
+    ],
+    "at_risk": [
+     9.7,
+     18.1,
+     33.9
+    ],
+    "mean_at_risk": 20.4,
+    "node_at_risk": [
+     2.6,
+     5.6,
+     12.0
+    ],
+    "mean_extra_cost": 1.3,
+    "extra_cost_per_year_saved": 0.41,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": 0.4,
+     "2%": 5.8,
+     "7%": 30.9
+    },
+    "turning_chance": {
+     "1B": 0.15,
+     "2B": 0.32,
+     "4B": 0.52,
+     "8B": 0.7,
+     "15B": 0.81
+    }
+   },
+   "E2": {
+    "end": [
+     26.8,
+     29.1,
+     32.1
+    ],
+    "node": [
+     10.6,
+     11.7,
+     13.5
+    ],
+    "first_100": [
+     17.8,
+     19.5,
+     22.4
+    ],
+    "years_saved": [
+     3.66,
+     5.66,
+     7.78
+    ],
+    "mean_years_saved": 5.67,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 5.23,
+    "years_saved_if_not": 5.75,
+    "spend_y4_10": [
+     2.6,
+     4.0,
+     6.6
+    ],
+    "spend_y10_15": [
+     2.9,
+     5.3,
+     10.9
+    ],
+    "peak": [
+     10.2,
+     19.8,
+     39.7
+    ],
+    "at_risk": [
+     14.4,
+     28.1,
+     54.2
+    ],
+    "mean_at_risk": 31.9,
+    "node_at_risk": [
+     6.1,
+     13.3,
+     28.5
+    ],
+    "mean_extra_cost": 0.54,
+    "extra_cost_per_year_saved": 0.09,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.0,
+     "2%": 5.1,
+     "7%": 27.0
+    },
+    "turning_chance": {
+     "1B": 0.19,
+     "2B": 0.33,
+     "4B": 0.5,
+     "8B": 0.67,
+     "15B": 0.79
+    }
+   },
+   "E2_against_W": {
+    "end": [
+     26.8,
+     29.1,
+     32.1
+    ],
+    "node": [
+     10.6,
+     11.7,
+     13.5
+    ],
+    "first_100": [
+     17.8,
+     19.5,
+     22.4
+    ],
+    "years_saved": [
+     0.0,
+     2.53,
+     4.79
+    ],
+    "mean_years_saved": 2.53,
+    "share_later_than_base": 0.004,
+    "years_saved_if_0B_goes": 2.52,
+    "years_saved_if_not": 2.53,
+    "spend_y4_10": [
+     2.6,
+     4.0,
+     6.6
+    ],
+    "spend_y10_15": [
+     2.9,
+     5.3,
+     10.9
+    ],
+    "peak": [
+     10.2,
+     19.8,
+     39.7
+    ],
+    "at_risk": [
+     14.4,
+     28.1,
+     54.2
+    ],
+    "mean_at_risk": 31.9,
+    "node_at_risk": [
+     6.1,
+     13.3,
+     28.5
+    ],
+    "mean_extra_cost": -0.76,
+    "extra_cost_per_year_saved": -0.3,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": -0.5,
+     "2%": 4.3,
+     "7%": 23.1
+    },
+    "turning_chance": {
+     "1B": 0.22,
+     "2B": 0.33,
+     "4B": 0.48,
+     "8B": 0.64,
+     "15B": 0.77
+    }
+   }
+  }
+ },
+ "earlier_options_with_sourced_shares": {
+  "year 4, design and pilot": {
+   "end": [
+    31.8,
+    35.0,
+    38.0
+   ],
+   "node": [
+    13.8,
+    16.4,
+    18.0
+   ],
+   "first_100": [
+    22.3,
+    25.3,
+    27.9
+   ],
+   "years_saved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_years_saved": 0.08,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 0.05,
+   "years_saved_if_not": 0.08,
+   "spend_y4_10": [
+    2.0,
+    3.0,
+    4.8
+   ],
+   "spend_y10_15": [
+    1.1,
+    2.9,
+    8.9
+   ],
+   "peak": [
+    9.6,
+    18.6,
+    37.4
+   ],
+   "at_risk": [
+    6.2,
+    12.2,
+    24.4
+   ],
+   "mean_at_risk": 14.1,
+   "node_at_risk": [
+    2.6,
+    5.6,
+    12.0
+   ],
+   "mean_extra_cost": 1.66,
+   "extra_cost_per_year_saved": null,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": null,
+   "turning_chance": {
+    "1B": 0.0,
+    "2B": 0.0,
+    "4B": 0.0,
+    "8B": 0.0,
+    "15B": 0.0
+   }
+  },
+  "year 4, all development": {
+   "end": [
+    29.0,
+    32.0,
+    34.6
+   ],
+   "node": [
+    13.8,
+    16.4,
+    18.0
+   ],
+   "first_100": [
+    19.8,
+    22.5,
+    24.7
+   ],
+   "years_saved": [
+    1.95,
+    3.08,
+    4.36
+   ],
+   "mean_years_saved": 3.13,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 2.72,
+   "years_saved_if_not": 3.21,
+   "spend_y4_10": [
+    3.7,
+    6.3,
+    13.2
+   ],
+   "spend_y10_15": [
+    1.7,
+    3.7,
+    9.7
+   ],
+   "peak": [
+    8.7,
+    16.7,
+    32.9
+   ],
+   "at_risk": [
+    17.4,
+    35.4,
+    81.5
+   ],
+   "mean_at_risk": 45.3,
+   "node_at_risk": [
+    2.6,
+    5.6,
+    12.0
+   ],
+   "mean_extra_cost": 1.3,
+   "extra_cost_per_year_saved": 0.41,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": {
+    "0%": 0.4,
+    "2%": 9.8,
+    "7%": 64.0
+   },
+   "turning_chance": {
+    "1B": 0.05,
+    "2B": 0.12,
+    "4B": 0.24,
+    "8B": 0.4,
+    "15B": 0.56
+   }
+  },
+  "year 8, design and pilot": {
+   "end": [
+    32.0,
+    35.0,
+    38.0
+   ],
+   "node": [
+    14.9,
+    16.7,
+    18.0
+   ],
+   "first_100": [
+    22.6,
+    25.3,
+    28.0
+   ],
+   "years_saved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_years_saved": 0.0,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 0.0,
+   "years_saved_if_not": 0.0,
+   "spend_y4_10": [
+    1.2,
+    1.8,
+    2.7
+   ],
+   "spend_y10_15": [
+    1.9,
+    4.0,
+    10.2
+   ],
+   "peak": [
+    9.6,
+    18.6,
+    37.3
+   ],
+   "at_risk": [
+    3.7,
+    8.5,
+    18.0
+   ],
+   "mean_at_risk": 10.0,
+   "node_at_risk": [
+    2.1,
+    5.0,
+    11.1
+   ],
+   "mean_extra_cost": 0.0,
+   "extra_cost_per_year_saved": null,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": null,
+   "turning_chance": {
+    "1B": 0.0,
+    "2B": 0.0,
+    "4B": 0.0,
+    "8B": 0.0,
+    "15B": 0.0
+   }
+  },
+  "year 8, all development": {
+   "end": [
+    30.6,
+    32.8,
+    35.3
+   ],
+   "node": [
+    14.9,
+    16.7,
+    18.0
+   ],
+   "first_100": [
+    21.6,
+    23.2,
+    25.4
+   ],
+   "years_saved": [
+    0.03,
+    2.2,
+    3.73
+   ],
+   "mean_years_saved": 2.11,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 1.71,
+   "years_saved_if_not": 2.18,
+   "spend_y4_10": [
+    1.8,
+    2.9,
+    5.2
+   ],
+   "spend_y10_15": [
+    3.5,
+    6.8,
+    14.8
+   ],
+   "peak": [
+    8.8,
+    16.9,
+    33.3
+   ],
+   "at_risk": [
+    10.7,
+    26.0,
+    64.6
+   ],
+   "mean_at_risk": 34.2,
+   "node_at_risk": [
+    2.1,
+    5.0,
+    11.1
+   ],
+   "mean_extra_cost": -0.25,
+   "extra_cost_per_year_saved": -0.12,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": {
+    "0%": -0.1,
+    "2%": 8.2,
+    "7%": 51.7
+   },
+   "turning_chance": {
+    "1B": 0.09,
+    "2B": 0.16,
+    "4B": 0.26,
+    "8B": 0.41,
+    "15B": 0.57
+   }
+  }
+ },
+ "candidate": {
+  "start 4": {
+   "W node waits": {
+    "end": [
+     29.0,
+     32.0,
+     34.6
+    ],
+    "node": [
+     13.8,
+     16.4,
+     18.0
+    ],
+    "first_100": [
+     19.8,
+     22.5,
+     24.7
+    ],
+    "years_saved": [
+     1.8,
+     2.88,
+     4.0
+    ],
+    "mean_years_saved": 2.91,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 2.5,
+    "years_saved_if_not": 2.98,
+    "spend_y4_10": [
+     2.4,
+     3.6,
+     5.7
+    ],
+    "spend_y10_15": [
+     1.6,
+     3.4,
+     9.5
+    ],
+    "peak": [
+     10.1,
+     19.6,
+     39.3
+    ],
+    "at_risk": [
+     9.7,
+     18.1,
+     33.9
+    ],
+    "mean_at_risk": 20.4,
+    "node_at_risk": [
+     2.6,
+     5.6,
+     12.0
+    ],
+    "mean_extra_cost": 1.33,
+    "extra_cost_per_year_saved": 0.46,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": 0.5,
+     "2%": 6.1,
+     "7%": 32.5
+    },
+    "turning_chance": {
+     "1B": 0.13,
+     "2B": 0.3,
+     "4B": 0.5,
+     "8B": 0.68,
+     "15B": 0.8
+    }
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": [
+     27.6,
+     30.1,
+     32.8
+    ],
+    "node": [
+     11.8,
+     14.2,
+     15.6
+    ],
+    "first_100": [
+     18.5,
+     20.6,
+     22.9
+    ],
+    "years_saved": [
+     3.14,
+     4.7,
+     5.98
+    ],
+    "mean_years_saved": 4.61,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 4.06,
+    "years_saved_if_not": 4.71,
+    "spend_y4_10": [
+     2.6,
+     4.0,
+     6.6
+    ],
+    "spend_y10_15": [
+     2.5,
+     4.7,
+     10.4
+    ],
+    "peak": [
+     10.1,
+     19.6,
+     39.4
+    ],
+    "at_risk": [
+     13.7,
+     26.0,
+     49.8
+    ],
+    "mean_at_risk": 29.6,
+    "node_at_risk": [
+     6.3,
+     13.7,
+     29.6
+    ],
+    "mean_extra_cost": 2.27,
+    "extra_cost_per_year_saved": 0.49,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.4,
+     "2%": 5.9,
+     "7%": 30.3
+    },
+    "turning_chance": {
+     "1B": 0.11,
+     "2B": 0.26,
+     "4B": 0.45,
+     "8B": 0.64,
+     "15B": 0.77
+    }
+   },
+   "E2 node and tugs on evidence": {
+    "end": [
+     26.8,
+     29.1,
+     32.1
+    ],
+    "node": [
+     10.6,
+     11.7,
+     13.5
+    ],
+    "first_100": [
+     17.8,
+     19.5,
+     22.4
+    ],
+    "years_saved": [
+     3.53,
+     5.43,
+     7.48
+    ],
+    "mean_years_saved": 5.44,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 5.02,
+    "years_saved_if_not": 5.52,
+    "spend_y4_10": [
+     2.6,
+     4.0,
+     6.6
+    ],
+    "spend_y10_15": [
+     2.9,
+     5.3,
+     10.9
+    ],
+    "peak": [
+     10.2,
+     19.8,
+     39.7
+    ],
+    "at_risk": [
+     14.4,
+     28.1,
+     54.2
+    ],
+    "mean_at_risk": 31.9,
+    "node_at_risk": [
+     6.1,
+     13.3,
+     28.5
+    ],
+    "mean_extra_cost": 0.56,
+    "extra_cost_per_year_saved": 0.1,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.0,
+     "2%": 5.2,
+     "7%": 27.7
+    },
+    "turning_chance": {
+     "1B": 0.18,
+     "2B": 0.32,
+     "4B": 0.49,
+     "8B": 0.66,
+     "15B": 0.79
+    }
+   },
+   "S small node and tugs on evidence, full node after KDP-0B": {
+    "end": [
+     27.1,
+     29.4,
+     32.2
+    ],
+    "node": [
+     13.8,
+     16.4,
+     18.0
+    ],
+    "first_100": [
+     18.1,
+     19.7,
+     22.4
+    ],
+    "years_saved": [
+     3.61,
+     5.26,
+     7.09
+    ],
+    "mean_years_saved": 5.26,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 4.9,
+    "years_saved_if_not": 5.33,
+    "spend_y4_10": [
+     2.5,
+     3.9,
+     6.3
+    ],
+    "spend_y10_15": [
+     2.8,
+     5.4,
+     11.8
+    ],
+    "peak": [
+     10.3,
+     19.9,
+     39.8
+    ],
+    "at_risk": [
+     13.3,
+     26.0,
+     50.0
+    ],
+    "mean_at_risk": 29.5,
+    "node_at_risk": [
+     4.6,
+     10.1,
+     21.5
+    ],
+    "mean_extra_cost": 6.44,
+    "extra_cost_per_year_saved": 1.22,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": 1.2,
+     "2%": 6.9,
+     "7%": 31.1
+    },
+    "turning_chance": {
+     "1B": 0.0,
+     "2B": 0.17,
+     "4B": 0.43,
+     "8B": 0.65,
+     "15B": 0.79
+    }
+   }
+  },
+  "start 6": {
+   "W node waits": {
+    "end": [
+     29.4,
+     32.1,
+     34.7
+    ],
+    "node": [
+     13.9,
+     16.4,
+     18.0
+    ],
+    "first_100": [
+     20.2,
+     22.6,
+     24.8
+    ],
+    "years_saved": [
+     1.8,
+     2.63,
+     3.85
+    ],
+    "mean_years_saved": 2.7,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 2.36,
+    "years_saved_if_not": 2.77,
+    "spend_y4_10": [
+     1.8,
+     2.7,
+     4.2
+    ],
+    "spend_y10_15": [
+     2.1,
+     4.2,
+     10.4
+    ],
+    "peak": [
+     10.1,
+     19.6,
+     39.3
+    ],
+    "at_risk": [
+     8.0,
+     15.7,
+     30.2
+    ],
+    "mean_at_risk": 17.7,
+    "node_at_risk": [
+     2.6,
+     5.6,
+     11.9
+    ],
+    "mean_extra_cost": 0.4,
+    "extra_cost_per_year_saved": 0.15,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": 0.1,
+     "2%": 5.3,
+     "7%": 27.2
+    },
+    "turning_chance": {
+     "1B": 0.23,
+     "2B": 0.39,
+     "4B": 0.57,
+     "8B": 0.73,
+     "15B": 0.84
+    }
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": [
+     28.6,
+     30.8,
+     33.5
+    ],
+    "node": [
+     12.9,
+     14.6,
+     16.0
+    ],
+    "first_100": [
+     19.6,
+     21.2,
+     23.7
+    ],
+    "years_saved": [
+     2.0,
+     3.92,
+     5.52
+    ],
+    "mean_years_saved": 3.83,
+    "share_later_than_base": 0.002,
+    "years_saved_if_0B_goes": 3.24,
+    "years_saved_if_not": 3.94,
+    "spend_y4_10": [
+     1.8,
+     2.7,
+     4.2
+    ],
+    "spend_y10_15": [
+     3.1,
+     5.6,
+     11.6
+    ],
+    "peak": [
+     10.1,
+     19.6,
+     39.3
+    ],
+    "at_risk": [
+     10.1,
+     21.8,
+     43.6
+    ],
+    "mean_at_risk": 24.9,
+    "node_at_risk": [
+     4.7,
+     11.4,
+     25.8
+    ],
+    "mean_extra_cost": 1.12,
+    "extra_cost_per_year_saved": 0.29,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.2,
+     "2%": 5.3,
+     "7%": 27.0
+    },
+    "turning_chance": {
+     "1B": 0.15,
+     "2B": 0.3,
+     "4B": 0.49,
+     "8B": 0.66,
+     "15B": 0.79
+    }
+   },
+   "E2 node and tugs on evidence": {
+    "end": [
+     28.3,
+     30.5,
+     33.3
+    ],
+    "node": [
+     12.5,
+     13.4,
+     15.2
+    ],
+    "first_100": [
+     19.3,
+     20.9,
+     23.5
+    ],
+    "years_saved": [
+     2.0,
+     4.13,
+     6.1
+    ],
+    "mean_years_saved": 4.08,
+    "share_later_than_base": 0.002,
+    "years_saved_if_0B_goes": 3.49,
+    "years_saved_if_not": 4.18,
+    "spend_y4_10": [
+     1.8,
+     2.7,
+     4.2
+    ],
+    "spend_y10_15": [
+     3.1,
+     5.7,
+     11.7
+    ],
+    "peak": [
+     10.1,
+     19.6,
+     39.4
+    ],
+    "at_risk": [
+     10.1,
+     22.0,
+     44.2
+    ],
+    "mean_at_risk": 25.3,
+    "node_at_risk": [
+     4.7,
+     11.3,
+     25.4
+    ],
+    "mean_extra_cost": 0.48,
+    "extra_cost_per_year_saved": 0.12,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.0,
+     "2%": 5.0,
+     "7%": 26.1
+    },
+    "turning_chance": {
+     "1B": 0.19,
+     "2B": 0.33,
+     "4B": 0.51,
+     "8B": 0.68,
+     "15B": 0.8
+    }
+   },
+   "S small node and tugs on evidence, full node after KDP-0B": {
+    "end": [
+     28.4,
+     30.6,
+     33.2
+    ],
+    "node": [
+     13.9,
+     16.4,
+     18.0
+    ],
+    "first_100": [
+     19.5,
+     20.9,
+     23.4
+    ],
+    "years_saved": [
+     2.0,
+     4.14,
+     5.9
+    ],
+    "mean_years_saved": 4.07,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 3.68,
+    "years_saved_if_not": 4.14,
+    "spend_y4_10": [
+     1.8,
+     2.7,
+     4.2
+    ],
+    "spend_y10_15": [
+     3.1,
+     5.8,
+     12.5
+    ],
+    "peak": [
+     10.2,
+     19.8,
+     39.6
+    ],
+    "at_risk": [
+     9.6,
+     20.5,
+     40.8
+    ],
+    "mean_at_risk": 23.4,
+    "node_at_risk": [
+     3.9,
+     9.0,
+     19.9
+    ],
+    "mean_extra_cost": 5.78,
+    "extra_cost_per_year_saved": 1.42,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": 1.4,
+     "2%": 7.0,
+     "7%": 30.2
+    },
+    "turning_chance": {
+     "1B": 0.0,
+     "2B": 0.15,
+     "4B": 0.44,
+     "8B": 0.67,
+     "15B": 0.8
+    }
+   }
+  },
+  "start 8": {
+   "W node waits": {
+    "end": [
+     30.6,
+     32.8,
+     35.3
+    ],
+    "node": [
+     14.9,
+     16.7,
+     18.0
+    ],
+    "first_100": [
+     21.6,
+     23.2,
+     25.4
+    ],
+    "years_saved": [
+     0.0,
+     1.99,
+     3.4
+    ],
+    "mean_years_saved": 1.88,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 1.5,
+    "years_saved_if_not": 1.95,
+    "spend_y4_10": [
+     1.3,
+     1.9,
+     2.7
+    ],
+    "spend_y10_15": [
+     2.4,
+     4.7,
+     10.8
+    ],
+    "peak": [
+     10.1,
+     19.4,
+     39.0
+    ],
+    "at_risk": [
+     4.8,
+     11.5,
+     23.9
+    ],
+    "mean_at_risk": 13.3,
+    "node_at_risk": [
+     2.1,
+     5.0,
+     11.1
+    ],
+    "mean_extra_cost": -0.22,
+    "extra_cost_per_year_saved": -0.12,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": -0.1,
+     "2%": 4.5,
+     "7%": 22.2
+    },
+    "turning_chance": {
+     "1B": 0.39,
+     "2B": 0.55,
+     "4B": 0.7,
+     "8B": 0.82,
+     "15B": 0.9
+    }
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": [
+     30.3,
+     32.5,
+     35.1
+    ],
+    "node": [
+     14.7,
+     15.6,
+     17.3
+    ],
+    "first_100": [
+     21.3,
+     22.9,
+     25.3
+    ],
+    "years_saved": [
+     0.0,
+     2.21,
+     4.18
+    ],
+    "mean_years_saved": 2.16,
+    "share_later_than_base": 0.018,
+    "years_saved_if_0B_goes": 1.58,
+    "years_saved_if_not": 2.27,
+    "spend_y4_10": [
+     1.3,
+     1.9,
+     2.7
+    ],
+    "spend_y10_15": [
+     3.0,
+     5.5,
+     11.3
+    ],
+    "peak": [
+     10.0,
+     19.4,
+     38.9
+    ],
+    "at_risk": [
+     4.9,
+     13.8,
+     32.1
+    ],
+    "mean_at_risk": 16.7,
+    "node_at_risk": [
+     2.4,
+     7.3,
+     19.0
+    ],
+    "mean_extra_cost": 0.64,
+    "extra_cost_per_year_saved": 0.29,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.1,
+     "2%": 4.9,
+     "7%": 23.8
+    },
+    "turning_chance": {
+     "1B": 0.18,
+     "2B": 0.35,
+     "4B": 0.54,
+     "8B": 0.71,
+     "15B": 0.82
+    }
+   },
+   "E2 node and tugs on evidence": {
+    "end": [
+     30.3,
+     32.5,
+     35.1
+    ],
+    "node": [
+     14.5,
+     15.5,
+     17.3
+    ],
+    "first_100": [
+     21.3,
+     22.9,
+     25.3
+    ],
+    "years_saved": [
+     0.0,
+     2.21,
+     4.21
+    ],
+    "mean_years_saved": 2.17,
+    "share_later_than_base": 0.018,
+    "years_saved_if_0B_goes": 1.59,
+    "years_saved_if_not": 2.27,
+    "spend_y4_10": [
+     1.3,
+     1.9,
+     2.7
+    ],
+    "spend_y10_15": [
+     3.0,
+     5.5,
+     11.3
+    ],
+    "peak": [
+     10.0,
+     19.4,
+     39.0
+    ],
+    "at_risk": [
+     4.9,
+     13.8,
+     32.0
+    ],
+    "mean_at_risk": 16.7,
+    "node_at_risk": [
+     2.4,
+     7.3,
+     19.0
+    ],
+    "mean_extra_cost": 0.59,
+    "extra_cost_per_year_saved": 0.27,
+    "mean_loss_if_0B_cancelled": 0.53,
+    "loss_if_design_wrong": [
+     1.4,
+     3.6,
+     8.5
+    ],
+    "value_a_year_needs": {
+     "0%": 0.1,
+     "2%": 4.8,
+     "7%": 23.7
+    },
+    "turning_chance": {
+     "1B": 0.19,
+     "2B": 0.36,
+     "4B": 0.55,
+     "8B": 0.71,
+     "15B": 0.83
+    }
+   },
+   "S small node and tugs on evidence, full node after KDP-0B": {
+    "end": [
+     30.3,
+     32.4,
+     35.0
+    ],
+    "node": [
+     14.9,
+     16.7,
+     18.0
+    ],
+    "first_100": [
+     21.3,
+     22.8,
+     25.2
+    ],
+    "years_saved": [
+     0.0,
+     2.32,
+     4.22
+    ],
+    "mean_years_saved": 2.26,
+    "share_later_than_base": 0.0,
+    "years_saved_if_0B_goes": 1.84,
+    "years_saved_if_not": 2.34,
+    "spend_y4_10": [
+     1.3,
+     1.9,
+     2.7
+    ],
+    "spend_y10_15": [
+     2.9,
+     5.6,
+     12.2
+    ],
+    "peak": [
+     10.2,
+     19.7,
+     39.2
+    ],
+    "at_risk": [
+     4.9,
+     13.2,
+     29.8
+    ],
+    "mean_at_risk": 15.8,
+    "node_at_risk": [
+     2.3,
+     6.5,
+     15.9
+    ],
+    "mean_extra_cost": 5.36,
+    "extra_cost_per_year_saved": 2.37,
+    "mean_loss_if_0B_cancelled": 0.0,
+    "loss_if_design_wrong": null,
+    "value_a_year_needs": {
+     "0%": 2.4,
+     "2%": 8.1,
+     "7%": 31.3
+    },
+    "turning_chance": {
+     "1B": 0.0,
+     "2B": 0.0,
+     "4B": 0.39,
+     "8B": 0.69,
+     "15B": 0.83
+    }
+   }
+  },
+  "plan, first 1,000 from Earth": {
+   "end": [
+    31.8,
+    34.8,
+    37.8
+   ],
+   "node": [
+    14.9,
+    16.7,
+    18.0
+   ],
+   "first_100": [
+    22.6,
+    25.3,
+    28.0
+   ],
+   "years_saved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_years_saved": 0.0,
+   "share_later_than_base": 0.0,
+   "years_saved_if_0B_goes": 0.0,
+   "years_saved_if_not": 0.0,
+   "spend_y4_10": [
+    1.2,
+    1.8,
+    2.7
+   ],
+   "spend_y10_15": [
+    1.9,
+    4.0,
+    10.2
+   ],
+   "peak": [
+    9.7,
+    18.9,
+    38.0
+   ],
+   "at_risk": [
+    3.7,
+    8.5,
+    18.0
+   ],
+   "mean_at_risk": 10.0,
+   "node_at_risk": [
+    2.1,
+    5.0,
+    11.1
+   ],
+   "mean_extra_cost": 0.0,
+   "extra_cost_per_year_saved": null,
+   "mean_loss_if_0B_cancelled": 0.0,
+   "loss_if_design_wrong": null,
+   "value_a_year_needs": null,
+   "turning_chance": {
+    "1B": 0.0,
+    "2B": 0.0,
+    "4B": 0.0,
+    "8B": 0.0,
+    "15B": 0.0
+   }
+  }
+ },
+ "candidate_attacks": {
+  "base": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    29.0,
+    32.0,
+    34.7
+   ],
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 30.1,
+    "mean_years_saved": 1.71,
+    "share_later": 0.006,
+    "mean_extra_cost": 0.94,
+    "extra_at_risk": 9.2,
+    "turning_chance_at_4B": 0.39
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.2,
+    "mean_years_saved": 2.54,
+    "share_later": 0.005,
+    "mean_extra_cost": -0.76,
+    "extra_at_risk": 11.6,
+    "turning_chance_at_4B": 0.48
+   },
+   "S small node and tugs on evidence, full node after KDP-0B": {
+    "end": 29.4,
+    "mean_years_saved": 2.36,
+    "share_later": 0.0,
+    "mean_extra_cost": 5.1,
+    "extra_at_risk": 9.1,
+    "turning_chance_at_4B": 0.32
+   }
+  },
+  "evidence dates from the TRL panel": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    9.8,
+    11.4,
+    12.4
+   ],
+   "go": 0.162,
+   "end_W": [
+    30.0,
+    32.4,
+    34.9
+   ],
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 31.6,
+    "mean_years_saved": 0.79,
+    "share_later": 0.02,
+    "mean_extra_cost": 0.74,
+    "extra_at_risk": 5.9,
+    "turning_chance_at_4B": 0.29
+   },
+   "E2 node and tugs on evidence": {
+    "end": 31.5,
+    "mean_years_saved": 0.93,
+    "share_later": 0.019,
+    "mean_extra_cost": 0.13,
+    "extra_at_risk": 6.7,
+    "turning_chance_at_4B": 0.35
+   },
+   "S small node and tugs on evidence, full node after KDP-0B": {
+    "end": 31.5,
+    "mean_years_saved": 0.93,
+    "share_later": 0.0,
+    "mean_extra_cost": 5.33,
+    "extra_at_risk": 5.0,
+    "turning_chance_at_4B": 0.0
+   }
+  },
+  "KDP-0B as early as it can be": {
+   "KDP_0B": [
+    9.5,
+    10.6,
+    12.1
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.298,
+   "end_W": [
+    27.3,
+    29.7,
+    32.7
+   ],
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 29.3,
+    "mean_years_saved": 0.37,
+    "share_later": 0.039,
+    "mean_extra_cost": 0.76,
+    "extra_at_risk": 4.6,
+    "turning_chance_at_4B": 0.14
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.2,
+    "mean_years_saved": 0.41,
+    "share_later": 0.039,
+    "mean_extra_cost": 0.63,
+    "extra_at_risk": 4.6,
+    "turning_chance_at_4B": 0.18
+   },
+   "S small node and tugs on evidence, full node after KDP-0B": {
+    "end": 29.1,
+    "mean_years_saved": 0.49,
+    "share_later": 0.0,
+    "mean_extra_cost": 5.55,
+    "extra_at_risk": 3.3,
+    "turning_chance_at_4B": 0.0
+   }
+  }
+ },
+ "end_with_yearly_cap": {
+  "3B": {
+   "plan": [
+    57.2,
+    95.5,
+    171.4
+   ],
+   "W": [
+    55.3,
+    93.6,
+    170.1
+   ],
+   "E2": [
+    53.8,
+    92.7,
+    169.7
+   ]
+  },
+  "5B": {
+   "plan": [
+    42.4,
+    62.7,
+    107.2
+   ],
+   "W": [
+    40.5,
+    61.0,
+    105.0
+   ],
+   "E2": [
+    38.7,
+    59.0,
+    103.7
+   ]
+  },
+  "10B": {
+   "plan": [
+    34.4,
+    41.6,
+    60.8
+   ],
+   "W": [
+    32.1,
+    39.6,
+    59.1
+   ],
+   "E2": [
+    29.7,
+    37.9,
+    57.3
+   ]
+  },
+  "15B": {
+   "plan": [
+    32.9,
+    37.0,
+    47.0
+   ],
+   "W": [
+    30.3,
+    34.4,
+    45.4
+   ],
+   "E2": [
+    28.2,
+    32.2,
+    43.7
+   ]
+  },
+  "20B": {
+   "plan": [
+    32.3,
+    35.8,
+    41.3
+   ],
+   "W": [
+    29.7,
+    33.1,
+    39.3
+   ],
+   "E2": [
+    27.8,
+    30.5,
+    37.6
+   ]
+  }
+ },
+ "one_year_later_moves_end_E2": {
+  "rd1": 0.69,
+  "robot_demo": 0.7,
+  "ep_wear": 0.19,
+  "node_design": 0.14,
+  "node_build": 0.21,
+  "robots": 0.01,
+  "control": 0.46,
+  "tugs": 0.7,
+  "tug_fleet": 0.7,
+  "first100": 1.0,
+  "to1000": 1.0,
+  "pf_cruise": -0.01
+ },
+ "break": {
+  "base": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    29.0,
+    32.0,
+    34.7
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 30.9,
+    "mean_years_saved": 1.06,
+    "share_later": 0.006,
+    "mean_extra_cost": 1.01,
+    "extra_at_risk": 8.1,
+    "turning_chance_at_4B": 0.29
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 30.1,
+    "mean_years_saved": 1.69,
+    "share_later": 0.006,
+    "mean_extra_cost": 0.94,
+    "extra_at_risk": 9.2,
+    "turning_chance_at_4B": 0.39
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 30.8,
+    "mean_years_saved": 1.14,
+    "share_later": 0.005,
+    "mean_extra_cost": -0.6,
+    "extra_at_risk": 9.5,
+    "turning_chance_at_4B": 0.35
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.5,
+    "mean_years_saved": 2.29,
+    "share_later": 0.005,
+    "mean_extra_cost": -0.73,
+    "extra_at_risk": 11.6,
+    "turning_chance_at_4B": 0.46
+   }
+  },
+  "old assumed shares": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    29.0,
+    32.0,
+    34.7
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 30.9,
+    "mean_years_saved": 1.06,
+    "share_later": 0.006,
+    "mean_extra_cost": 1.95,
+    "extra_at_risk": 10.7,
+    "turning_chance_at_4B": 0.18
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 30.1,
+    "mean_years_saved": 1.69,
+    "share_later": 0.006,
+    "mean_extra_cost": 1.88,
+    "extra_at_risk": 11.7,
+    "turning_chance_at_4B": 0.29
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 30.8,
+    "mean_years_saved": 1.14,
+    "share_later": 0.005,
+    "mean_extra_cost": -0.12,
+    "extra_at_risk": 11.6,
+    "turning_chance_at_4B": 0.29
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.5,
+    "mean_years_saved": 2.29,
+    "share_later": 0.005,
+    "mean_extra_cost": -0.25,
+    "extra_at_risk": 13.5,
+    "turning_chance_at_4B": 0.41
+   }
+  },
+  "evidence dates from the TRL panel": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    9.8,
+    11.4,
+    12.4
+   ],
+   "go": 0.162,
+   "end_W": [
+    30.0,
+    32.4,
+    34.9
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 31.8,
+    "mean_years_saved": 0.6,
+    "share_later": 0.02,
+    "mean_extra_cost": 0.77,
+    "extra_at_risk": 5.7,
+    "turning_chance_at_4B": 0.22
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 31.6,
+    "mean_years_saved": 0.79,
+    "share_later": 0.02,
+    "mean_extra_cost": 0.75,
+    "extra_at_risk": 5.9,
+    "turning_chance_at_4B": 0.29
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 31.7,
+    "mean_years_saved": 0.63,
+    "share_later": 0.019,
+    "mean_extra_cost": 0.17,
+    "extra_at_risk": 6.3,
+    "turning_chance_at_4B": 0.27
+   },
+   "E2 node and tugs on evidence": {
+    "end": 31.5,
+    "mean_years_saved": 0.91,
+    "share_later": 0.019,
+    "mean_extra_cost": 0.14,
+    "extra_at_risk": 6.7,
+    "turning_chance_at_4B": 0.34
+   }
+  },
+  "node takes half as long again": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    30.2,
+    33.3,
+    36.1
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 31.5,
+    "mean_years_saved": 1.59,
+    "share_later": 0.056,
+    "mean_extra_cost": 0.55,
+    "extra_at_risk": 5.2,
+    "turning_chance_at_4B": 0.53
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 31.0,
+    "mean_years_saved": 1.97,
+    "share_later": 0.056,
+    "mean_extra_cost": 0.5,
+    "extra_at_risk": 6.3,
+    "turning_chance_at_4B": 0.54
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 31.5,
+    "mean_years_saved": 1.64,
+    "share_later": 0.055,
+    "mean_extra_cost": 0.15,
+    "extra_at_risk": 5.5,
+    "turning_chance_at_4B": 0.54
+   },
+   "E2 node and tugs on evidence": {
+    "end": 30.8,
+    "mean_years_saved": 2.22,
+    "share_later": 0.055,
+    "mean_extra_cost": 0.08,
+    "extra_at_risk": 6.8,
+    "turning_chance_at_4B": 0.56
+   }
+  },
+  "0B worth it whenever it passes, gate then always redoes 60% of the node": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.529,
+   "end_W": [
+    30.2,
+    33.1,
+    35.8
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 32.1,
+    "mean_years_saved": 0.9,
+    "share_later": 0.055,
+    "mean_extra_cost": 3.4,
+    "extra_at_risk": 7.8,
+    "turning_chance_at_4B": 0.02
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 31.7,
+    "mean_years_saved": 1.24,
+    "share_later": 0.055,
+    "mean_extra_cost": 3.36,
+    "extra_at_risk": 8.9,
+    "turning_chance_at_4B": 0.15
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 31.0,
+    "mean_years_saved": 2.03,
+    "share_later": 0.013,
+    "mean_extra_cost": 1.67,
+    "extra_at_risk": 9.5,
+    "turning_chance_at_4B": 0.4
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.6,
+    "mean_years_saved": 3.12,
+    "share_later": 0.013,
+    "mean_extra_cost": 1.54,
+    "extra_at_risk": 11.6,
+    "turning_chance_at_4B": 0.49
+   }
+  },
+  "design fault in every early node, 40% redone": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    29.0,
+    32.0,
+    34.7
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 31.0,
+    "mean_years_saved": 0.95,
+    "share_later": 0.011,
+    "mean_extra_cost": 3.89,
+    "extra_at_risk": 7.8,
+    "turning_chance_at_4B": 0.0
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 30.7,
+    "mean_years_saved": 1.19,
+    "share_later": 0.011,
+    "mean_extra_cost": 3.87,
+    "extra_at_risk": 8.9,
+    "turning_chance_at_4B": 0.09
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 30.8,
+    "mean_years_saved": 1.1,
+    "share_later": 0.011,
+    "mean_extra_cost": 2.28,
+    "extra_at_risk": 9.5,
+    "turning_chance_at_4B": 0.18
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.5,
+    "mean_years_saved": 2.24,
+    "share_later": 0.011,
+    "mean_extra_cost": 2.15,
+    "extra_at_risk": 11.6,
+    "turning_chance_at_4B": 0.37
+   }
+  },
+  "design fault in every early node, all redone": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    29.0,
+    32.0,
+    34.7
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 32.1,
+    "mean_years_saved": -0.17,
+    "share_later": 0.191,
+    "mean_extra_cost": 9.43,
+    "extra_at_risk": 7.6,
+    "turning_chance_at_4B": 0.0
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 32.1,
+    "mean_years_saved": -0.17,
+    "share_later": 0.191,
+    "mean_extra_cost": 9.42,
+    "extra_at_risk": 8.7,
+    "turning_chance_at_4B": 0.0
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 31.0,
+    "mean_years_saved": 0.89,
+    "share_later": 0.14,
+    "mean_extra_cost": 7.7,
+    "extra_at_risk": 9.5,
+    "turning_chance_at_4B": 0.0
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.7,
+    "mean_years_saved": 2.0,
+    "share_later": 0.14,
+    "mean_extra_cost": 7.57,
+    "extra_at_risk": 11.6,
+    "turning_chance_at_4B": 0.04
+   }
+  },
+  "KDP-0B as early as it can be": {
+   "KDP_0B": [
+    9.5,
+    10.6,
+    12.1
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.298,
+   "end_W": [
+    27.3,
+    29.7,
+    32.7
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 29.3,
+    "mean_years_saved": 0.32,
+    "share_later": 0.039,
+    "mean_extra_cost": 0.77,
+    "extra_at_risk": 4.5,
+    "turning_chance_at_4B": 0.1
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 29.3,
+    "mean_years_saved": 0.37,
+    "share_later": 0.039,
+    "mean_extra_cost": 0.76,
+    "extra_at_risk": 4.6,
+    "turning_chance_at_4B": 0.14
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 29.3,
+    "mean_years_saved": 0.34,
+    "share_later": 0.039,
+    "mean_extra_cost": 0.64,
+    "extra_at_risk": 4.5,
+    "turning_chance_at_4B": 0.14
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.2,
+    "mean_years_saved": 0.41,
+    "share_later": 0.039,
+    "mean_extra_cost": 0.63,
+    "extra_at_risk": 4.6,
+    "turning_chance_at_4B": 0.18
+   }
+  },
+  "first 100 collectors take half the time": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    26.8,
+    29.6,
+    32.0
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 28.6,
+    "mean_years_saved": 0.91,
+    "share_later": 0.006,
+    "mean_extra_cost": 1.03,
+    "extra_at_risk": 8.1,
+    "turning_chance_at_4B": 0.24
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 28.4,
+    "mean_years_saved": 1.15,
+    "share_later": 0.006,
+    "mean_extra_cost": 1.0,
+    "extra_at_risk": 9.2,
+    "turning_chance_at_4B": 0.28
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 28.6,
+    "mean_years_saved": 0.98,
+    "share_later": 0.004,
+    "mean_extra_cost": -0.58,
+    "extra_at_risk": 10.4,
+    "turning_chance_at_4B": 0.3
+   },
+   "E2 node and tugs on evidence": {
+    "end": 28.3,
+    "mean_years_saved": 1.26,
+    "share_later": 0.004,
+    "mean_extra_cost": -0.61,
+    "extra_at_risk": 13.4,
+    "turning_chance_at_4B": 0.3
+   }
+  },
+  "robots and control take a year more": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    29.1,
+    32.0,
+    34.7
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 31.0,
+    "mean_years_saved": 0.98,
+    "share_later": 0.005,
+    "mean_extra_cost": 1.02,
+    "extra_at_risk": 8.1,
+    "turning_chance_at_4B": 0.26
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 30.3,
+    "mean_years_saved": 1.53,
+    "share_later": 0.005,
+    "mean_extra_cost": 0.96,
+    "extra_at_risk": 9.2,
+    "turning_chance_at_4B": 0.36
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 30.9,
+    "mean_years_saved": 1.05,
+    "share_later": 0.004,
+    "mean_extra_cost": -0.59,
+    "extra_at_risk": 8.6,
+    "turning_chance_at_4B": 0.36
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.8,
+    "mean_years_saved": 1.98,
+    "share_later": 0.004,
+    "mean_extra_cost": -0.69,
+    "extra_at_risk": 10.3,
+    "turning_chance_at_4B": 0.46
+   }
+  },
+  "start in year 8, robots and control early": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    30.6,
+    32.8,
+    35.4
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 32.6,
+    "mean_years_saved": 0.22,
+    "share_later": 0.055,
+    "mean_extra_cost": 0.83,
+    "extra_at_risk": 3.1,
+    "turning_chance_at_4B": 0.02
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 32.5,
+    "mean_years_saved": 0.27,
+    "share_later": 0.055,
+    "mean_extra_cost": 0.83,
+    "extra_at_risk": 3.4,
+    "turning_chance_at_4B": 0.07
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 32.6,
+    "mean_years_saved": 0.23,
+    "share_later": 0.055,
+    "mean_extra_cost": 0.79,
+    "extra_at_risk": 3.0,
+    "turning_chance_at_4B": 0.04
+   },
+   "E2 node and tugs on evidence": {
+    "end": 32.5,
+    "mean_years_saved": 0.28,
+    "share_later": 0.055,
+    "mean_extra_cost": 0.78,
+    "extra_at_risk": 3.4,
+    "turning_chance_at_4B": 0.09
+   }
+  },
+  "start in year 8, robots and control after KDP-0B": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.162,
+   "end_W": [
+    32.0,
+    35.0,
+    38.1
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 35.0,
+    "mean_years_saved": -0.01,
+    "share_later": 0.015,
+    "mean_extra_cost": 0.86,
+    "extra_at_risk": 3.1,
+    "turning_chance_at_4B": 0.0
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 35.0,
+    "mean_years_saved": -0.01,
+    "share_later": 0.015,
+    "mean_extra_cost": 0.86,
+    "extra_at_risk": 3.1,
+    "turning_chance_at_4B": 0.0
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 35.0,
+    "mean_years_saved": -0.01,
+    "share_later": 0.015,
+    "mean_extra_cost": 0.81,
+    "extra_at_risk": 3.0,
+    "turning_chance_at_4B": 0.0
+   },
+   "E2 node and tugs on evidence": {
+    "end": 35.0,
+    "mean_years_saved": -0.01,
+    "share_later": 0.015,
+    "mean_extra_cost": 0.81,
+    "extra_at_risk": 3.0,
+    "turning_chance_at_4B": 0.0
+   }
+  },
+  "smaller 0A": {
+   "KDP_0B": [
+    7.7,
+    10.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.3
+   ],
+   "go": 0.102,
+   "end_W": [
+    27.5,
+    30.9,
+    34.4
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 30.4,
+    "mean_years_saved": 0.54,
+    "share_later": 0.029,
+    "mean_extra_cost": 1.25,
+    "extra_at_risk": 4.1,
+    "turning_chance_at_4B": 0.18
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 29.9,
+    "mean_years_saved": 0.91,
+    "share_later": 0.029,
+    "mean_extra_cost": 1.21,
+    "extra_at_risk": 4.8,
+    "turning_chance_at_4B": 0.34
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 30.3,
+    "mean_years_saved": 0.59,
+    "share_later": 0.028,
+    "mean_extra_cost": 0.23,
+    "extra_at_risk": 5.2,
+    "turning_chance_at_4B": 0.29
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.4,
+    "mean_years_saved": 1.35,
+    "share_later": 0.028,
+    "mean_extra_cost": 0.14,
+    "extra_at_risk": 6.6,
+    "turning_chance_at_4B": 0.44
+   }
+  }
+ },
+ "fault_chance_sweep_E2_against_W": {
+  "0": {
+   "end": 29.5,
+   "mean_years_saved": 2.3,
+   "share_later": 0.0,
+   "mean_extra_cost": -1.46,
+   "extra_at_risk": 11.6,
+   "turning_chance_at_4B": 0.48
+  },
+  "0.25": {
+   "end": 29.5,
+   "mean_years_saved": 2.28,
+   "share_later": 0.009,
+   "mean_extra_cost": -0.37,
+   "extra_at_risk": 11.6,
+   "turning_chance_at_4B": 0.45
+  },
+  "0.5": {
+   "end": 29.5,
+   "mean_years_saved": 2.25,
+   "share_later": 0.015,
+   "mean_extra_cost": 0.79,
+   "extra_at_risk": 11.6,
+   "turning_chance_at_4B": 0.41
+  },
+  "0.75": {
+   "end": 29.5,
+   "mean_years_saved": 2.23,
+   "share_later": 0.02,
+   "mean_extra_cost": 1.89,
+   "extra_at_risk": 11.6,
+   "turning_chance_at_4B": 0.38
+  },
+  "1": {
+   "end": 29.5,
+   "mean_years_saved": 2.2,
+   "share_later": 0.028,
+   "mean_extra_cost": 3.01,
+   "extra_at_risk": 11.6,
+   "turning_chance_at_4B": 0.33
+  }
+ },
+ "build_ahead_of_evidence": {
+  "share_built_ahead": 0.424,
+  "mean_overrun": 0.88,
+  "mean_years_against_E2": 0.0
+ },
+ "month_180": {
+  "full 0A": {
+   "kdp_without_stop": [
+    11.3,
+    13.6,
+    19.6
+   ],
+   "P80": 16.9,
+   "P95": 21.1,
+   "kdp_when_0B_would_pass": [
+    11.8,
+    13.8,
+    19.2
+   ],
+   "share_that_would_pass": 0.229,
+   "stop": {
+    "12": {
+     "month": 144,
+     "share_cut_off": 0.797,
+     "go": 0.032,
+     "kept_of_those_that_would_pass": 0.138,
+     "extra_0A_cost_mean": -1.25
+    },
+    "13": {
+     "month": 156,
+     "share_cut_off": 0.613,
+     "go": 0.078,
+     "kept_of_those_that_would_pass": 0.338,
+     "extra_0A_cost_mean": -0.72
+    },
+    "14": {
+     "month": 168,
+     "share_cut_off": 0.445,
+     "go": 0.123,
+     "kept_of_those_that_would_pass": 0.536,
+     "extra_0A_cost_mean": -0.31
+    },
+    "15": {
+     "month": 180,
+     "share_cut_off": 0.318,
+     "go": 0.157,
+     "kept_of_those_that_would_pass": 0.684,
+     "extra_0A_cost_mean": 0.0
+    },
+    "16": {
+     "month": 192,
+     "share_cut_off": 0.241,
+     "go": 0.176,
+     "kept_of_those_that_would_pass": 0.769,
+     "extra_0A_cost_mean": 0.22
+    },
+    "17": {
+     "month": 204,
+     "share_cut_off": 0.198,
+     "go": 0.188,
+     "kept_of_those_that_would_pass": 0.819,
+     "extra_0A_cost_mean": 0.39
+    },
+    "18": {
+     "month": 216,
+     "share_cut_off": 0.165,
+     "go": 0.195,
+     "kept_of_those_that_would_pass": 0.851,
+     "extra_0A_cost_mean": 0.52
+    },
+    "20": {
+     "month": 240,
+     "share_cut_off": 0.086,
+     "go": 0.213,
+     "kept_of_those_that_would_pass": 0.928,
+     "extra_0A_cost_mean": 0.68
+    },
+    "22": {
+     "month": 264,
+     "share_cut_off": 0.029,
+     "go": 0.225,
+     "kept_of_those_that_would_pass": 0.979,
+     "extra_0A_cost_mean": 0.74
+    },
+    "25": {
+     "month": 300,
+     "share_cut_off": 0.002,
+     "go": 0.229,
+     "kept_of_those_that_would_pass": 0.998,
+     "extra_0A_cost_mean": 0.76
+    },
+    "99": {
+     "month": 1188,
+     "share_cut_off": 0.0,
+     "go": 0.229,
+     "kept_of_those_that_would_pass": 1.0,
+     "extra_0A_cost_mean": 0.76
+    }
+   }
+  },
+  "small 0A": {
+   "kdp_without_stop": [
+    7.7,
+    10.7,
+    18.1
+   ],
+   "P80": 15.5,
+   "P95": 21.0,
+   "kdp_when_0B_would_pass": [
+    13.1,
+    15.1,
+    20.6
+   ],
+   "share_that_would_pass": 0.212,
+   "stop": {
+    "12": {
+     "month": 144,
+     "share_cut_off": 0.442,
+     "go": 0.002,
+     "kept_of_those_that_would_pass": 0.011,
+     "extra_0A_cost_mean": -0.88
+    },
+    "13": {
+     "month": 156,
+     "share_cut_off": 0.398,
+     "go": 0.017,
+     "kept_of_those_that_would_pass": 0.08,
+     "extra_0A_cost_mean": -0.52
+    },
+    "14": {
+     "month": 168,
+     "share_cut_off": 0.326,
+     "go": 0.056,
+     "kept_of_those_that_would_pass": 0.262,
+     "extra_0A_cost_mean": -0.23
+    },
+    "15": {
+     "month": 180,
+     "share_cut_off": 0.242,
+     "go": 0.102,
+     "kept_of_those_that_would_pass": 0.48,
+     "extra_0A_cost_mean": 0.0
+    },
+    "16": {
+     "month": 192,
+     "share_cut_off": 0.17,
+     "go": 0.138,
+     "kept_of_those_that_would_pass": 0.649,
+     "extra_0A_cost_mean": 0.17
+    },
+    "17": {
+     "month": 204,
+     "share_cut_off": 0.125,
+     "go": 0.159,
+     "kept_of_those_that_would_pass": 0.751,
+     "extra_0A_cost_mean": 0.3
+    },
+    "18": {
+     "month": 216,
+     "share_cut_off": 0.103,
+     "go": 0.171,
+     "kept_of_those_that_would_pass": 0.807,
+     "extra_0A_cost_mean": 0.39
+    },
+    "20": {
+     "month": 240,
+     "share_cut_off": 0.069,
+     "go": 0.186,
+     "kept_of_those_that_would_pass": 0.876,
+     "extra_0A_cost_mean": 0.52
+    },
+    "22": {
+     "month": 264,
+     "share_cut_off": 0.03,
+     "go": 0.202,
+     "kept_of_those_that_would_pass": 0.952,
+     "extra_0A_cost_mean": 0.58
+    },
+    "25": {
+     "month": 300,
+     "share_cut_off": 0.004,
+     "go": 0.211,
+     "kept_of_those_that_would_pass": 0.992,
+     "extra_0A_cost_mean": 0.6
+    },
+    "99": {
+     "month": 1188,
+     "share_cut_off": 0.0,
+     "go": 0.212,
+     "kept_of_those_that_would_pass": 1.0,
+     "extra_0A_cost_mean": 0.6
+    }
+   }
+  }
+ },
+ "month_180_by_path": {
+  "full 0A": {
+   "nothing fails": {
+    "share": 0.385,
+    "kdp": [
+     11.4,
+     12.6,
+     14.4
+    ],
+    "later_than_year_15": 0.055
+   },
+   "second scout wave only": {
+    "share": 0.129,
+    "kdp": [
+     13.1,
+     14.5,
+     16.0
+    ],
+    "later_than_year_15": 0.329
+   },
+   "second pathfinder only": {
+    "share": 0.107,
+    "kdp": [
+     17.1,
+     18.9,
+     21.3
+    ],
+    "later_than_year_15": 1.0
+   },
+   "second licence request only": {
+    "share": 0.124,
+    "kdp": [
+     12.8,
+     14.2,
+     16.0
+    ],
+    "later_than_year_15": 0.257
+   },
+   "two or three of these": {
+    "share": 0.124,
+    "kdp": [
+     15.4,
+     19.7,
+     22.9
+    ],
+    "later_than_year_15": 0.933
+   }
+  },
+  "small 0A": {
+   "nothing fails": {
+    "share": 0.183,
+    "kdp": [
+     12.7,
+     14.3,
+     16.3
+    ],
+    "later_than_year_15": 0.31
+   },
+   "second scout wave only": {
+    "share": 0.064,
+    "kdp": [
+     13.6,
+     14.9,
+     16.8
+    ],
+    "later_than_year_15": 0.468
+   },
+   "second pathfinder only": {
+    "share": 0.053,
+    "kdp": [
+     18.5,
+     20.6,
+     22.9
+    ],
+    "later_than_year_15": 1.0
+   },
+   "second licence request only": {
+    "share": 0.061,
+    "kdp": [
+     14.2,
+     15.7,
+     17.9
+    ],
+    "later_than_year_15": 0.714
+   },
+   "two or three of these": {
+    "share": 0.06,
+    "kdp": [
+     15.9,
+     20.7,
+     24.1
+    ],
+    "later_than_year_15": 0.972
+   }
+  }
+ },
+ "stop_and_phase_1": {
+  "month 180": {
+   "go": 0.157,
+   "W node waits": [
+    29.0,
+    32.0,
+    34.6
+   ],
+   "E2 node and tugs on evidence": [
+    27.3,
+    29.5,
+    32.2
+   ],
+   "mean_delay_against_180": {
+    "W node waits": 0.0,
+    "E2 node and tugs on evidence": 0.0,
+    "E2, first 1,000 from Earth": 0.0
+   }
+  },
+  "month 216": {
+   "go": 0.195,
+   "W node waits": [
+    29.0,
+    32.3,
+    36.5
+   ],
+   "E2 node and tugs on evidence": [
+    27.3,
+    30.0,
+    33.1
+   ],
+   "mean_delay_against_180": {
+    "W node waits": 0.69,
+    "E2 node and tugs on evidence": 0.5,
+    "E2, first 1,000 from Earth": 0.08
+   }
+  },
+  "month 240": {
+   "go": 0.213,
+   "W node waits": [
+    29.0,
+    32.3,
+    37.7
+   ],
+   "E2 node and tugs on evidence": [
+    27.3,
+    30.0,
+    34.1
+   ],
+   "mean_delay_against_180": {
+    "W node waits": 0.95,
+    "E2 node and tugs on evidence": 0.74,
+    "E2, first 1,000 from Earth": 0.23
+   }
+  },
+  "month 264": {
+   "go": 0.225,
+   "W node waits": [
+    29.0,
+    32.3,
+    38.1
+   ],
+   "E2 node and tugs on evidence": [
+    27.3,
+    30.0,
+    34.5
+   ],
+   "mean_delay_against_180": {
+    "W node waits": 1.06,
+    "E2 node and tugs on evidence": 0.84,
+    "E2, first 1,000 from Earth": 0.32
+   }
+  }
+ },
+ "stop_rules": {
+  "decide by month 180": 0.684,
+  "last pathfinder launched by month 180": 0.864,
+  "years from target gate to KDP-0B, passing cases": [
+   3.3,
+   4.6,
+   10.4
+  ],
+  "5 years after the target gate": 0.588,
+  "6 years after the target gate": 0.73,
+  "8 years after the target gate": 0.819,
+  "10 years after the target gate": 0.884,
+  "12 years after the target gate": 0.967
+ },
+ "stable": {
+  "other seed": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.6,
+    10.2
+   ],
+   "go": 0.155,
+   "end_W": [
+    29.1,
+    32.0,
+    34.7
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 30.9,
+    "mean_years_saved": 1.08,
+    "share_later": 0.006,
+    "mean_extra_cost": 1.02,
+    "extra_at_risk": 8.0,
+    "turning_chance_at_4B": 0.29
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 30.2,
+    "mean_years_saved": 1.7,
+    "share_later": 0.006,
+    "mean_extra_cost": 0.95,
+    "extra_at_risk": 9.1,
+    "turning_chance_at_4B": 0.39
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 30.8,
+    "mean_years_saved": 1.16,
+    "share_later": 0.004,
+    "mean_extra_cost": -0.59,
+    "extra_at_risk": 9.4,
+    "turning_chance_at_4B": 0.36
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.5,
+    "mean_years_saved": 2.3,
+    "share_later": 0.004,
+    "mean_extra_cost": -0.73,
+    "extra_at_risk": 11.5,
+    "turning_chance_at_4B": 0.46
+   }
+  },
+  "40,000 draws": {
+   "KDP_0B": [
+    11.3,
+    13.7,
+    15.0
+   ],
+   "evidence": [
+    7.3,
+    8.5,
+    10.2
+   ],
+   "go": 0.157,
+   "end_W": [
+    29.1,
+    32.0,
+    34.7
+   ],
+   "H built on evidence, launched after KDP-0B": {
+    "end": 30.9,
+    "mean_years_saved": 1.07,
+    "share_later": 0.006,
+    "mean_extra_cost": 1.02,
+    "extra_at_risk": 8.1,
+    "turning_chance_at_4B": 0.29
+   },
+   "H2 node and tugs built on evidence, launched after KDP-0B": {
+    "end": 30.1,
+    "mean_years_saved": 1.7,
+    "share_later": 0.006,
+    "mean_extra_cost": 0.95,
+    "extra_at_risk": 9.2,
+    "turning_chance_at_4B": 0.39
+   },
+   "E1 node on evidence, tugs wait": {
+    "end": 30.8,
+    "mean_years_saved": 1.15,
+    "share_later": 0.005,
+    "mean_extra_cost": -0.6,
+    "extra_at_risk": 9.5,
+    "turning_chance_at_4B": 0.35
+   },
+   "E2 node and tugs on evidence": {
+    "end": 29.4,
+    "mean_years_saved": 2.29,
+    "share_later": 0.005,
+    "mean_extra_cost": -0.74,
+    "extra_at_risk": 11.6,
+    "turning_chance_at_4B": 0.46
+   }
+  }
+ }
+}
