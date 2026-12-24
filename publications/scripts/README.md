@@ -10,6 +10,9 @@ Companion simulation and analysis code for the Project Dyson research papers.
 |------|---------|
 | `isru_model.py` | Pure cost model (Eqs. 1-9 + NPV extensions). No I/O. |
 | `isru_mc.py` | Monte Carlo engine: sampling, loop, statistics, PRCC. No I/O. |
+| `isru_recheck.py`, `run_isru_recheck.py` | Paper 01 with equal delivery dates and one price (A-029). |
+| `water_recheck.py`, `run_water_recheck.py` | Paper 05: code against printed equations and inputs (A-033). |
+| `rerun_isru_simulator.ts` | Runs the website's local-production simulator unchanged (A-029). |
 | `generate_isru_figures.py` | Generates all 6 publication figures + diagnostic tables. |
 | `extended_copula_sensitivity.py` | Appendix: 6-D copula sensitivity analysis (AE1). |
 
