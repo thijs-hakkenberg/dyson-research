@@ -1,23 +1,21 @@
 """Analytical comparison of four TDMA slot structures for Dyson swarm coordination.
 
-Computes slot efficiency (gamma) and minimum feasible PHY rate for four
-slot designs, demonstrating that the paper's cold-start assumption is the
-most conservative and that 35 kbps is feasible across all designs.
+Slot efficiency (gamma), minimum PHY rate and margin for four slot designs, all with the same cycle around them.
 
 Slot configurations:
     A -- Cold-start (baseline): full guard + acquisition every slot
-    B -- Multi-packet burst: 3 packets per slot, single acquisition
-    C -- Tracking mode: first slot cold-start, subsequent slots zero acquisition
-    D -- Bitmap ACK: cold-start data slots + bitmap coordinator ACK
+    B -- Multi-packet burst: 3 packets per slot, single acquisition. One transmitter sends all three, so with one
+         report per member per cycle a member's reports wait up to three cycles
+    C -- Tracking: no acquisition time in any slot
+    D -- Bitmap ACK: cold-start data slots + bitmap coordinator ACK instead of ACK mini-slots
+
+Changed on 2026-12-24: C charged one slot in three for acquisition, although paper and label say T_acq = 0, and the
+margin left out the coordinator's broadcast, turnarounds and ACKs for A to C but charged D for its ACK.
+tdma_sizing.py has the same calculation with a retry round.
 
 References:
 - CCSDS 211.0-B-5: Proximity-1 Space Link Protocol
 - CCSDS 131.0-B-4: TM Synchronization and Channel Coding (LDPC)
-
-Paper connection:
-    Reviewer concern: "Only one slot structure is analyzed; 35 kbps may
-    be an artifact of the chosen design."  This script shows 35 kbps is
-    feasible and robust across all four slot architectures.
 """
 
 from __future__ import annotations
@@ -28,6 +26,8 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 import numpy as np
+
+from tdma_sizing import Slots
 
 
 # ---------------------------------------------------------------------------
@@ -76,7 +76,6 @@ class SlotConfig:
     acq_ms: float = 5.0             # Acquisition time per slot
     packets_per_slot: int = 1       # Packets transmitted per slot
     inter_packet_gap_ms: float = 0.0  # Gap between packets within a burst
-    tracking_slots: int = 0         # Number of tracking-mode (no-acq) slots
     bitmap_ack_bytes: int = 0       # Coordinator bitmap ACK size (0 = disabled)
     framing: FramingParams = field(default_factory=FramingParams)
 
@@ -111,14 +110,13 @@ def config_b_multi_packet(framing: Optional[FramingParams] = None) -> SlotConfig
 
 
 def config_c_tracking(framing: Optional[FramingParams] = None) -> SlotConfig:
-    """Config C: Tracking mode (1 cold-start + 2 tracking slots per member)."""
+    """Config C: Tracking mode (receiver stays locked, no acquisition in any slot)."""
     return SlotConfig(
         name="tracking",
         label="Tracking mode",
         guard_ms=4.7,
-        acq_ms=5.0,
+        acq_ms=0.0,
         packets_per_slot=1,
-        tracking_slots=2,
         framing=framing or FramingParams(),
     )
 
@@ -158,7 +156,7 @@ def compute_slot_timing(config: SlotConfig, phy_rate_bps: float) -> dict:
     """Compute detailed timing breakdown for one member's slot(s).
 
     For multi-packet (Config B): one acquisition, multiple packets with gaps.
-    For tracking (Config C): 1 cold slot + N tracking slots (no acquisition).
+    For tracking (Config C): acquisition time is zero.
     For bitmap ACK (Config D): same as cold-start for the member's data slot.
 
     Returns dict with:
@@ -170,22 +168,7 @@ def compute_slot_timing(config: SlotConfig, phy_rate_bps: float) -> dict:
     pkt_tx_ms = _single_packet_tx_ms(framing, phy_rate_bps)
     payload_ms = _payload_tx_ms(framing, phy_rate_bps)
 
-    if config.tracking_slots > 0:
-        # Config C: 1 cold-start slot + N tracking slots (no acquisition)
-        n_total = 1 + config.tracking_slots
-        cold_slot_ms = config.guard_ms + config.acq_ms + pkt_tx_ms
-        tracking_slot_ms = config.guard_ms + pkt_tx_ms  # no acquisition
-        total_ms = cold_slot_ms + config.tracking_slots * tracking_slot_ms
-        total_payload_ms = n_total * payload_ms
-        return {
-            "payload_time_ms": total_payload_ms,
-            "total_slot_ms": total_ms,
-            "n_packets": n_total,
-            "cold_slot_ms": cold_slot_ms,
-            "tracking_slot_ms": tracking_slot_ms,
-        }
-
-    elif config.packets_per_slot > 1:
+    if config.packets_per_slot > 1:
         # Config B: single acquisition, multiple packets with inter-packet gaps
         n_pkts = config.packets_per_slot
         n_gaps = n_pkts - 1
@@ -223,18 +206,12 @@ def compute_cycle_budget_ms(
 ) -> dict:
     """Compute total ingress time and margin for N nodes within T_c.
 
-    Each member sends exactly one ephemeris packet per cycle.  For
-    multi-packet burst (Config B) and tracking mode (Config C), a
-    single slot group serves multiple members: the group's n_packets
-    field indicates how many members share one acquisition overhead.
-    The number of groups required is ceil(n_members / n_packets).
-
-    For bitmap ACK (Config D), the coordinator's bitmap ACK replaces
-    per-node ACK mini-slots, freeing a small amount of cycle time.
+    Each member sends one ephemeris packet per cycle on average. A burst (Config B) carries n_packets of one member, so
+    ceil(n_members / n_packets) members send in a cycle. The rest of the cycle is the paper's superframe table.
 
     Returns dict with:
         ingress_ms: total member ingress time
-        ack_ms: coordinator ACK overhead (0 for A/B/C)
+        ack_ms: rest of the cycle (broadcasts, turnarounds, resync, ACKs)
         total_ms: ingress + ACK
         margin_ms: T_c - total
         margin_pct: margin as percentage of T_c
@@ -247,13 +224,8 @@ def compute_cycle_budget_ms(
     n_groups = math.ceil(n_members / members_per_group)
     ingress_ms = n_groups * timing["total_slot_ms"]
 
-    # Bitmap ACK overhead
-    ack_ms = 0.0
-    if config.bitmap_ack_bytes > 0:
-        ack_bits = config.bitmap_ack_bytes * 8
-        ack_coded = math.ceil(ack_bits / config.framing.fec_rate)
-        ack_ms = (ack_coded / phy_rate_bps * 1000.0
-                  + config.guard_ms + config.acq_ms)
+    cycle = Slots(guard=config.guard_ms, acq=config.acq_ms, bitmap_ack=config.bitmap_ack_bytes > 0, cluster=n_nodes)
+    ack_ms = cycle.rest(phy_rate_bps / 1000.0)
 
     total_ms = ingress_ms + ack_ms
     t_c_ms = t_cycle_s * 1000.0
@@ -521,9 +493,9 @@ def main() -> None:
     print("Key conclusions:")
     print(f"  1. All configs have R_PHY_min < 35 kbps "
           f"(range: {min(min_phys):.1f} -- {max(min_phys):.1f} kbps)")
-    print(f"  2. Cold-start is the most conservative assumption "
-          f"(highest R_PHY_min = {max(min_phys):.1f} kbps)")
-    print(f"  3. 35 kbps is feasible and robust across all slot designs")
+    print(f"  2. Without retries cold-start needs the highest rate "
+          f"({max(min_phys):.1f} kbps); with a retry round see tdma_sizing.py")
+    print(f"  3. 35 kbps fits in all four designs")
 
     # Generate figure
     script_dir = os.path.dirname(os.path.abspath(__file__))

@@ -4,13 +4,30 @@
 
 | Paper | Open point | Checked by us? | Action |
 |---|---|---|---|
-| 01 ISRU economic crossover | With the same delivery schedule on both routes, the audit gets 54% instead of 85% of runs with a crossover, and 26% under a further change | Not yet | A-029 |
-| 02 Swarm coordination scaling | NS-3 section rewritten in version DR from real runs (24 December 2026). The design point holds; three other figures did not. See below | Yes | A-030, A-034 |
+| 01 ISRU economic crossover | The 85% reproduces but falls on equal terms: 54% with equal delivery dates, 26% at the truss price, 3.5% with both (24 December 2026). See below | Yes | A-029 |
+| 02 Swarm coordination scaling | Version DS (24 December 2026): channel and slot models repaired. 35 kbps with one retry round holds, but only up to 10 ms acquisition time, not 19. Several supplement parts not checked. See below | Partly | A-030, A-034 |
 | 03 Multi-model AI consensus | Printed vote counts differ from the archive (audit: 162 votes with 13 rejections, against 207 with none) | Not yet | A-031 |
 | 04 Microgravity metallurgy | Two sources could not be found, four have wrong details (audit) | Not yet | A-032 |
-| 05 ISRU water extraction | With the printed inputs the audit gets 62% and 28% instead of 90.4% | Not yet | A-033 |
+| 05 ISRU water extraction | Paper and code disagree. The 90.4% becomes 27-72% as printed and 5% if the tug trips must fit in the programme (24 December 2026). See below | Yes | A-033 |
 
 The actions are in [`reconciliation/REGISTER.yaml`](../../reconciliation/REGISTER.yaml).
+
+## Paper 01: equal dates and one price
+
+Checked on 24 December 2026 against version AP. The code gives the printed numbers, and the equations and inputs in the paper match it apart from small points. The comparison itself is not on equal terms: Earth pays about five years earlier than the local plant, which discounting counts against it, and the "truss segment" is priced as a $50-100M spacecraft module although the paper gives $15-30M for trusses.
+
+| Claim in AP | Result on equal terms | |
+|---|---|---|
+| Crossover in 85.1% of draws | 53.8% with equal dates; 25.6% at the truss price; 3.5% with both | falls |
+| 80.6% of draws favour local production at 20,000 units | 50.3%; 2.9% with both changes | falls |
+| Median crossover 4,311 units (P10-P90 1,308-14,860) | 5,620 (1,880-17,182); 11,576 (5,374-23,833) with both | weakens |
+| Three factors prevent crossover | Equal dates or the truss price also do | wrong |
+| Plant capital and Earth learning rate dominate | Same ranking | holds |
+| Learnable launch cost falls less than 0.3% by 4,400 units | 31% | wrong |
+
+The plant capital and both prices are assumptions. A much larger plant can still win if its capital grows slower than its output (44% at 100 times the output, truss price).
+
+Open (A-029): a new version has to choose one product and one set of dates. The hybrid strategy and the revenue limit of $0.94M were not rerun. Details: [`data/paper01-recheck/SUMMARY.md`](../data/paper01-recheck/SUMMARY.md).
 
 ## Paper 02: the NS-3 comparison
 
@@ -28,8 +45,37 @@ We then ran it properly. The old scenario, made to compile, only adds up slot ti
 
 The runs check arithmetic and timing. Acquisition time, guard time and link losses are still assumptions.
 
-Open (A-034):
+### Version DS (A-034)
 
-- `scripts/packet_level_tdma.py` advances a member's channel an extra step only after a loss. That favours recovery and gives 37% misses at 30 kbps where 67-68% is right. Figures made with it need a rerun.
-- `scripts/tdma_alternative_designs.py` gives other values for the tracking and multi-packet slots than the paper's table does.
-- Section \S B of the supplement and the claim map have not been checked against DR.
+The Python models stepped a member's channel an extra time only after a loss. Repaired, they agree with ns-3 on 50 settings. Checking the rest of the paper against them turned up more:
+
+- **35 kbps with one retry round holds** (0 of 5,000 cycles missed), if guard plus acquisition time stays below 14.9 ms per slot. We assume 9.7 ms. DR said that 19 ms acquisition was fine; ns-3 misses 90% of cycles there. The abstract says so.
+- The "minimum of 29.9 kbps" came from a formula that returns its input. It is 27.7 kbps without retries and 32.7 with one round.
+- Withdrawn: coordinator buffer factor, the link between our loss parameters and Lutz et al., 2.8% consensus overhead.
+- Slot-structure table, recovery figure, fleet reuse table, supplement B and the claim map are redone.
+
+All changes: [`CHANGELOG.md`](02-swarm-coordination-scaling/CHANGELOG.md). Sources per number: [`claims.md`](02-swarm-coordination-scaling/claims.md).
+
+Still open before this paper is ready:
+
+- An independent reviewer has not reproduced `claims.md`.
+- Supplement parts E to H and the age-of-information results were not rerun; references were not opened.
+- The consensus equation needs review, and there is no model of the coordinator buffer.
+- Acquisition time, turnaround and link losses are assumed, and they decide the result.
+
+## Paper 05: the printed model and the code
+
+Checked on 24 December 2026 against version B. The archived code gives 90.4%, but it runs other equations and inputs than the paper prints.
+
+| Claim in B | Result | |
+|---|---|---|
+| Asteroid water cheaper in 90.4% of draws | 62% with the printed delay equation, 27% with the printed vehicle table too, 72% with all printed equations (payload misprint corrected) | falls |
+| Median 31% below the Moon | Cost ratio 0.87 (P10-P90 0.66-1.19) as printed; 1.71 (1.12-2.68) if tug trips must fit in 30 years | falls |
+| Delay narrows the gap but does not close it | The code charges about 1%, the printed equation 30% | falls |
+| Water share of the rock is a main driver | It is not used in the cost | wrong |
+| Payload equation | Prints the propellant share; the code is right | misprint |
+| Phobos above $15,000/kg | $16,723 | holds |
+
+The printed 10 round trips of a tug would take 107 years. Thrust, trip count and extraction rate decide the outcome, and all three are assumptions, so the paper supports no choice of source.
+
+Open (A-033): one set of equations and inputs in paper and code, trips that fit, ore grade in the cost, the fleet paid once. Details: [`data/paper05-recheck/SUMMARY.md`](../data/paper05-recheck/SUMMARY.md).

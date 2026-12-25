@@ -1,13 +1,13 @@
 # Simulation and research roadmap (2026-12-23, updated 2026-12-24)
 
-Of 190 research questions, 25 are answered and 165 are open or under investigation. Nine went back from answered
-to investigating on 2026-12-23, because their simulator does not produce their tables (CI-51).
+Of 190 research questions, 24 are answered and 166 are open or under investigation. Ten went back from answered
+to investigating on 23 and 24 December 2026, because their simulator does not produce their tables (CI-51), or their comparison was not on equal terms (rq-1-12).
 Order below is by what unblocks the most, and by what could end the design soonest.
 Work that answers a review finding has an entry in `REGISTER.yaml` (the A-numbers below).
 
 | Group | Questions | What settles them |
 |---|---|---|
-| A. Model can answer | 74 | simulation or analysis on this machine |
+| A. Model can answer | 75 | simulation or analysis on this machine |
 | B. Model first, then a test | 26 | a model gives the limits, a test confirms them |
 | C. Test only | 26 | laboratory, supplier or flight data |
 | D. Literature, panel or people | 39 | literature review, model panel, authorities, partners |
@@ -24,33 +24,42 @@ settles the question alone. The full list is at the end.
 | Schedule with yearly spend | A-012 | Start design and pilot in year 8, not 4: same end, $2.0B instead of $3.5B a year | #21 |
 | Swarm that steers | A-024 | 2 km misses the collision limit, about 15 km meets it; Venus disturbs the ring; 30–520 depots | #23 |
 
-## Second batch: proposed
+## Second batch: done 2026-12-24
 
-Chosen for what the first batch left deciding. The laser emitter design (A-025) waits, because the swarm lost ground as the route to Earth.
+| Study | Action | Result |
+|---|---|---|
+| Prices in space, emitter mass, ground yardstick | A-023 | Ground power first. Earth-made arrays beat ordinary sites in 2% of draws |
+| Evidence for the node launch | A-036 | An own gate for the node; the package saves 4 to 5.5 years |
+| Swarm orbit | A-037 | 0.81 AU, carried by film life |
+| Papers 01, 05, 02 | A-029, A-033, A-034 | Two headlines fall; the control link holds with less room |
+| Debris and faults that strike a cluster | A-038 | No chain in a flat ring; limit 1 in 10,000 proposed; 25 km is a margin |
+A study ends when the reviewer has reproduced it, not when its author reports.
+
+## Third batch: proposed
+
+Four of the open bets hang on measurements, so preparing tests comes before more models.
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Prices in space, emitter mass and the ground yardstick, with sources; brief for an outside engineer | A-023 | rq-2-37 | arrays in geostationary orbit no longer beat ordinary ground sites |
-| Swarm orbit: 0.65 against 0.70 AU, with Venus, heat and film life | A-037 | rq-1-19, rq-1-13 | the reference orbit moves |
-| Debris after a hit, and faults that strike a whole cluster | A-038 | rq-2-30, rq-1-6 | the limit of one in a million is too strict or too loose; spacing follows |
-| What evidence the node launch needs | A-036 | rq-1-52 | the node need not wait for KDP-0B: Phase 1 ends about five years sooner |
-| Reruns for Papers 01, 02 and 05 | A-029, A-034, A-033 | – | a printed result falls |
+| What the swarm is for: users of power in space, and what they would pay | A-040 | rq-1-11 | no user needs more than arrays near Earth can give: then the swarm has no purpose before Phase 3 |
+| Film ageing test: samples, dose at 0.70 and 0.81 AU, temperatures, laboratories | A-017 | rq-1-1, rq-2-2 | existing data already show how wear depends on distance: then the orbit bet is settled or falls |
+| Material demand without the laser route, and without power for Earth | A-013 | rq-1-53, rq-2-32 | Phases 1 and 2 need no lunar material: then the mass drivers move or go |
+| Round-trip time of a tug, then the water comparison again | A-042 | rq-2-32, rq-0-52 | under five years: asteroid; above: Moon |
+| Votes in Paper 03, sources in Paper 04 | A-031, A-032 | – | a printed result falls |
 
-A study ends when the reviewer has reproduced it, not when its author reports.
+The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
 ## Wave 1: can the plan work at all?
 
-**First, rq-2-37: which route brings power to Earth?** An outside audit asked for a comparison the plan never made. The
-first pass says arrays in geostationary orbit beat the swarm for this purpose, by about three times per square metre of
-film (CI-44). Until its inputs are sourced and an outside engineer has checked it (A-023), do not add detail to the laser
-link beyond 1.2 below.
+**rq-2-37, which route brings power to Earth, has its answer for now:** plants on the ground. Until an outside engineer has checked the comparison,
+or an array design passes its mark, do not add detail to the laser link.
 
 | # | Question | Study | Done when | Stops or changes |
 |---|---|---|---|---|
 | 1.1 | rq-2-36 collector as laser emitter | Beam against surface error, phase error, dead elements and pilot delay | – | First pass done |
 | 1.2 | rq-1-47 sheet motion | Low-order model done. Next: tile foot, steering and mass design; then a 1–2 m tiled panel in vacuum at 3–10 N/m | a tile design within 3.8 g, or a reason why not | **A no removes the laser route**; full finite elements wait for a real rim |
 | 1.3 | rq-2-33, rq-2-23 relays | Inputs sourced. Left: eclipses, Sun blocking the view, cloud data, relay cells at 0.2 W/cm² | the rest of A-011 | lunar drivers, factory count, Phase 2 cost |
-| 1.4 | rq-1-52, rq-0-63 schedule | Done. Left: a sourced development share for Phase 1 items; does the month-180 stop fit a pathfinder that waits for its target | A-036 | every date in the plan |
+| 1.4 | rq-1-52, rq-0-63 schedule | Done, with sourced development shares. Left: work out the gate of the node with its assembly demonstration | the panel (A-004) | every date in the plan |
 
 **1.1 first result, 2026-12-23: a conditional yes.** Stiff tiles with a pilot beam work, lasers on the film do
 not, and the emitter should be a separate turning sheet of about 120 m. Details in rq-2-36.
@@ -95,9 +104,9 @@ In the register: 3.1 is A-013, 3.2 and 3.3 are A-014, 3.4 and 3.5 are A-015, 3.6
 
 ## Wave 4: swarm safety and scale
 
-Spacing, depots and station-keeping were rerun with a swarm that steers (A-024): 25 km is the working distance, 2 km misses the limit.
-4.1 now decides whether that limit is right. 4.2 has a first answer: Venus moves units at 0.7 AU by about a million km in 50
-years, and staying with one's neighbours costs under 1 m/s a year.
+Spacing, depots and station-keeping were rerun with a swarm that steers (A-024): 25 km is the working distance.
+4.1 has a first answer for one flat ring (A-038): no chain below billions of units. Crossing rings and mining debris are open. 4.2 is answered for a steered ring: Venus scatters it between 0.68 and 0.79
+AU, and 0.81 AU is calm (A-037). Drift of failed units is open.
 
 | # | Question | Study | Done when |
 |---|---|---|---|
@@ -123,21 +132,20 @@ rq-1-49, rq-2-19, rq-2-26.
 
 ## Left from the December 2026 audit, in order of importance
 
-1. A-023 prices in space, and an outside engineer for the route comparison. The link and mass inputs are sourced.
-2. A-039 repair or remove the site simulators that A-024 found wrong.
-3. A-004 and A-005 the model panel, now with a physical Phase 1 collector (CI-43), beam safety, replication and
-   Earth-made factory parts.
-4. A-026 the met falsifier of D-02, and A-012 with a smaller 0A.
-5. A-029 and A-031 to A-033, one check per paper. No paper goes out before its check. Paper 02 is done (A-030): its
-   ns-3 validation had never run. The real run supports the design point and overturned three other figures (A-034).
+1. An outside engineer for the route comparison (A-023); the brief is ready for the owner to send.
+2. A-004 and A-005 the model panel, now also with a node gate, film temperatures and the new prices.
+3. A-031 and A-032, the checks of Papers 03 and 04. Papers 01, 02 and 05 are checked and need a revision (A-043). No paper goes out before that.
+4. A-039 and A-041, simulators on the site: repair or remove.
+5. A-026 the met falsifier of D-02.
 6. A-027 automatic tests, a tagged release, a second administrator. A-028 citations.
-7. A-025 one emitter layout, only if the laser route stays.
 
 ## Not models: start now because they take longest
 
 | Topic | Questions | Route |
 |---|---|---|
-| Collector life in space (A-017) | rq-1-1, rq-2-2, rq-1-9 | exposure tests; sets the factory count |
+| Collector life in space (A-017) | rq-1-1, rq-2-2, rq-1-9 | exposure tests at 345, 375 and 395 K with ultraviolet; sets the factory count **and the swarm orbit** |
+| Robotic assembly of a collector | rq-1-22 | ground demonstration; the gate of the node needs it, and no plan step has it |
+| Lock-on time of an inter-satellite radio | rq-1-24, rq-2-22 | supplier data or a bench test; the control link holds only below 10 ms |
 | Metal grade and separation | rq-0-50, rq-0-51, rq-0-56 | meteorite samples, bench tests |
 | Iodine thruster life | rq-0-54 | supplier tests |
 | Pressed lunar packages | rq-1-54 | press simulant, spin or drop test |
@@ -154,12 +162,14 @@ rq-1-49, rq-2-19, rq-2-26.
    for months: build and run archived code before citing it.
 5. Say what a check shares with the thing it checks. The first ns-3 scenario repeated the paper's own formula.
 6. In a random model, never let an extra random step depend on the outcome. That fault gave 37% instead of 68% misses.
-7. After each wave: update question status, findings files, explorer and, if a number was public,
+7. Compare on equal terms: same dates, same product, same moment of counting. Three headlines fell on this.
+8. Check that a script reports success only when its last step worked. A blocked commit was once logged as done.
+9. After each wave: update question status, findings files, explorer and, if a number was public,
    the page that stated it.
 
 ## All open questions by group
 
-### A. Model can answer (74)
+### A. Model can answer (75)
 
 - rq-0-4 Dedicated launches vs rideshare opportunities
 - rq-0-8 Optimal fleet composition: homogeneous vs specialized
@@ -189,6 +199,7 @@ rq-1-49, rq-2-19, rq-2-26.
 - rq-0-89 Which limit should give way: tug Δv, cycle time or number of stations?
 - rq-1-2 Station-keeping propellant budget vs solar radiation pressure
 - rq-1-6 Swarm collision probability and avoidance
+- rq-1-12 In-space vs Earth manufacturing transition point
 - rq-1-13 Thermal management at 0.5 AU or closer
 - rq-1-17 Dust and debris management for optical sensors
 - rq-1-19 Optimal orbital location trade analysis

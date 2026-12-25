@@ -1,5 +1,10 @@
 """Gilbert-Elliott channel model parameter anchoring to Lutz et al. (1991).
 
+NOT A SOURCE (2026-12-24). The values in LUTZ_DATA could not be traced. Summaries of the paper's abstract give measured
+elevations of 13 to 43 degrees, so rows for 60 and 80 degrees cannot be its measurements, and p_BG here rises with heavier
+shadowing, which means shorter outages. Paper 02 no longer uses this mapping (version DS). Open the paper before
+using these numbers.
+
 Maps the GE channel parameters used in our TDMA analysis to published
 land-mobile satellite measurements from:
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run DES with joint GE losses + exception telemetry to check for interaction effects."""
+"""Run DES with joint GE losses + exception telemetry to check for interaction effects.
 
-import sys
-sys.path.insert(0, "/Users/hakketh/projects/experiments/dyson/publications/scripts")
+Until 2026-12-24 link_model was not set, so the "GE" runs used independent losses at 80% availability.
+"""
 
 from swarm_model import SwarmCoordinationConfig, SwarmCoordinationSimulator
 
@@ -41,7 +41,7 @@ r_exc = run_config("Exception only (p_exc=0.10)",
 
 # GE loss only (80% availability)
 r_ge = run_config("GE loss only",
-    link_availability=0.80,
+    link_model="gilbert_elliott",
     ge_p_loss_good=0.01,
     ge_p_loss_bad=0.90,
     ge_p_good_to_bad=0.05,
@@ -51,7 +51,7 @@ r_ge = run_config("GE loss only",
 r_joint = run_config("Joint GE + exception",
     enable_exception_telemetry=True,
     exception_threshold=0.10,
-    link_availability=0.80,
+    link_model="gilbert_elliott",
     ge_p_loss_good=0.01,
     ge_p_loss_bad=0.90,
     ge_p_good_to_bad=0.05,
