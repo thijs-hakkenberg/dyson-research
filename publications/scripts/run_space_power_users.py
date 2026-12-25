@@ -91,6 +91,14 @@ def main(n=20_000, seed=1):
     out["dark_price_at_user_3"] = {f"{n_}, {x:.0e} W": r3(U.winner(U.options(p, d, x, 3, dark, True, HOPS[d]))) for n_, d, dark in (("Moon", 1.0, (354, 708)), ("Mars", 1.52, (12.3, 24.6))) for x in (1e6, 1e8, 1e9, 1e10)}
     # from which power does the swarm pay for a user on Mars who also needs power at night?
     out["mars_night_by_power"] = {f"{x:.0e} W": {("source up to 1 km" if fr else "120 m source"): U.winner(U.options(s, 1.52, x, 5, (12.3, 24.6), fr, HOPS[1.52]))["S"] for fr in (False, True)} for x in (1e8, 3e8, 1e9, 3e9, 1e10, 3e10, 1e11)}
+    # attacks on that best case of the swarm: 10 GW, 120 m source; 1 GW, source up to 1 km
+    night = {"as modelled": ({}, 5), "a kg on Mars costs the same as in orbit": ({}, 1), "a kg on Mars 10 times dearer": ({}, 10),
+             "battery 1 kWh/kg": (dict(battery=1.0), 5), "reactor 5 kg/kW": (dict(reactor_kg=5.0), 5), "reactor 1 kg/kW": (dict(reactor_kg=1.0), 5),
+             "film five times heavier everywhere": (dict(film_kg=1.0), 5)}
+    out["mars_night_attacks"] = {}
+    for name, (fixed, k) in night.items():
+        z = U.draw(2000, seed, **fixed)
+        out["mars_night_attacks"][name] = {t: U.winner(U.options(z, 1.52, x, k, (12.3, 24.6), fr, HOPS[1.52])) for t, x, fr in (("10 GW, 120 m", 1e10, False), ("1 GW, 1 km", 1e9, True))}
     # on the collector
     out["on_the_collector"] = {f"{r:g} AU, load {m} kg/kW": {k: q(v) for k, v in U.on_board(p, m, r).items()} for r in (0.81, 0.5) for m in (5, 14, 40)}
     # carried power
