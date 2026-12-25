@@ -99,7 +99,7 @@ def trips(legs, orbits):
                 pairs[dv].append((float(single[t]), s[:, 0].mean()))
     out['phase0_metal_targets'] = {'targets': len(closing)} | {
         f'extra {dv} km/s per leg': {'studied': len(v), 'best_single_cycle_years': pct([a for a, _ in v], 2), 'years_per_delivery_in_service': pct([b for _, b in v], 2),
-                                    'ratio': pct([b / a for a, b in v], 2), 'five_years_or_less': [sum(a <= 5 for a, _ in v), sum(b <= 5 for _, b in v)]}
+                                    'ratio': pct([b / a for a, b in v], 2), 'five_years_or_less': [int(sum(a <= 5 for a, _ in v)), int(sum(b <= 5 for _, b in v))]}
         for dv, v in pairs.items()}
     out['archive_check'] = {t: {'2030-2040 legs': len(old[t]['out']) + len(old[t]['in']), 'new': len(legs[t]['out']) + len(legs[t]['in'])} for t in W.GROUPS}
     return out, rep
