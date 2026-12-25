@@ -47,8 +47,8 @@ actions:
     waits_on: panel
     items: [bom-1-8, bom-1-9, bom-1-1, bom-1-3, bom-1-4, bom-1-5, bom-1-7]
     next: 'On the Databricks machine: node scripts/run-reassessment.js --phase=phase-1 --panel=latest, then --synthesize'
-    sources: [P1-F01, P1-F02, P1-F03, P1-F04, P1-F05, P1-F06, CI-08, CI-10, CI-13, CI-22, CI-35, CI-37, CI-38, CI-40, P1-F07, CI-43, CI-65, CI-69, CI-71, CI-72, P1-F08]
-    updated: '2026-12-24'
+    sources: [P1-F01, P1-F02, P1-F03, P1-F04, P1-F05, P1-F06, CI-08, CI-10, CI-13, CI-22, CI-35, CI-37, CI-38, CI-40, P1-F07, CI-43, CI-65, CI-69, CI-71, CI-72, P1-F08, P1-F09, CI-79, CI-80, CI-82]
+    updated: '2026-12-25'
   - id: A-005
     title: 'Phase 2 re-assessed: provisional items specified, one power table, transmitter and factory number settled'
     route: panel
@@ -56,8 +56,8 @@ actions:
     waits_on: panel
     items: [bom-2-4, bom-2-5, bom-2-1, bom-2-2, bom-2-3]
     next: 'On the Databricks machine: node scripts/run-reassessment.js --phase=phase-2 --panel=latest, then --synthesize'
-    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77]
-    updated: '2026-12-24'
+    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83]
+    updated: '2026-12-25'
   - id: A-006
     title: 'Phase 3a and 3b re-assessed: thrust, power balance, unit counts, costs and sizes agree'
     sources: [CI-01, CI-02, CI-03, CI-04, CI-05, CI-06, CI-07, CI-09, CI-11, CI-13, CI-14, CI-23, CI-24, CI-25, CI-52, CI-54, CI-55, CI-56, CI-57, CI-58, CI-60]
@@ -125,9 +125,9 @@ actions:
     route: simulation
     rq: [rq-1-53, rq-1-50, rq-2-32]
     items: [bom-1-5]
-    state: todo
-    next: 'Demand per phase for three cases: laser route, geostationary route, and no power for Earth at all; say when the first lunar tonne is needed'
-    updated: '2026-12-24'
+    state: done
+    evidence: [publications/data/material-demand/SUMMARY.md]
+    updated: '2026-12-25'
   - id: A-014
     title: 'A lunar package that survives launch, and a catcher sized for its scatter'
     sources: [P1-F01, P1-F02, CI-37]
@@ -139,13 +139,13 @@ actions:
     updated: '2026-12-23'
   - id: A-015
     title: 'Factory number includes the emitter sheet, imported parts and factory life'
-    sources: [P2-F03, CI-39, CI-49]
+    sources: [P2-F03, CI-39, CI-49, CI-85]
     route: simulation
     state: todo
     rq: [rq-2-34, rq-1-44, rq-0-45]
     items: [bom-2-3]
-    next: 'Add stiff laser tiles to swarm_buildup_model.py: about 3.9 million per sheet, link 3.2% after film heat'
-    updated: '2026-12-24'
+    next: 'Add stiff laser tiles to swarm_buildup_model.py: about 3.9 million per sheet, link 3.2% after film heat. Wear alone then takes 1,700 (950-2,900) factories at 0.81 AU'
+    updated: '2026-12-25'
 
   # ── Others ──
   - id: A-016
@@ -159,13 +159,14 @@ actions:
     updated: '2026-12-23'
   - id: A-017
     title: 'Collector life measured, because it sets the factory number'
-    sources: [P2-F03, CI-39]
+    sources: [P2-F03, CI-39, CI-92, CI-93]
     route: experiment
-    state: todo
+    state: waiting
+    waits_on: external
     rq: [rq-1-1, rq-2-2, rq-1-9]
     items: [bom-2-1]
-    next: 'Write the exposure test: 345, 375 and 395 K, 1.5 to 2.4 Suns with ultraviolet, protons; dose for 0.70 and 0.81 AU over 10-25 years. It decides the swarm orbit; then look for a laboratory'
-    updated: '2026-12-24'
+    next: 'The test is designed (publications/handover/film-ageing-test-protocol.md) and existing data are read (publications/data/film-ageing). Left: a laboratory, 21-33 months, roughly $0.6-1.8M'
+    updated: '2026-12-25'
   - id: A-018
     title: 'Explorer models and blueprints show the separate emitter sheet and the 6.5 km relay receiver'
     sources: [DR, CI-42]
@@ -272,19 +273,19 @@ actions:
     evidence: [publications/data/ns3-tdma/summary.csv, publications/ns3-validation/README.md, publications/drafts/STATUS.md]
     updated: '2026-12-24'
   - id: A-031
-    title: 'Paper 03: voting figures match the archive'
+    title: 'Paper 03: the voting figures are recounted against the archive'
     sources: [AUDIT]
     route: edit
-    state: todo
-    next: 'Recount the votes from the stored rounds; the audit finds 162 votes with 13 rejects where the paper prints 207 with none'
-    updated: '2026-12-23'
+    state: done
+    evidence: [publications/data/paper03-recount/SUMMARY.md]
+    updated: '2026-12-25'
   - id: A-032
-    title: 'Paper 04: every source found and correct'
+    title: 'Paper 04: every source is looked up and the key numbers recomputed'
     sources: [AUDIT]
     route: edit
-    state: todo
-    next: 'Look up all references; the audit could not find two and found four with wrong details'
-    updated: '2026-12-23'
+    state: done
+    evidence: [publications/data/paper04-references/SUMMARY.md]
+    updated: '2026-12-25'
   - id: A-033
     title: 'Paper 05: result holds with the printed inputs'
     sources: [AUDIT]
@@ -349,11 +350,11 @@ actions:
     title: 'It is known who would use power from the swarm in space, how much and at what price'
     sources: [CI-44]
     route: literature
-    state: todo
+    state: done
     rq: [rq-1-11, rq-2-37]
     items: [bom-2-1]
-    next: 'List users of 1 MW to 1 TW in space (factories, tugs, computing, far probes) with what they need; compare the swarm with arrays placed beside the user'
-    updated: '2026-12-24'
+    evidence: [publications/data/space-power-users/SUMMARY.md]
+    updated: '2026-12-25'
   - id: A-041
     title: 'The local-production simulator compares like with like, or is off the site'
     sources: [CI-73]
@@ -365,18 +366,18 @@ actions:
     title: 'The water comparison uses tug trips that fit in the programme, and ore grade'
     sources: [CI-74]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-32, rq-0-52]
     items: [bom-0-4]
-    next: 'Take round-trip times from the Phase 0 tug legs, scale to a cargo tug, put water share of the rock into the cost, pay the fleet once; then rerun'
-    updated: '2026-12-24'
+    evidence: [publications/data/water-trips/SUMMARY.md]
+    updated: '2026-12-25'
   - id: A-043
-    title: 'Papers 01, 02 and 05 are revised to what their checks found, or withdrawn'
-    sources: [AUDIT, CI-72, CI-74]
+    title: 'All five papers are revised to what their checks found, or withdrawn'
+    sources: [AUDIT, CI-72, CI-74, CI-88]
     route: edit
     state: todo
-    next: 'Paper 05 first: one set of equations in paper and code. Paper 01: equal dates and one price in the headline. Paper 02: supplement parts E to H and an independent run of claims.md'
-    updated: '2026-12-24'
+    next: 'Paper 05 first: one set of equations in paper and code. Paper 01: equal dates and one price in the headline. Paper 02: supplement parts E to H and an independent run of claims.md. Paper 03: the vote table, and who wrote the conclusions. Paper 04: four missing sources, gravity by droplet size, station mass'
+    updated: '2026-12-25'
   - id: A-044
     title: 'The month of the automatic stop and the rule for a second pathfinder are ruled on with the schedule evidence'
     sources: [CI-70, CI-53]
@@ -395,3 +396,39 @@ actions:
     items: [bom-2-1]
     next: 'How many units fit in one ring and in a stack of rings that never cross; what a crossing costs in hits; then one picture for film and explorer'
     updated: '2026-12-24'
+
+  # ── From the third batch of studies, 2026-12-25 ──
+  - id: A-046
+    title: 'The tug fleet is sized on regular service, with waits for windows from a dense search'
+    sources: [CI-89, CI-90]
+    route: simulation
+    state: todo
+    rq: [rq-0-52, rq-0-89]
+    items: [bom-0-4]
+    next: 'Dense search of departures for the ten best metal targets over one full repeat period; then schedule tugs with water_trips.py, also with two targets in turn, and correct the thrust rule in phase0_chain_model.py'
+    updated: '2026-12-25'
+  - id: A-047
+    title: 'Conclusions that a bet leans on are written from all three proposals, and the script records ties'
+    sources: [CI-86, CI-87]
+    route: edit
+    state: todo
+    next: 'First run-discussion.js: vary the list order, record ties, pass every proposal. Then list which bets lean on the first 20 conclusions and rewrite those on the Databricks machine'
+    updated: '2026-12-25'
+  - id: A-048
+    title: 'It is known whether arrays with their load on board, near Earth, are worth a phase'
+    sources: [CI-83, CI-84]
+    route: simulation
+    state: todo
+    rq: [rq-1-11, rq-2-37]
+    items: [bom-2-1]
+    next: 'Cost of a computing array per delivered W against a ground data centre with firm power, same dates and life; launch price as the main axis'
+    updated: '2026-12-25'
+  - id: A-049
+    title: 'The share of collectors lost to causes that ignore distance from the Sun has a source'
+    sources: [CI-91]
+    route: literature
+    state: todo
+    rq: [rq-2-2, rq-1-19]
+    items: [bom-2-1]
+    next: 'Failure records of large constellations and solar arrays: electronics, mechanisms, dust, early failures; the orbit bet falls above about 80%'
+    updated: '2026-12-25'

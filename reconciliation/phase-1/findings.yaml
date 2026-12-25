@@ -136,3 +136,19 @@ findings:
       The evidence date is assumed and decides the gain: 2.3 years if it comes in year 8.5, 0.9 in year 11.4.
     question: >
       Which evidence must exist before the node is built and before it flies, who shows robotic assembly, and what do demonstrator and test cost?
+
+  # Added 2026-12-25 from study A-013. Where it differs from P1-F01 to P1-F03, use this.
+  - id: P1-F09
+    kind: contradiction
+    severity: major
+    items: [bom-1-5, bom-1-8, bom-1-9]
+    title: 'Phase 1 needs no lunar material, and no item refines lunar soil'
+    evidence:
+      - 'publications/data/material-demand: Phase 1 weighs 33 kt (25-46); lunar supply is cheaper in 0% of draws at $400 per kg, 4% at $1,600'
+      - 'Break-even about 50,000 t a year for 15 years at $400 per kg, 7,000 t at $1,000'
+      - 'bom-1-8 (80-250 t) presses soil; refining for one driver takes about 4,600 t (2,700-8,500) (CI-79)'
+      - 'The film needs carbon, hydrogen and nitrogen, which lunar soil lacks (CI-80)'
+    analysis: >
+      The masses are assumed for the counted collector of about 31 t. No failure or delay on the lunar side is counted; both would raise the break-even.
+    question: >
+      Should drivers, plant and catcher move to Phase 2 behind a trigger, and which trigger? If you keep them in Phase 1, name what they carry.
