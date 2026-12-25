@@ -36,7 +36,7 @@ abstract. Bare CIGS on the space station lost 22% in a year. We keep both.
 ## Searches that gave nothing
 
 Array loss against distance for MESSENGER, Solar Orbiter, Parker Solar Probe and Helios; Kapton under ultraviolet at several temperatures;
-electron fluence models inside 1 AU. Several publishers refused access. Three search servers of the project did not start.
+electron fluence models inside 1 AU. Several publishers refused access. Two search servers of the project did not start.
 
 ## Sources to repair
 
