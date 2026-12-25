@@ -145,9 +145,35 @@ def main():
     annuity = M.crf(p["plant_life"]) * 1.05 ** 1.5 + p["upkeep"]
     w = M.draw(N, 1, launch=400.0)
     res["capital_limit_musd_per_t_year_$400"] = dict(stock=q(M.earth_stock(w) / annuity / 1e3), finished=q(M.earth_finished(w) / annuity / 1e3))
+    # costs of the parts list taken as they stand: $4B driver, $6B plant, both per 17,500 t a year, $5B catcher per 35,000 t. The product is pressed soil, not metal
+    def list_price(t):
+        k = np.ceil(t / 17_500)
+        return ((10e9 * k + 5e9 * np.ceil(t / 35e3)) * annuity + p["ops"] * (t / 500) ** 0.6) / (t * 1e3)
+    res["parts_list_costs_pressed_soil"] = {f"${L}": q(M.break_even(w, list_price, M.earth_stock(w))) for L, w in ((L, M.draw(N, 1, launch=float(L))) for L in (100, 400, 1000, 1600))}
+    res["parts_list_costs_pressed_soil"]["usd_kg_at_17500"] = q(list_price(17_500.0))
+    # what one full lunar chain (17,500 t a year of refined stock) costs before it delivers anything
+    mass = p["plant"] * 17_500 + p["driver_t"] + 17_500e3 * 0.5 * 2400.0**2 / p["driver_eff"] / 3.156e7 / 1e3 * p["moon_kg_kw"] / 1e3
+    unit_cost = np.maximum(p["fab"] * (mass / 25) ** np.log2(p["learn"]), 1000.0) + p["launch"] * p["land"]
+    res["first_chain_B"] = q((p["dev"] * 25e3 * (mass / 25) ** p["dev_exp"] + unit_cost * mass * 1e3 + p["catcher"] * 0.5**0.7) / 1e9)
+    # Phase 1 under the doubtful assumptions changed
+    res["phase1_attacks"] = {}
+    for name, fix in {"laser sheet 3 kg per m2": dict(emitter_kg=3.0), "today's price $1,600, landing at the $100,000 list price": dict(launch=1600.0, land=62.5), "plant 0.10 t per yearly t, $1,000": dict(plant=0.10, launch=1000.0),
+                      "all in the Moon's favour, $400": {**base, **tries["all in the Moon's favour at once (P20-like)"]}, "all in the Moon's favour, $1,600": {**tries["all in the Moon's favour at once (P20-like)"], "launch": 1600.0}}.items():
+        z = M.draw(N, 1, **fix)
+        d = M.demand("C", z, 0)
+        moon = d["p1_year"].sum(0) * M.closure(d["p1_year"], z["moon_new"]) * z["extra_mass"]
+        for tag, life in (("used in Phase 1 only", z["p1_rest"]), ("used for its whole life", z["plant_life"])):
+            y1 = {**z, "plant_life": life}
+            res["phase1_attacks"][f"{name}; {tag}"] = dict(moon_t_year=q(moon), cost_over_earth=q(M.lunar_stock(y1, moon) / M.earth_stock(y1)), pays=float((M.lunar_stock(y1, moon) < M.earth_stock(y1)).mean()))
+    # size at which the median yearly trigger is reached (demand grows in proportion to size)
+    res["size_at_trigger"] = {f"${L}": {} for L in (200, 400, 1000)}
+    for L in (200, 400, 1000):
+        t = res["break_even_t_year"][f"${L}"]["stock"][1]
+        for name in ("A laser, 1 TW", "B arrays, 1 TW", "C 100,000"):
+            res["size_at_trigger"][f"${L}"][name] = float(f"{SIZES[name][1] * t / res['cases'][name]['moon_t_year'][1]:.3g}")
     # stable?
     o = M.draw(2 * N, 7)
-    res["stable_40k_other_seed"] = dict(stock=q(stock_be(o)), pays={k: v["moon_pays"] for k, v in cases(o, stock_be(o)).items()})
+    res["stable_double_draws_other_seed"] = dict(stock=q(stock_be(o)), pays={k: v["moon_pays"] for k, v in cases(o, stock_be(o)).items()})
     res["seconds"] = round(time.time() - t0)
     OUT.write_text(json.dumps(res, indent=1) + "\n")
     print(OUT, res["seconds"], "s")
