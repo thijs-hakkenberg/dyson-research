@@ -139,6 +139,34 @@ def cost_fading(p, r, ratio, left=0.8, ages=np.geomspace(1, 120, 60)):
     return best[1][0] / best[0][0], best[0][1], best[1][1]
 
 
+def cost_of_lives(p, wear_life, ratio, other_life, r=FAR, **kw):
+    """Cost per MWh at r against 0.70 AU, with real years: film wears out in wear_life years at 0.70 AU and ratio times that at r, and
+    something that ignores distance ends the unit after other_life years on average."""
+    y = [1 / (1 / l + 1 / other_life) for l in (wear_life, wear_life * ratio)]
+    a, b = (O.compare(p, q, life=l / p["film_life"], **kw)["usd_per_mwh"] for q, l in zip((REF, r), y))
+    return b / a
+
+
+def tie_power(p, r=FAR, base=REF):
+    """Life goes with distance to this power: value at which r and base cost the same at the median."""
+    c = lambda a: float(np.median(O.compare(p, r, life=(r / REF) ** a)["usd_per_mwh"] / O.compare(p, base, life=(base / REF) ** a)["usd_per_mwh"])) - 1
+    lo, hi = -2.0, 4.0
+    for _ in range(20):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if c(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
+
+
+# Tests that were run: Sun hours of ultraviolet and power lost (%)
+TESTED = {"CIGS, bare": (2000, 30.0), "CIGS under clear polyimide": (1578, 13.5), "CIGS under clear polyimide with cerium oxide": (1578, 8.4),
+          "III-V film (IMM), bare": (2000, 1.5), "III-V film (IMM) under clear polyimide": (2000, 19.2)}      # NASA LISA-T, NTRS 20170005334, full text
+
+
+def tested_years(hours, lost, r, power=1.0):
+    """Years to 20% loss at r if the loss grows evenly (power 1) or with the square root of the dose (0.5). Room for heat is not included."""
+    return hours * (20 / lost) ** (1 / power) * r**2 / YEAR_H
+
+
 # --- the test ---------------------------------------------------------------------------------------------------------
 
 def contrast(t0=375.0, t1=345.0):
@@ -146,22 +174,59 @@ def contrast(t0=375.0, t1=345.0):
     return np.array([0.0, 2 * np.log(FAR / REF), (1 / t1 - 1 / t0) / K_B])
 
 
-def error_of_test(temps, suns, n, hours, spread=0.15, run_error=0.10, repeats=1, life_years=20.0, reading=0.5):
-    """Standard error of that logarithm. One chamber run holds one light level and all temperatures; n samples of one kind at each temperature.
+def error_of_test(temps=(345, 375, 395), suns=(1.5, 2.4, 5.0), n=8, hours=YEAR_H, runs=2, mesh=True, spread=0.15, run_error=0.10, level_error=0.03,
+                  life_years=20.0, reading=0.5):
+    """Standard error of that logarithm, from the design matrix of ln(rate) = a + p ln(Suns) - Ea/kT.
 
-    spread: sample to sample, in ln(rate); run_error: light dose of a whole run; reading: repeatability of one power measurement (% of start).
-    life_years: time to 20% loss at 0.70 AU and 375 K, which sets how large the loss is by the end (even loss, assumed)."""
-    rows, var, run = [], [], []
-    for j, (s, h) in enumerate([(s, h) for s in suns for h in [hours] * repeats]):
-        for t in temps:
-            loss = 20 * (s * h) / (life_years * YEAR_H / REF**2) * np.exp(0.25 / K_B * (1 / 375 - 1 / t))
-            rows.append([1, np.log(s), -1 / (K_B * t)]); run.append(j)
-            var.append((spread**2 + (reading / loss) ** 2) / n)
-    x, run = np.array(rows), np.array(run)
-    v = np.diag(var) + run_error**2 * (run[:, None] == run[None, :])
+    mesh: every run holds all light levels, made from one beam with wire meshes, so an error in the beam moves them together. Without it every
+    level is a run of its own. n: samples of one kind at each combination in each run. spread: sample to sample, in ln(rate); run_error: light
+    dose of a run; level_error: transmission of a mesh; reading: repeatability of one power measurement (% of start). life_years: time to 20%
+    loss at 0.70 AU and 375 K, which sets how large the loss is by the end (even loss, assumed)."""
+    rows, var, run, lev = [], [], [], []
+    for k in range(runs):
+        for j, s in enumerate(suns):
+            for t in temps:
+                rows.append([1, np.log(s), -1 / (K_B * t)]); run.append(k if mesh else (k, j)); lev.append((k, j))
+                var.append((spread**2 + (reading / loss(s, t, hours, life_years)) ** 2) / n)
+    same = lambda q: np.array([[a == b for b in q] for a in q], float)
+    x = np.array(rows)
+    v = np.diag(var) + run_error**2 * same(run) + (level_error**2 * same(lev) if mesh else 0)
     cov = np.linalg.inv(x.T @ np.linalg.solve(v, x))
     c = contrast()
     return float(np.sqrt(c @ cov @ c)), cov
+
+
+def loss(suns, t, hours, life_years=20.0, ea=0.25):
+    """Loss of power (%) at the end of a run, for film that loses 20% in life_years at 0.70 AU and 375 K."""
+    return 20 * suns * hours / (life_years * YEAR_H / REF**2) * np.exp(ea / K_B * (1 / 375 - 1 / t))
+
+
+def error_of_pair(n=36, hours=YEAR_H, spread=0.15, level_error=0.03, life_years=20.0, reading=0.5):
+    """The two orbits copied side by side: 2.04 Suns at 375 K and 1.52 Suns at 345 K, no fit and no speeding up."""
+    v = [spread**2 + (reading / loss(s, t, hours, life_years)) ** 2 for s, t in ((1 / REF**2, 375), (1 / FAR**2, 345))]
+    return float(np.sqrt(sum(v) / n + 2 * level_error**2))
+
+
+def simulate_test(p=0.9, ea=0.10, reps=400, seed=4, temps=(345, 375, 395), suns=(1.5, 2.4, 5.0), n=8, runs=2, spread=0.4, run_error=0.10,
+                  level_error=0.03, hours=YEAR_H, life_years=20.0, reading=0.5):
+    """Check of error_of_test: draw whole tests as losses in %, with an error in every reading, and fit the loss itself (not its logarithm,
+    which fails when a reading is below zero). Returns mean and spread of ln(life at 0.81 / life at 0.70), and its true value."""
+    rng = np.random.default_rng(seed)
+    g = [(k, j, s, t) for k in range(runs) for j, s in enumerate(suns) for t in temps for _ in range(n)]
+    k, lev = np.array([a[0] for a in g]), np.array([a[0] * len(suns) + a[1] for a in g])
+    x = np.array([[1, np.log(s) - np.log(1 / REF**2), 1 / K_B * (1 / 375 - 1 / t)] for _, _, s, t in g])
+    start = 20 * hours / REF**2 / (life_years * YEAR_H / REF**2)      # loss at 0.70 AU and 375 K by the end of the run
+    true, got = np.array([np.log(start), p, ea]), []
+    for _ in range(reps):
+        wob = rng.normal(size=runs)[k] * run_error + rng.normal(size=runs * len(suns))[lev] * level_error + rng.normal(size=len(g)) * spread - spread**2 / 2
+        y = np.exp(x @ true + wob) + rng.normal(size=len(g)) * reading
+        b = np.array([np.log(start), 0.9, 0.2])
+        for _ in range(12):
+            m = np.exp(x @ b)
+            w = 1 / np.sqrt((spread * m) ** 2 + reading**2)
+            b = b + np.clip(np.linalg.lstsq((x * m[:, None]) * w[:, None], (y - m) * w, rcond=None)[0], -0.5, 0.5)
+        got.append(contrast()[1:] @ b[1:])
+    return float(np.mean(got)), float(np.std(got, ddof=1)), float(contrast()[1:] @ true[1:])
 
 
 def power(se, ratio, tie=1.11, z=1.645):
