@@ -30,6 +30,13 @@ Companion simulation and analysis code for the Project Dyson research papers.
 |------|---------|
 | `deliberation_analysis.py` | Parses 16 deliberation transcripts into structured datasets. |
 | `generate_consensus_figures.py` | Generates all 8 publication figures (~1.2s). |
+| `paper03_recount.py` | Recounts every stored vote and recomputes the trials, baselines, ablation and similarity numbers (1 s; see `publications/data/paper03-recount/SUMMARY.md`). |
+
+### Paper 04: Microgravity Metallurgy
+
+| File | Purpose |
+|------|---------|
+| `paper04_recheck.py` | Recalculates the printed settling speeds, Grashof number, rotation, mass table and costs (1 s; see `publications/data/paper04-references/SUMMARY.md`). |
 
 ## Installation
 

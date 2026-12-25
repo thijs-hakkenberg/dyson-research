@@ -367,6 +367,17 @@ def table(votes, rounds):
     return '\n'.join(L)
 
 
+def conclusion_input(votes, rounds):
+    """Whose proposals the conclusion was written from: before October 2026 the script passed only each round's winner."""
+    seen, last_tied = {}, 0
+    for r in rounds:
+        seen.setdefault(r['question'], set()).add(family(r['winner']))
+    for k, vs in group(votes).items():
+        last_tied += any(key(r) == k and r['reason'] for r in rounds) and len(tied(vs)) > 1
+    return dict(discussions=len(seen), only_claude=sum(v == {'claude'} for v in seen.values()), last_round_tied=last_tied,
+                saw={q: sorted(v) for q, v in seen.items() if v != {'claude'}})
+
+
 def analyse():
     stored, rounds = read('votes.csv'), read('rounds.csv')
     votes, _ = clean(stored)
@@ -379,6 +390,7 @@ def analyse():
             mism += raw[vs[0]['slug'], voter][0] != sorted(v['vote'] for v in vs if v['voter'] == voter)
     res['october_against_raw'] = dict(ballots=len(raw), differing=mism)
     res['paper_csv'] = versus_old_csv(of(votes, 'paper'))
+    res['conclusion_input'] = {s: conclusion_input(of(votes, s), of(rounds, s)) for s in ('paper', 'march')}
     res['trials'] = trials(of(votes, 'trials'), of(rounds, 'trials'))
     res['baselines'] = baselines()
     res['ablation'] = ablation(of(rounds, 'paper'), res['trials'])
@@ -394,6 +406,7 @@ if __name__ == '__main__':
     if a.extract:
         extract(a.site)
     res, md = analyse()
+    res = json.loads(json.dumps(res), parse_float=lambda x: round(float(x), 10))  # same file on every run
     (OUT / 'results.json').write_text(json.dumps(res, indent=1) + '\n')
     (OUT / 'VOTES.md').write_text(md)
     print(json.dumps(res, indent=1))

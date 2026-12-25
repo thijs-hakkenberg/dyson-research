@@ -48,6 +48,11 @@ def test_paper_set(res):
     assert res['october_against_raw'] == dict(ballots=36, differing=0)
 
 
+def test_conclusions_were_written_from_the_winner_only(res):
+    c = res['conclusion_input']['paper']
+    assert (c['discussions'], c['only_claude'], c['last_round_tied']) == (16, 13, 11)
+
+
 def test_structure_counts_of_the_baselines_cannot_differ(res):
     assert res['baselines']['distinct_counts'] == [(6, 4, 5)]
 
