@@ -34,6 +34,8 @@ Tonnes at the place of work. "Moon could supply" is after a redesign (section 3)
 The Phase 2 shares run over all launch prices from $100 to $1,000 per kg and are for raw stock at a steady pace. With a ten-year ramp and the plant sized for the end from the start they are lower:
 at $400, 62% for A at 1 TW, 43% for B at 1 TW and 29% for C at 100,000. Phase 1 ends in year 30.5 of the programme (node-launch-evidence).
 
+The Moon's tonnes are more than its share in section 3 times the demand (0.71 against 0.54 for collectors), because parts made in space are taken to be heavier than the Earth design: about 1.3 times (1.0-1.8, `extra_mass`).
+
 By material, middle values:
 
 | | Phase 1, total | Phase 2 A, 1 TW | Phase 2 B, 1 TW | Phase 2 C, 100,000 |
