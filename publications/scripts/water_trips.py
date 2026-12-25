@@ -22,7 +22,7 @@ DATA = os.path.join(HERE, '..', 'data', 'nea-trajectories')
 LEGS = os.path.join(DATA, 'legs-flyby-3d-halo.csv')
 G0, DAY, YEAR = 9.80665, 86400.0, 365.25
 
-# Which of the 150 targets with solved legs can carry water. They were picked for metal, not for water.
+# Which of the 150 targets with solved legs can carry water. They were ranked by orbit and size; metal was flagged afterwards.
 # "hydrated": seen in a returned sample or in the 3-micron band. "dark": C or B type, or T with no albedo, hydration not measured.
 # "dark, no type": no spectrum, albedo below 0.1. The other targets without spectrum are "unclassified".
 GROUPS = {
@@ -34,7 +34,6 @@ GROUPS = {
     '778852': ('dark, no type', 'albedo 0.043'),
     '499582': ('dark, no type', 'albedo 0.044'),
 }
-NOT_WATER = {'S', 'Q', 'L', 'X', 'T'}  # first letters of types kept out; X and T are ambiguous and are named in the SUMMARY
 
 
 @dataclass(frozen=True)
@@ -118,33 +117,6 @@ def next_trip(f, ready, stay, turnaround):
     return {'finish': end + turnaround, 'round': (end - (a[0] - a[2])) / YEAR, 'wait': (a[0] - a[2] - ready) / YEAR,
             'at_asteroid': (b[0] - a[0] - a[1]) / YEAR, 'interval': (end + turnaround - ready) / YEAR, 'out_dv': a[3], 'in_dv': b[3],
             'product_leg': (end - b[0]) / YEAR}
-
-
-def schedule(f, start, stay, turnaround, last=2047.0):
-    """All rounds of one tug that is ready at `start` (year)."""
-    t, trips = (start - 2000) * YEAR, []
-    while True:
-        r = next_trip(f, t, stay, turnaround)
-        if r is None:
-            return trips
-        trips.append(r)
-        t = r['finish']
-
-
-def trip_sample(legs, targets, tug, cap, starts, stay, turnaround, moon_dv=0.135):
-    """First rounds over all start dates of each target: rows of
-    (target index, interval, round, wait, at_asteroid, out_dv, in_dv, product_leg), and the share of starts with no round."""
-    rows, missing, tried = [], 0, 0
-    for k, t in enumerate(targets):
-        f = flyable(legs[t], tug, cap, moon_dv)
-        for s in starts:
-            tried += 1
-            r = next_trip(f, (s - 2000) * YEAR, stay, turnaround)
-            if r is None:
-                missing += 1
-                continue
-            rows.append((k, r['interval'], r['round'], r['wait'], r['at_asteroid'], r['out_dv'], r['in_dv'], r['product_leg']))
-    return np.array(rows).reshape(-1, 8), missing / max(tried, 1)
 
 
 # --------------------------------------------------------------------------- a tug in regular service
