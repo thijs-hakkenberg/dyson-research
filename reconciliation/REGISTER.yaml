@@ -56,7 +56,7 @@ actions:
     waits_on: panel
     items: [bom-2-4, bom-2-5, bom-2-1, bom-2-2, bom-2-3]
     next: 'On the Databricks machine: node scripts/run-reassessment.js --phase=phase-2 --panel=latest, then --synthesize'
-    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83, P2-F14, CI-94, CI-96, CI-97, CI-99]
+    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83, P2-F14, P2-F15, CI-94, CI-96, CI-97, CI-99]
     updated: '2026-12-26'
   - id: A-006
     title: 'Phase 3a and 3b re-assessed: thrust, power balance, unit counts, costs and sizes agree'
@@ -388,14 +388,14 @@ actions:
     next: 'The owner reads the table in rq-0-69 and keeps month 180, moves it, or sets a launch-by date'
     updated: '2026-12-24'
   - id: A-045
-    title: 'The swarm is one flat ring in plan, film and explorer, or crossing orbits are shown to be safe'
+    title: 'The shape of the swarm is settled: one flat ring, a rope beyond 30 million units; crossing orbits are safe at 100,000'
     sources: [CI-78, CI-61]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-30, rq-1-19]
     items: [bom-2-1]
-    next: 'How many units fit in one ring and in a stack of rings that never cross; what a crossing costs in hits; then one picture for film and explorer'
-    updated: '2026-12-24'
+    evidence: [publications/data/ring-shape/SUMMARY.md]
+    updated: '2026-12-26'
 
   # ── From the third batch of studies, 2026-12-25 ──
   - id: A-046
@@ -449,24 +449,61 @@ actions:
     title: 'The reference collector has a version without the laser sheet'
     sources: [CI-83, CI-100]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-38, rq-2-34]
     items: [bom-2-1]
-    next: 'Mass, cost, factory time and common materials of a collector that uses its power on board'
+    evidence: [publications/data/plain-collector/SUMMARY.md]
     updated: '2026-12-26'
   - id: A-052
     title: 'The plan has one launch price per date, with a range, and every trigger uses it'
     sources: [CI-98]
     route: edit
-    state: todo
-    next: 'Take the forecasts for 2026-2040 from publications/data/onboard-load/SOURCES.md, choose a middle and a range per date, then check the triggers of the lunar items and of made-in-space parts'
+    state: done
+    evidence: [publications/data/plain-collector/SUMMARY.md, reconciliation/PLAN-2026-12.md]
     updated: '2026-12-26'
   - id: A-053
-    title: 'It is known how much machinery real plants make per kilogram of their own equipment'
+    title: 'There is an Earth yardstick for how fast industry can copy itself (weights of real plants were not found, see A-056)'
     sources: [P2-F14, CI-94]
+    route: simulation
+    state: done
+    rq: [rq-2-38, rq-2-34]
+    items: [bom-2-3]
+    evidence: [publications/data/own-growth/SUMMARY.md]
+    updated: '2026-12-26'
+
+  # ── From the fifth batch of studies, 2026-12-26 ──
+  - id: A-054
+    title: 'It is known whether the growth rate from input-output tables is new, and whether it holds for 1940-45'
+    sources: [P2-F15, CI-103]
+    route: literature
+    state: todo
+    rq: [rq-2-38]
+    next: 'Search von Neumann growth, dynamic Leontief and turnpike studies, then self-replicating factories; then run own_growth_model.py on the US tables of 1939 and 1947 against what the machine tool industry did'
+    updated: '2026-12-26'
+  - id: A-055
+    title: 'It is known how much robot it takes to replace the people in a factory'
+    sources: [P2-F15, CI-103]
     route: literature
     state: todo
     rq: [rq-2-38, rq-2-34]
     items: [bom-2-3]
-    next: 'Equipment list with weights and yearly tonnage shipped for one machine tool builder, one foundry and one steel works; plant sale catalogues and 1940s industry statistics first'
+    next: 'Robot stock, price and hours against jobs replaced, from unmanned factories and robot statistics; share of tasks no robot does'
+    updated: '2026-12-26'
+  - id: A-056
+    title: 'The self-copying factory has a list of machines with weights, and its yearly output of machinery follows from it'
+    sources: [P2-F14, P2-F15, CI-94]
+    route: simulation
+    state: todo
+    rq: [rq-2-34]
+    items: [bom-2-3]
+    next: 'One real machine with weight, power and output per process step from data sheets, rock to finished machine; what it cannot make; letters to a machine tool builder, a foundry and a steel works for their weights'
+    updated: '2026-12-26'
+  - id: A-057
+    title: 'A collector that fails keeps facing the Sun by its shape, and the force to hold a rope of orbits is known'
+    sources: [CI-102]
+    route: simulation
+    state: todo
+    rq: [rq-2-30, rq-1-41]
+    items: [bom-2-1]
+    next: 'Shape of a collector that turns itself to the Sun without power, against the edge-on safe state of rq-1-41; force budget of a rope over 25 years against 3.3 um/s2'
     updated: '2026-12-26'
