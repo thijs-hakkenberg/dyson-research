@@ -17,6 +17,8 @@ Screening study, one author, no outside reader. One published study carries all 
 **A trap in the published figure.** The study says 6.8 t of plant makes 25 t of "ferrosilicon" a year: 0.27 t per t. From the oxygen that comes off, that alloy is about **79% silicon and 21% iron**. Per tonne of iron the plant weighs 1.3 t.
 Whoever takes 0.27 as the weight of a metal works is off by a factor of four or five.
 
+**The design mines asteroids** (`bom-2-3`), while our factory studies (A-015, A-056) counted lunar rock. The last row of the table is therefore the one that fits the design, and it is also the one with the least source behind it.
+
 **What follows**
 - **The rock matters more than the process.** Iron is about 5% of highland rock and 13% of mare rock. The lunar poles, where the ice and the steady light are, are highland.
 - **With good ore the refinery stops being the limit.** Even a refinery that weighs nothing gives 1.8 kg per kg (1.35-2.5). Then casting, rolling and motors decide, and those lines are assumed.
