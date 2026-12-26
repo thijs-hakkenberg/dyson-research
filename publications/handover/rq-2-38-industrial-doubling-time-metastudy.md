@@ -156,3 +156,13 @@ If time is short, do sub-questions 1 and 2 first. They decide most.
 ## Not part of this question
 
 How to lift material off Mercury, waste heat, orbits, and effects on Earth's sunlight. We model those ourselves in the same study (A-050).
+
+## Added on 26 December: our own first figures, to test against
+
+Our factory study (A-015, screening model) uses these. Please do not let them steer the search; they are here so that you can say how far off we are.
+
+| | Per kg of equipment per year | Standing |
+|---|---|---|
+| Machinery made | 0.66 kg (0.34-1.25) | **assumed**: the number we most need |
+| Solar film made on ground lines | 1,050-1,180 m2 per tonne of machine (a 5 GW silicon site) | from an equipment list, IEA PVPS 2026 |
+| Doubling time that follows | 30 months (13-134) | derived |
