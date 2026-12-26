@@ -42,7 +42,7 @@ The stop rule of the factory bet is 0.5 kg per kg a year. The nearest figure her
 **Weights of real plants: not found.** The first plan for A-053 was the weight and yearly tonnage of a machine tool builder, a foundry and a steel works. One more search gave unit counts and dollars, no weights. That needs letters to plants or a visit, not more searching.
 
 **Earlier work.** Von Neumann's growth model and Leontief's dynamic model ask the same question. A US report applied it to the tables of 1919-1947 (DTIC AD0631943; found, could not be opened), and Campisi and others to Italy 1985 (seen in a search result only).
-We have not found it asked with robots for labour. That must be searched properly before a paper claims it.
+**Corrected the same day (A-054): it has been done with robots for labour,** by djbinder in May 2026, in more detail (`research/rq-2-38-prior-work/`). With robot costs from real systems the figure for case 3 becomes 1.8 years (1.6-2.2), see `../robots-per-job/`.
 
 ## Design (26 December 2026, written before the first run)
 
