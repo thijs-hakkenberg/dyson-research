@@ -1,0 +1,3285 @@
+{
+ "draws": 6000,
+ "ground": {
+  "pv_site_t": [
+   21700.0,
+   24240.0
+  ],
+  "m2_per_t": [
+   1175.1493548387098,
+   1052.0107673267328
+  ],
+  "m2_per_t_with_building_steel": 707.567730299667,
+  "cells_only_m2_per_t": 9547.752016129032,
+  "silicon_kg_per_kg": [
+   1.1936405529953917,
+   1.0685643564356435
+  ],
+  "node_film_m2_a_day": [
+   2100.0,
+   3080.0,
+   4730.0
+  ],
+  "consensus_film_m2_a_day": [
+   2000,
+   2900,
+   5000
+  ],
+  "consensus_m2_per_t_a_year": [
+   304.1666666666667,
+   441.0416666666667,
+   760.4166666666666
+  ]
+ },
+ "output_per_kg_of_factory_a_year": {
+  "machinery_running_all_the_time": [
+   0.506,
+   0.98,
+   1.82
+  ],
+  "machinery_at_real_uptime": [
+   0.339,
+   0.661,
+   1.25
+  ],
+  "second_method_by_stages": [
+   0.771,
+   1.19,
+   1.77
+  ],
+  "film_only": [
+   0.0423,
+   0.0765,
+   0.136
+  ],
+  "collectors_with_sheet": [
+   0.0825,
+   0.137,
+   0.229
+  ],
+  "collectors_without_sheet": [
+   0.0423,
+   0.0765,
+   0.136
+  ],
+  "claimed": {
+   "Claude 4.5, 10 t a day from 2,400 t": 1.5208333333333333,
+   "Claude 4.6, 5,000 t a year from 2,500 t": 2.0,
+   "GPT, 40 t a day, taken over 2,400 t": 6.083333333333333,
+   "GPT, 40 t a day, over its own 300-600 t": [
+    24.333333333333332,
+    48.666666666666664
+   ],
+   "NASA 1982, assumed": 1.0,
+   "Metzger 2013, first set": 0.39845454545454545,
+   "General Dynamics 1979": 2.2222222222222223
+  }
+ },
+ "copy_time_months": {
+  "whole factory at work on it": [
+   9.05,
+   17.0,
+   33.2
+  ],
+  "90%, as in the build-up model": [
+   10.1,
+   18.9,
+   36.9
+  ],
+  "30%, as the consensus recommends": [
+   30.2,
+   56.8,
+   111.0
+  ],
+  "modules that work at once, 90%: doubling": [
+   6.97,
+   13.1,
+   25.6
+  ],
+  "share under 24 months at 90%": 0.68,
+  "share under 24 at 30%": 0.03,
+  "by stages (second method), 90%": [
+   7.11,
+   10.6,
+   16.1
+  ],
+  "if machinery came out as slowly as collectors, 90%": [
+   54.6,
+   91.3,
+   152.0
+  ],
+  "net of failures and spares, whole copies, 90%": {
+   "doubling": [
+    12.5,
+    30.1,
+    134.0
+   ],
+   "never": 0.03
+  },
+  "net of failures and spares, modules, 90%": {
+   "doubling": [
+    8.24,
+    18.6,
+    60.9
+   ],
+   "never": 0.005
+  },
+  "net of failures and spares, whole copies, 30%": {
+   "doubling": [
+    72.2,
+    null,
+    null
+   ],
+   "never": 0.571
+  },
+  "net of failures and spares, modules, 30%": {
+   "doubling": [
+    39.4,
+    328.0,
+    null
+   ],
+   "never": 0.401
+  }
+ },
+ "r_needed_running_all_the_time": {
+  "12 months at 90%": [
+   1.34,
+   1.52,
+   1.79
+  ],
+  "12 months at 30%": [
+   4.03,
+   4.56,
+   5.36
+  ],
+  "18 months at 90%": [
+   0.895,
+   1.01,
+   1.19
+  ],
+  "18 months at 30%": [
+   2.69,
+   3.04,
+   3.58
+  ],
+  "24 months at 90%": [
+   0.671,
+   0.76,
+   0.894
+  ],
+  "24 months at 30%": [
+   2.01,
+   2.28,
+   2.68
+  ],
+  "36 months at 90%": [
+   0.448,
+   0.507,
+   0.596
+  ],
+  "36 months at 30%": [
+   1.34,
+   1.52,
+   1.79
+  ]
+ },
+ "work_t_years_per_collector": {
+  "film": [
+   27.4,
+   41.0,
+   56.2
+  ],
+  "coating": [
+   5.79,
+   10.3,
+   18.9
+  ],
+  "chips": [
+   2.08,
+   5.49,
+   15.2
+  ],
+  "placing": [
+   0.417,
+   0.973,
+   2.33
+  ]
+ },
+ "collectors_a_year_per_factory": {
+  "A sends power away": [
+   6.82,
+   10.4,
+   15.9
+  ],
+  "B load on board": [
+   10.2,
+   15.3,
+   23.9
+  ]
+ },
+ "sheet_multiplies_factory_time_by": [
+  1.29,
+  1.45,
+  1.75
+ ],
+ "wear_at_1TW": {
+  "A sends power away": {
+   "collectors": [
+    534000.0,
+    744000.0,
+    1040000.0
+   ],
+   "collectors_worn_a_year": [
+    17100.0,
+    27700.0,
+    45900.0
+   ],
+   "factories": [
+    1930.0,
+    3830.0,
+    8660.0
+   ],
+   "factories_without_own_upkeep": [
+    1420.0,
+    2670.0,
+    5080.0
+   ],
+   "import_t_per_collector": [
+    9.85,
+    14.1,
+    20.9
+   ],
+   "imports_kt_a_year": [
+    283.0,
+    511.0,
+    967.0
+   ],
+   "launches_a_year": [
+    4080.0,
+    7350.0,
+    13900.0
+   ],
+   "import_cost_usd_b_a_year": [
+    543.0,
+    1150.0,
+    2460.0
+   ],
+   "factories_share_of_imports": [
+    0.101,
+    0.202,
+    0.37
+   ]
+  },
+  "B load on board": {
+   "collectors": [
+    26700.0,
+    26700.0,
+    26700.0
+   ],
+   "collectors_worn_a_year": [
+    695.0,
+    988.0,
+    1470.0
+   ],
+   "factories": [
+    50.2,
+    92.4,
+    191.0
+   ],
+   "factories_without_own_upkeep": [
+    37.1,
+    64.7,
+    111.0
+   ],
+   "import_t_per_collector": [
+    2.0,
+    3.17,
+    5.07
+   ],
+   "imports_kt_a_year": [
+    3.35,
+    5.86,
+    10.6
+   ],
+   "launches_a_year": [
+    48.3,
+    84.4,
+    153.0
+   ],
+   "import_cost_usd_b_a_year": [
+    6.41,
+    13.1,
+    27.5
+   ],
+   "factories_share_of_imports": [
+    0.248,
+    0.433,
+    0.649
+   ]
+  },
+  "A, collector as designed now": {
+   "collectors": [
+    534000.0,
+    744000.0,
+    1040000.0
+   ],
+   "collectors_worn_a_year": [
+    17100.0,
+    27700.0,
+    45900.0
+   ],
+   "factories": [
+    1930.0,
+    3830.0,
+    8660.0
+   ],
+   "factories_without_own_upkeep": [
+    1420.0,
+    2670.0,
+    5080.0
+   ],
+   "import_t_per_collector": [
+    15.6,
+    21.5,
+    30.0
+   ],
+   "imports_kt_a_year": [
+    403.0,
+    718.0,
+    1320.0
+   ],
+   "launches_a_year": [
+    5800.0,
+    10300.0,
+    19000.0
+   ],
+   "import_cost_usd_b_a_year": [
+    774.0,
+    1600.0,
+    3370.0
+   ],
+   "factories_share_of_imports": [
+    0.0708,
+    0.142,
+    0.272
+   ]
+  },
+  "B, collector as designed now": {
+   "collectors": [
+    26700.0,
+    26700.0,
+    26700.0
+   ],
+   "collectors_worn_a_year": [
+    695.0,
+    988.0,
+    1470.0
+   ],
+   "factories": [
+    50.2,
+    92.4,
+    191.0
+   ],
+   "factories_without_own_upkeep": [
+    37.1,
+    64.7,
+    111.0
+   ],
+   "import_t_per_collector": [
+    5.51,
+    8.33,
+    13.2
+   ],
+   "imports_kt_a_year": [
+    6.61,
+    11.2,
+    19.6
+   ],
+   "launches_a_year": [
+    95.2,
+    162.0,
+    282.0
+   ],
+   "import_cost_usd_b_a_year": [
+    12.6,
+    25.1,
+    50.2
+   ],
+   "factories_share_of_imports": [
+    0.111,
+    0.223,
+    0.404
+   ]
+  }
+ },
+ "import_cost_usd_per_mwh": {
+  "A": [
+   62.0,
+   131.0,
+   281.0
+  ],
+  "B": [
+   0.731,
+   1.49,
+   3.14
+  ],
+  "A, link 20%": [
+   10.4,
+   20.5,
+   40.8
+  ],
+  "A, draws in which factories hold themselves": [
+   61.8,
+   130.0,
+   277.0
+  ]
+ },
+ "everything_for_the_copy_route": {
+  "wear": {
+   "collectors": [
+    534000.0,
+    744000.0,
+    1040000.0
+   ],
+   "collectors_worn_a_year": [
+    17100.0,
+    27700.0,
+    45900.0
+   ],
+   "factories": [
+    905.0,
+    1600.0,
+    2960.0
+   ],
+   "factories_without_own_upkeep": [
+    847.0,
+    1490.0,
+    2750.0
+   ],
+   "import_t_per_collector": [
+    9.85,
+    14.1,
+    20.9
+   ],
+   "imports_kt_a_year": [
+    222.0,
+    403.0,
+    762.0
+   ],
+   "launches_a_year": [
+    3200.0,
+    5800.0,
+    11000.0
+   ],
+   "import_cost_usd_b_a_year": [
+    427.0,
+    905.0,
+    1920.0
+   ],
+   "factories_share_of_imports": [
+    0.0152,
+    0.0261,
+    0.0459
+   ]
+  },
+  "old_bet_2560": {
+   "launches_a_year_at_peak": [
+    5730.0,
+    9320.0,
+    15100.0
+   ],
+   "full_fleet_year": [
+    5.2,
+    5.8,
+    6.8
+   ],
+   "100GW": {
+    "year": [
+     9.5,
+     10.5,
+     12.2
+    ],
+    "never": 0.0,
+    "last_limit": {
+     "collectors": 0.03,
+     "stations": 0.0,
+     "relays": 0.97
+    },
+    "imported_kt_when_reached": [
+     1830.0,
+     3350.0,
+     5970.0
+    ],
+    "import_cost_usd_b": [
+     3630.0,
+     7320.0,
+     15300.0
+    ]
+   },
+   "1000GW": {
+    "year": [
+     25.5,
+     37.8,
+     null
+    ],
+    "never": 0.168,
+    "last_limit": {
+     "collectors": 0.6,
+     "stations": 0.17,
+     "relays": 0.23
+    },
+    "imported_kt_when_reached": [
+     12000.0,
+     20400.0,
+     37600.0
+    ],
+    "import_cost_usd_b": [
+     22700.0,
+     45400.0,
+     96700.0
+    ]
+   }
+  },
+  "usd_per_mwh": [
+   48.7,
+   103.0,
+   220.0
+  ]
+ },
+ "film_km2_a_year": {
+  "A sends power away, hold 1 TW": [
+   857.0,
+   1380.0,
+   2300.0
+  ],
+  "B load on board, hold 1 TW": [
+   34.7,
+   49.4,
+   73.3
+  ],
+  "Phase 1, 900 collectors in 9.5 years": 4.736842105263158,
+  "one ground site of 5 GW a year": 25.500741
+ },
+ "launch_cap_A": {
+  "300 launches a year": {
+   "320": {
+    "launches_a_year_at_peak": [
+     319.0,
+     346.0,
+     383.0
+    ],
+    "full_fleet_year": [
+     7.0,
+     15.5,
+     67.2
+    ],
+    "100GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.983,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      1270.0,
+      1910.0,
+      2840.0
+     ],
+     "import_cost_usd_b": [
+      2450.0,
+      3880.0,
+      7210.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   },
+   "640": {
+    "launches_a_year_at_peak": [
+     344.0,
+     394.0,
+     466.0
+    ],
+    "full_fleet_year": [
+     10.2,
+     19.5,
+     78.8
+    ],
+    "100GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.997,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      1530.0,
+      2220.0,
+      2780.0
+     ],
+     "import_cost_usd_b": [
+      3070.0,
+      4900.0,
+      8190.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   },
+   "1280": {
+    "launches_a_year_at_peak": [
+     386.0,
+     472.0,
+     589.0
+    ],
+    "full_fleet_year": [
+     19.2,
+     64.2,
+     null
+    ],
+    "100GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   },
+   "2560": {
+    "launches_a_year_at_peak": [
+     411.0,
+     504.0,
+     632.0
+    ],
+    "full_fleet_year": [
+     null,
+     null,
+     null
+    ],
+    "100GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   }
+  },
+  "1000 launches a year": {
+   "320": {
+    "launches_a_year_at_peak": [
+     349.0,
+     615.0,
+     1020.0
+    ],
+    "full_fleet_year": [
+     6.5,
+     15.5,
+     67.2
+    ],
+    "100GW": {
+     "year": [
+      42.8,
+      null,
+      null
+     ],
+     "never": 0.661,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      1220.0,
+      2120.0,
+      4120.0
+     ],
+     "import_cost_usd_b": [
+      2300.0,
+      4740.0,
+      10500.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   },
+   "640": {
+    "launches_a_year_at_peak": [
+     688.0,
+     1070.0,
+     1150.0
+    ],
+    "full_fleet_year": [
+     7.8,
+     18.0,
+     78.5
+    ],
+    "100GW": {
+     "year": [
+      30.2,
+      67.8,
+      null
+     ],
+     "never": 0.345,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      1260.0,
+      2200.0,
+      4370.0
+     ],
+     "import_cost_usd_b": [
+      2400.0,
+      4880.0,
+      10800.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   },
+   "1280": {
+    "launches_a_year_at_peak": [
+     1080.0,
+     1190.0,
+     1330.0
+    ],
+    "full_fleet_year": [
+     9.5,
+     20.8,
+     89.8
+    ],
+    "100GW": {
+     "year": [
+      35.0,
+      88.0,
+      null
+     ],
+     "never": 0.407,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      1570.0,
+      2790.0,
+      5560.0
+     ],
+     "import_cost_usd_b": [
+      3010.0,
+      6300.0,
+      14000.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   },
+   "2560": {
+    "launches_a_year_at_peak": [
+     1170.0,
+     1370.0,
+     1660.0
+    ],
+    "full_fleet_year": [
+     14.0,
+     26.8,
+     118.8
+    ],
+    "100GW": {
+     "year": [
+      59.2,
+      null,
+      null
+     ],
+     "never": 0.742,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      2230.0,
+      4350.0,
+      8590.0
+     ],
+     "import_cost_usd_b": [
+      4310.0,
+      9530.0,
+      21300.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   }
+  },
+  "3000 launches a year": {
+   "320": {
+    "launches_a_year_at_peak": [
+     349.0,
+     615.0,
+     1020.0
+    ],
+    "full_fleet_year": [
+     6.5,
+     15.5,
+     67.2
+    ],
+    "100GW": {
+     "year": [
+      40.2,
+      null,
+      null
+     ],
+     "never": 0.648,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      1230.0,
+      2130.0,
+      4100.0
+     ],
+     "import_cost_usd_b": [
+      2290.0,
+      4770.0,
+      10400.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   },
+   "640": {
+    "launches_a_year_at_peak": [
+     688.0,
+     1230.0,
+     2030.0
+    ],
+    "full_fleet_year": [
+     7.8,
+     18.0,
+     78.5
+    ],
+    "100GW": {
+     "year": [
+      22.0,
+      46.5,
+      null
+     ],
+     "never": 0.222,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      1210.0,
+      2060.0,
+      3940.0
+     ],
+     "import_cost_usd_b": [
+      2290.0,
+      4600.0,
+      9970.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   },
+   "1280": {
+    "launches_a_year_at_peak": [
+     1350.0,
+     2450.0,
+     3220.0
+    ],
+    "full_fleet_year": [
+     8.8,
+     20.5,
+     89.8
+    ],
+    "100GW": {
+     "year": [
+      16.8,
+      31.5,
+      118.5
+     ],
+     "never": 0.083,
+     "last_limit": {
+      "collectors": 0.99,
+      "stations": 0.0,
+      "relays": 0.01
+     },
+     "imported_kt_when_reached": [
+      1270.0,
+      2020.0,
+      3550.0
+     ],
+     "import_cost_usd_b": [
+      2350.0,
+      4540.0,
+      9250.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.994,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      11800.0,
+      19500.0,
+      28000.0
+     ],
+     "import_cost_usd_b": [
+      26200.0,
+      44100.0,
+      79500.0
+     ]
+    }
+   },
+   "2560": {
+    "launches_a_year_at_peak": [
+     2650.0,
+     3350.0,
+     3650.0
+    ],
+    "full_fleet_year": [
+     10.0,
+     23.2,
+     101.0
+    ],
+    "100GW": {
+     "year": [
+      17.2,
+      31.8,
+      110.5
+     ],
+     "never": 0.073,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      1580.0,
+      2500.0,
+      4270.0
+     ],
+     "import_cost_usd_b": [
+      2890.0,
+      5610.0,
+      11100.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.981,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      12100.0,
+      17700.0,
+      28100.0
+     ],
+     "import_cost_usd_b": [
+      24600.0,
+      38800.0,
+      68200.0
+     ]
+    }
+   }
+  }
+ },
+ "fleets": {
+  "A sends power away": {
+   "640": {
+    "launches_a_year_at_peak": [
+     688.0,
+     1230.0,
+     2030.0
+    ],
+    "full_fleet_year": [
+     7.8,
+     18.0,
+     78.5
+    ],
+    "100GW": {
+     "year": [
+      22.0,
+      46.5,
+      null
+     ],
+     "never": 0.222,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      1210.0,
+      2060.0,
+      3930.0
+     ],
+     "import_cost_usd_b": [
+      2290.0,
+      4600.0,
+      9970.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": null,
+     "import_cost_usd_b": null
+    }
+   },
+   "1280": {
+    "launches_a_year_at_peak": [
+     1350.0,
+     2450.0,
+     4060.0
+    ],
+    "full_fleet_year": [
+     8.8,
+     20.5,
+     89.8
+    ],
+    "100GW": {
+     "year": [
+      15.8,
+      31.0,
+      118.2
+     ],
+     "never": 0.083,
+     "last_limit": {
+      "collectors": 0.99,
+      "stations": 0.0,
+      "relays": 0.01
+     },
+     "imported_kt_when_reached": [
+      1270.0,
+      2000.0,
+      3440.0
+     ],
+     "import_cost_usd_b": [
+      2330.0,
+      4480.0,
+      8930.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.983,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      12900.0,
+      19600.0,
+      35900.0
+     ],
+     "import_cost_usd_b": [
+      24100.0,
+      41900.0,
+      88600.0
+     ]
+    }
+   },
+   "2560": {
+    "launches_a_year_at_peak": [
+     2650.0,
+     4900.0,
+     8130.0
+    ],
+    "full_fleet_year": [
+     10.0,
+     23.2,
+     101.0
+    ],
+    "100GW": {
+     "year": [
+      13.5,
+      27.5,
+      108.2
+     ],
+     "never": 0.072,
+     "last_limit": {
+      "collectors": 0.97,
+      "stations": 0.0,
+      "relays": 0.03
+     },
+     "imported_kt_when_reached": [
+      1500.0,
+      2260.0,
+      3510.0
+     ],
+     "import_cost_usd_b": [
+      2720.0,
+      5030.0,
+      9430.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      63.5,
+      null,
+      null
+     ],
+     "never": 0.783,
+     "last_limit": {
+      "collectors": 0.99,
+      "stations": 0.01,
+      "relays": 0.01
+     },
+     "imported_kt_when_reached": [
+      12700.0,
+      22000.0,
+      39900.0
+     ],
+     "import_cost_usd_b": [
+      23700.0,
+      49000.0,
+      101000.0
+     ]
+    }
+   },
+   "5120": {
+    "launches_a_year_at_peak": [
+     5140.0,
+     9800.0,
+     16300.0
+    ],
+    "full_fleet_year": [
+     11.0,
+     25.8,
+     112.2
+    ],
+    "100GW": {
+     "year": [
+      13.0,
+      27.5,
+      114.2
+     ],
+     "never": 0.077,
+     "last_limit": {
+      "collectors": 0.95,
+      "stations": 0.0,
+      "relays": 0.05
+     },
+     "imported_kt_when_reached": [
+      2010.0,
+      2940.0,
+      4470.0
+     ],
+     "import_cost_usd_b": [
+      3660.0,
+      6560.0,
+      12100.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      33.5,
+      71.8,
+      null
+     ],
+     "never": 0.341,
+     "last_limit": {
+      "collectors": 0.9,
+      "stations": 0.05,
+      "relays": 0.06
+     },
+     "imported_kt_when_reached": [
+      13100.0,
+      22600.0,
+      42100.0
+     ],
+     "import_cost_usd_b": [
+      24500.0,
+      50600.0,
+      107000.0
+     ]
+    }
+   },
+   "10240": {
+    "launches_a_year_at_peak": [
+     9940.0,
+     19600.0,
+     32400.0
+    ],
+    "full_fleet_year": [
+     12.2,
+     28.2,
+     123.5
+    ],
+    "100GW": {
+     "year": [
+      13.0,
+      29.2,
+      120.2
+     ],
+     "never": 0.078,
+     "last_limit": {
+      "collectors": 0.95,
+      "stations": 0.0,
+      "relays": 0.05
+     },
+     "imported_kt_when_reached": [
+      2940.0,
+      4270.0,
+      6410.0
+     ],
+     "import_cost_usd_b": [
+      5310.0,
+      9540.0,
+      17400.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      27.5,
+      44.8,
+      null
+     ],
+     "never": 0.13,
+     "last_limit": {
+      "collectors": 0.72,
+      "stations": 0.12,
+      "relays": 0.16
+     },
+     "imported_kt_when_reached": [
+      14100.0,
+      23700.0,
+      45500.0
+     ],
+     "import_cost_usd_b": [
+      26500.0,
+      53100.0,
+      118000.0
+     ]
+    }
+   },
+   "20480": {
+    "launches_a_year_at_peak": [
+     18500.0,
+     39200.0,
+     64800.0
+    ],
+    "full_fleet_year": [
+     13.2,
+     31.0,
+     134.8
+    ],
+    "100GW": {
+     "year": [
+      13.8,
+      31.0,
+      121.2
+     ],
+     "never": 0.079,
+     "last_limit": {
+      "collectors": 0.95,
+      "stations": 0.0,
+      "relays": 0.05
+     },
+     "imported_kt_when_reached": [
+      4200.0,
+      6470.0,
+      9370.0
+     ],
+     "import_cost_usd_b": [
+      7660.0,
+      14200.0,
+      25900.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      26.0,
+      40.8,
+      144.5
+     ],
+     "never": 0.097,
+     "last_limit": {
+      "collectors": 0.63,
+      "stations": 0.16,
+      "relays": 0.21
+     },
+     "imported_kt_when_reached": [
+      16500.0,
+      28100.0,
+      72500.0
+     ],
+     "import_cost_usd_b": [
+      31100.0,
+      65000.0,
+      174000.0
+     ]
+    }
+   }
+  },
+  "B load on board": {
+   "40": {
+    "launches_a_year_at_peak": [
+     24.8,
+     43.7,
+     71.6
+    ],
+    "full_fleet_year": [
+     3.2,
+     7.5,
+     33.5
+    ],
+    "100GW": {
+     "year": [
+      8.2,
+      14.5,
+      45.8
+     ],
+     "never": 0.044,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      18.1,
+      26.7,
+      43.6
+     ],
+     "import_cost_usd_b": [
+      32.8,
+      60.2,
+      116.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.967,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      191.0,
+      272.0,
+      477.0
+     ],
+     "import_cost_usd_b": [
+      315.0,
+      620.0,
+      1210.0
+     ]
+    }
+   },
+   "80": {
+    "launches_a_year_at_peak": [
+     49.0,
+     87.2,
+     143.0
+    ],
+    "full_fleet_year": [
+     4.2,
+     10.2,
+     44.8
+    ],
+    "100GW": {
+     "year": [
+      6.8,
+      13.2,
+      48.5
+     ],
+     "never": 0.045,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      24.1,
+      35.6,
+      57.9
+     ],
+     "import_cost_usd_b": [
+      44.1,
+      79.8,
+      154.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      39.2,
+      null,
+      null
+     ],
+     "never": 0.631,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      166.0,
+      272.0,
+      488.0
+     ],
+     "import_cost_usd_b": [
+      315.0,
+      612.0,
+      1260.0
+     ]
+    }
+   },
+   "160": {
+    "launches_a_year_at_peak": [
+     97.8,
+     175.0,
+     286.0
+    ],
+    "full_fleet_year": [
+     5.5,
+     12.8,
+     56.0
+    ],
+    "100GW": {
+     "year": [
+      6.8,
+      14.0,
+      55.2
+     ],
+     "never": 0.047,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      36.6,
+      55.1,
+      90.9
+     ],
+     "import_cost_usd_b": [
+      67.3,
+      124.0,
+      239.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      19.5,
+      37.8,
+      null
+     ],
+     "never": 0.171,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      164.0,
+      257.0,
+      455.0
+     ],
+     "import_cost_usd_b": [
+      305.0,
+      573.0,
+      1190.0
+     ]
+    }
+   },
+   "320": {
+    "launches_a_year_at_peak": [
+     193.0,
+     348.0,
+     574.0
+    ],
+    "full_fleet_year": [
+     6.5,
+     15.5,
+     67.2
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      58.2
+     ],
+     "never": 0.047,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      59.2,
+      91.4,
+      138.0
+     ],
+     "import_cost_usd_b": [
+      110.0,
+      203.0,
+      374.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      13.2,
+      24.8,
+      86.2
+     ],
+     "never": 0.063,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      177.0,
+      263.0,
+      431.0
+     ],
+     "import_cost_usd_b": [
+      324.0,
+      590.0,
+      1130.0
+     ]
+    }
+   },
+   "640": {
+    "launches_a_year_at_peak": [
+     381.0,
+     698.0,
+     1150.0
+    ],
+    "full_fleet_year": [
+     7.8,
+     18.0,
+     78.5
+    ],
+    "100GW": {
+     "year": [
+      8.0,
+      17.5,
+      58.5
+     ],
+     "never": 0.047,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      84.0,
+      142.0,
+      210.0
+     ],
+     "import_cost_usd_b": [
+      160.0,
+      309.0,
+      564.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      11.0,
+      21.8,
+      84.0
+     ],
+     "never": 0.059,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      224.0,
+      328.0,
+      519.0
+     ],
+     "import_cost_usd_b": [
+      407.0,
+      732.0,
+      1390.0
+     ]
+    }
+   },
+   "1280": {
+    "launches_a_year_at_peak": [
+     747.0,
+     1400.0,
+     2300.0
+    ],
+    "full_fleet_year": [
+     8.8,
+     20.5,
+     89.8
+    ],
+    "100GW": {
+     "year": [
+      8.8,
+      18.0,
+      58.5
+     ],
+     "never": 0.047,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      91.4,
+      183.0,
+      321.0
+     ],
+     "import_cost_usd_b": [
+      179.0,
+      406.0,
+      824.0
+     ]
+    },
+    "1000GW": {
+     "year": [
+      10.5,
+      22.2,
+      91.2
+     ],
+     "never": 0.062,
+     "last_limit": {
+      "collectors": 1.0,
+      "stations": 0.0,
+      "relays": 0.0
+     },
+     "imported_kt_when_reached": [
+      322.0,
+      481.0,
+      771.0
+     ],
+     "import_cost_usd_b": [
+      588.0,
+      1070.0,
+      2040.0
+     ]
+    }
+   }
+  }
+ },
+ "drivers_of_factories_for_wear": {
+  "life": -0.47,
+  "eff": -0.43,
+  "line": -0.38,
+  "r": -0.38,
+  "line_share": -0.25,
+  "uptime": -0.25,
+  "spares": 0.13,
+  "coat": 0.12
+ },
+ "drivers_of_copy_time": {
+  "r": -0.97,
+  "uptime": -0.2,
+  "closure": 0.03,
+  "line_share": 0.02,
+  "eff": -0.02,
+  "coat": 0.01,
+  "chip_mm2": -0.01,
+  "wafer_line": 0.01
+ },
+ "attacks": {
+  "base": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1940.0,
+     3790.0,
+     8280.0
+    ],
+    "100GW": {
+     "year": [
+      13.0,
+      27.5,
+      114.5
+     ],
+     "never": 0.079
+    },
+    "1000GW": {
+     "year": [
+      34.0,
+      71.8,
+      null
+     ],
+     "never": 0.343
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      58.2
+     ],
+     "never": 0.04
+    },
+    "1000GW": {
+     "year": [
+      13.2,
+      24.8,
+      89.2
+     ],
+     "never": 0.06
+    }
+   }
+  },
+  "machinery 0.3 kg per kg": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     6140.0,
+     19200.0,
+     2920000000000.0
+    ],
+    "100GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.996
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     151.0,
+     451.0,
+     72100000000.0
+    ],
+    "100GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.951
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.985
+    }
+   }
+  },
+  "machinery 1": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1890.0,
+     3540.0,
+     6940.0
+    ],
+    "100GW": {
+     "year": [
+      21.2,
+      26.2,
+      35.0
+     ],
+     "never": 0.0
+    },
+    "1000GW": {
+     "year": [
+      37.8,
+      58.5,
+      null
+     ],
+     "never": 0.251
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.2,
+     86.2,
+     156.0
+    ],
+    "100GW": {
+     "year": [
+      12.2,
+      15.0,
+      20.0
+     ],
+     "never": 0.0
+    },
+    "1000GW": {
+     "year": [
+      17.8,
+      23.2,
+      33.2
+     ],
+     "never": 0.004
+    }
+   }
+  },
+  "machinery 3": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1550.0,
+     2860.0,
+     5450.0
+    ],
+    "100GW": {
+     "year": [
+      9.5,
+      10.5,
+      12.2
+     ],
+     "never": 0.0
+    },
+    "1000GW": {
+     "year": [
+      25.0,
+      35.5,
+      null
+     ],
+     "never": 0.133
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     40.1,
+     69.8,
+     125.0
+    ],
+    "100GW": {
+     "year": [
+      3.8,
+      4.5,
+      5.2
+     ],
+     "never": 0.0
+    },
+    "1000GW": {
+     "year": [
+      7.8,
+      10.5,
+      15.5
+     ],
+     "never": 0.0
+    }
+   }
+  },
+  "30% of time on copies": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1940.0,
+     3790.0,
+     8280.0
+    ],
+    "100GW": {
+     "year": [
+      50.2,
+      null,
+      null
+     ],
+     "never": 0.708
+    },
+    "1000GW": {
+     "year": [
+      86.0,
+      null,
+      null
+     ],
+     "never": 0.804
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      17.5,
+      null,
+      null
+     ],
+     "never": 0.599
+    },
+    "1000GW": {
+     "year": [
+      37.5,
+      null,
+      null
+     ],
+     "never": 0.676
+    }
+   }
+  },
+  "modules work at once": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1940.0,
+     3790.0,
+     8280.0
+    ],
+    "100GW": {
+     "year": [
+      10.8,
+      18.2,
+      54.5
+     ],
+     "never": 0.022
+    },
+    "1000GW": {
+     "year": [
+      30.2,
+      58.8,
+      null
+     ],
+     "never": 0.319
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      5.0,
+      10.2,
+      29.8
+     ],
+     "never": 0.009
+    },
+    "1000GW": {
+     "year": [
+      11.0,
+      19.2,
+      49.8
+     ],
+     "never": 0.03
+    }
+   }
+  },
+  "film line as light as cells need (2,500 m2 per t)": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1120.0,
+     2140.0,
+     4460.0
+    ],
+    "100GW": {
+     "year": [
+      12.2,
+      26.5,
+      110.0
+     ],
+     "never": 0.073
+    },
+    "1000GW": {
+     "year": [
+      27.0,
+      44.5,
+      null
+     ],
+     "never": 0.129
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     27.4,
+     45.7,
+     84.0
+    ],
+    "100GW": {
+     "year": [
+      6.8,
+      14.8,
+      47.0
+     ],
+     "never": 0.035
+    },
+    "1000GW": {
+     "year": [
+      9.8,
+      19.0,
+      72.2
+     ],
+     "never": 0.048
+    }
+   }
+  },
+  "film line 700 m2 per t": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     3470.0,
+     6250.0,
+     12600.0
+    ],
+    "100GW": {
+     "year": [
+      14.0,
+      29.0,
+      116.8
+     ],
+     "never": 0.082
+    },
+    "1000GW": {
+     "year": [
+      55.0,
+      null,
+      null
+     ],
+     "never": 0.693
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     97.9,
+     163.0,
+     300.0
+    ],
+    "100GW": {
+     "year": [
+      7.8,
+      16.5,
+      67.5
+     ],
+     "never": 0.044
+    },
+    "1000GW": {
+     "year": [
+      19.8,
+      35.0,
+      null
+     ],
+     "never": 0.108
+    }
+   }
+  },
+  "laser sheet three times the work": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     3060.0,
+     6280.0,
+     13800.0
+    ],
+    "100GW": {
+     "year": [
+      14.0,
+      29.2,
+      118.2
+     ],
+     "never": 0.081
+    },
+    "1000GW": {
+     "year": [
+      48.2,
+      null,
+      null
+     ],
+     "never": 0.663
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      58.2
+     ],
+     "never": 0.04
+    },
+    "1000GW": {
+     "year": [
+      13.2,
+      24.8,
+      89.2
+     ],
+     "never": 0.06
+    }
+   }
+  },
+  "link 20%": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     320.0,
+     596.0,
+     1240.0
+    ],
+    "100GW": {
+     "year": [
+      11.8,
+      25.0,
+      90.5
+     ],
+     "never": 0.06
+    },
+    "1000GW": {
+     "year": [
+      24.2,
+      35.8,
+      117.0
+     ],
+     "never": 0.08
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      58.2
+     ],
+     "never": 0.04
+    },
+    "1000GW": {
+     "year": [
+      13.2,
+      24.8,
+      89.2
+     ],
+     "never": 0.06
+    }
+   }
+  },
+  "factories fail 1% a year": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1780.0,
+     3410.0,
+     6850.0
+    ],
+    "100GW": {
+     "year": [
+      12.2,
+      24.0,
+      66.0
+     ],
+     "never": 0.018
+    },
+    "1000GW": {
+     "year": [
+      32.0,
+      58.8,
+      null
+     ],
+     "never": 0.253
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     45.8,
+     82.8,
+     158.0
+    ],
+    "100GW": {
+     "year": [
+      6.8,
+      13.8,
+      36.2
+     ],
+     "never": 0.005
+    },
+    "1000GW": {
+     "year": [
+      12.5,
+      21.8,
+      51.2
+     ],
+     "never": 0.014
+    }
+   }
+  },
+  "collectors live half as long": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     3870.0,
+     7570.0,
+     16600.0
+    ],
+    "100GW": {
+     "year": [
+      13.0,
+      27.8,
+      116.2
+     ],
+     "never": 0.08
+    },
+    "1000GW": {
+     "year": [
+      44.5,
+      null,
+      null
+     ],
+     "never": 0.777
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     98.9,
+     183.0,
+     375.0
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      16.0,
+      63.0
+     ],
+     "never": 0.044
+    },
+    "1000GW": {
+     "year": [
+      14.2,
+      28.8,
+      null
+     ],
+     "never": 0.174
+    }
+   }
+  },
+  "collectors live twice as long": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     968.0,
+     1890.0,
+     4140.0
+    ],
+    "100GW": {
+     "year": [
+      13.0,
+      27.5,
+      113.8
+     ],
+     "never": 0.077
+    },
+    "1000GW": {
+     "year": [
+      31.2,
+      54.0,
+      null
+     ],
+     "never": 0.137
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     24.7,
+     45.8,
+     93.7
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      55.5
+     ],
+     "never": 0.037
+    },
+    "1000GW": {
+     "year": [
+      12.8,
+      23.8,
+      79.2
+     ],
+     "never": 0.051
+    }
+   }
+  },
+  "1,000 launches a year": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1940.0,
+     3790.0,
+     8280.0
+    ],
+    "100GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.981
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      58.2
+     ],
+     "never": 0.04
+    },
+    "1000GW": {
+     "year": [
+      13.2,
+      24.8,
+      89.2
+     ],
+     "never": 0.06
+    }
+   }
+  },
+  "3,000 launches a year": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1940.0,
+     3790.0,
+     8280.0
+    ],
+    "100GW": {
+     "year": [
+      22.2,
+      39.0,
+      145.8
+     ],
+     "never": 0.097
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.996
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      58.2
+     ],
+     "never": 0.04
+    },
+    "1000GW": {
+     "year": [
+      13.2,
+      24.8,
+      89.2
+     ],
+     "never": 0.06
+    }
+   }
+  },
+  "10,000 launches a year": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1940.0,
+     3790.0,
+     8280.0
+    ],
+    "100GW": {
+     "year": [
+      13.2,
+      27.8,
+      114.8
+     ],
+     "never": 0.079
+    },
+    "1000GW": {
+     "year": [
+      39.2,
+      91.0,
+      null
+     ],
+     "never": 0.406
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      58.2
+     ],
+     "never": 0.04
+    },
+    "1000GW": {
+     "year": [
+      13.2,
+      24.8,
+      89.2
+     ],
+     "never": 0.06
+    }
+   }
+  },
+  "1,000 launches, collector as designed now": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1940.0,
+     3790.0,
+     8280.0
+    ],
+    "100GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 0.998
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      58.2
+     ],
+     "never": 0.04
+    },
+    "1000GW": {
+     "year": [
+      13.5,
+      24.8,
+      89.2
+     ],
+     "never": 0.06
+    }
+   }
+  },
+  "100 launches a year": {
+   "A sends power away, 5120": {
+    "factories_for_wear_at_1TW": [
+     1940.0,
+     3790.0,
+     8280.0
+    ],
+    "100GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0
+    },
+    "1000GW": {
+     "year": [
+      null,
+      null,
+      null
+     ],
+     "never": 1.0
+    }
+   },
+   "B load on board, 320": {
+    "factories_for_wear_at_1TW": [
+     49.5,
+     91.5,
+     187.0
+    ],
+    "100GW": {
+     "year": [
+      15.8,
+      30.5,
+      null
+     ],
+     "never": 0.184
+    },
+    "1000GW": {
+     "year": [
+      56.0,
+      null,
+      null
+     ],
+     "never": 0.765
+    }
+   }
+  }
+ },
+ "closure": {
+  "100 launches a year": {
+   "collector, A sends power away, hold 1 TW": [
+    0.986,
+    0.992,
+    0.996
+   ],
+   "GW held as redesigned (55 or 73% local), A sends power away": [
+    9.34,
+    17.7,
+    32.4
+   ],
+   "collector, B load on board, hold 1 TW": [
+    0.0,
+    0.406,
+    0.662
+   ],
+   "GW held as redesigned (55 or 73% local), B load on board": [
+    1220.0,
+    2200.0,
+    3940.0
+   ],
+   "factory, last doubling to 320": [
+    0.92,
+    0.959,
+    0.978
+   ],
+   "factory, last doubling to 1280": [
+    0.98,
+    0.99,
+    0.995
+   ],
+   "factory, last doubling to 5120": [
+    0.995,
+    0.997,
+    0.999
+   ]
+  },
+  "1000 launches a year": {
+   "collector, A sends power away, hold 1 TW": [
+    0.858,
+    0.921,
+    0.956
+   ],
+   "GW held as redesigned (55 or 73% local), A sends power away": [
+    93.4,
+    177.0,
+    324.0
+   ],
+   "collector, B load on board, hold 1 TW": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "GW held as redesigned (55 or 73% local), B load on board": [
+    12200.0,
+    22000.0,
+    39400.0
+   ],
+   "factory, last doubling to 320": [
+    0.197,
+    0.589,
+    0.781
+   ],
+   "factory, last doubling to 1280": [
+    0.799,
+    0.897,
+    0.945
+   ],
+   "factory, last doubling to 5120": [
+    0.95,
+    0.974,
+    0.986
+   ]
+  },
+  "3000 launches a year": {
+   "collector, A sends power away, hold 1 TW": [
+    0.575,
+    0.763,
+    0.869
+   ],
+   "GW held as redesigned (55 or 73% local), A sends power away": [
+    280.0,
+    531.0,
+    972.0
+   ],
+   "collector, B load on board, hold 1 TW": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "GW held as redesigned (55 or 73% local), B load on board": [
+    36500.0,
+    66100.0,
+    118000.0
+   ],
+   "factory, last doubling to 320": [
+    0.0,
+    0.0,
+    0.344
+   ],
+   "factory, last doubling to 1280": [
+    0.398,
+    0.691,
+    0.836
+   ],
+   "factory, last doubling to 5120": [
+    0.849,
+    0.923,
+    0.959
+   ]
+  },
+  "10000 launches a year": {
+   "collector, A sends power away, hold 1 TW": [
+    0.0,
+    0.209,
+    0.564
+   ],
+   "GW held as redesigned (55 or 73% local), A sends power away": [
+    934.0,
+    1770.0,
+    3240.0
+   ],
+   "collector, B load on board, hold 1 TW": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "GW held as redesigned (55 or 73% local), B load on board": [
+    122000.0,
+    220000.0,
+    394000.0
+   ],
+   "factory, last doubling to 320": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "factory, last doubling to 1280": [
+    0.0,
+    0.0,
+    0.454
+   ],
+   "factory, last doubling to 5120": [
+    0.498,
+    0.743,
+    0.863
+   ]
+  },
+  "load_on_board_kt_a_year_at_1TW": {
+   "1 kg per kW, renewed with the collector": [
+    26.0,
+    36.9,
+    54.8
+   ],
+   "5 kg per kW, renewed with the collector": [
+    130.0,
+    185.0,
+    274.0
+   ],
+   "20 kg per kW, renewed with the collector": [
+    519.0,
+    739.0,
+    1100.0
+   ]
+  }
+ },
+ "errors": {
+  "1% lost per copy": {
+   "uncorrected": {
+    "9": 0.91,
+    "25": 0.78,
+    "38": 0.68
+   },
+   "time_for_all_copies_over_perfect": {
+    "9": 1.04,
+    "25": 1.13,
+    "38": 1.21
+   },
+   "find_and_repair_to_hold_95pct": 0.16,
+   "to_hold_99pct": 0.5,
+   "same, when the gauges are copied too": 0.17,
+   "with 30% found: gauges from a master": {
+    "9": 0.98,
+    "25": 0.98,
+    "38": 0.98
+   },
+   "with 30% found: gauges copied": {
+    "9": 0.98,
+    "25": 0.98,
+    "38": 0.98
+   }
+  },
+  "2% lost per copy": {
+   "uncorrected": {
+    "9": 0.83,
+    "25": 0.6,
+    "38": 0.46
+   },
+   "time_for_all_copies_over_perfect": {
+    "9": 1.09,
+    "25": 1.29,
+    "38": 1.49
+   },
+   "find_and_repair_to_hold_95pct": 0.28,
+   "to_hold_99pct": 0.66,
+   "same, when the gauges are copied too": 0.29,
+   "with 30% found: gauges from a master": {
+    "9": 0.96,
+    "25": 0.96,
+    "38": 0.96
+   },
+   "with 30% found: gauges copied": {
+    "9": 0.95,
+    "25": 0.95,
+    "38": 0.95
+   }
+  },
+  "5% lost per copy": {
+   "uncorrected": {
+    "9": 0.63,
+    "25": 0.28,
+    "38": 0.14
+   },
+   "time_for_all_copies_over_perfect": {
+    "9": 1.24,
+    "25": 1.98,
+    "38": 3.01
+   },
+   "find_and_repair_to_hold_95pct": 0.49,
+   "to_hold_99pct": 0.83,
+   "same, when the gauges are copied too": 0.52,
+   "with 30% found: gauges from a master": {
+    "9": 0.9,
+    "25": 0.9,
+    "38": 0.9
+   },
+   "with 30% found: gauges copied": {
+    "9": 0.89,
+    "25": 0.88,
+    "38": 0.88
+   }
+  },
+  "hidden share of faults, 2% lost, 90% of the visible found": {
+   "5% hidden": {
+    "9": 0.99,
+    "25": 0.97,
+    "38": 0.96
+   },
+   "20% hidden": {
+    "9": 0.96,
+    "25": 0.9,
+    "38": 0.86
+   },
+   "50% hidden": {
+    "9": 0.91,
+    "25": 0.78,
+    "38": 0.68
+   }
+  },
+  "fleet with every copy as good as generation": {
+   "0% lost per copy, 10 generations": {
+    "100GW": {
+     "year": [
+      13.0,
+      27.5,
+      114.5
+     ],
+     "never": 0.079
+    },
+    "1000GW": {
+     "year": [
+      34.0,
+      71.8,
+      null
+     ],
+     "never": 0.343
+    }
+   },
+   "2% lost per copy, 10 generations": {
+    "100GW": {
+     "year": [
+      16.5,
+      38.2,
+      null
+     ],
+     "never": 0.151
+    },
+    "1000GW": {
+     "year": [
+      43.5,
+      null,
+      null
+     ],
+     "never": 0.548
+    }
+   },
+   "5% lost per copy, 10 generations": {
+    "100GW": {
+     "year": [
+      24.8,
+      72.8,
+      null
+     ],
+     "never": 0.328
+    },
+    "1000GW": {
+     "year": [
+      84.2,
+      null,
+      null
+     ],
+     "never": 0.828
+    }
+   }
+  }
+ },
+ "stability": {
+  "12,000 draws": {
+   "A sends power away, 5120": {
+    "100GW": {
+     "year": [
+      13.0,
+      27.5,
+      116.2
+     ],
+     "never": 0.077
+    },
+    "1000GW": {
+     "year": [
+      33.5,
+      73.8,
+      null
+     ],
+     "never": 0.356
+    }
+   },
+   "B load on board, 320": {
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      59.8
+     ],
+     "never": 0.043
+    },
+    "1000GW": {
+     "year": [
+      13.2,
+      24.8,
+      87.8
+     ],
+     "never": 0.063
+    }
+   },
+   "factories_for_wear": [
+    1940.0,
+    3870.0,
+    8470.0
+   ]
+  },
+  "seed 11": {
+   "A sends power away, 5120": {
+    "100GW": {
+     "year": [
+      13.0,
+      27.5,
+      111.0
+     ],
+     "never": 0.073
+    },
+    "1000GW": {
+     "year": [
+      33.8,
+      74.2,
+      null
+     ],
+     "never": 0.354
+    }
+   },
+   "B load on board, 320": {
+    "100GW": {
+     "year": [
+      7.2,
+      15.8,
+      57.0
+     ],
+     "never": 0.041
+    },
+    "1000GW": {
+     "year": [
+      13.5,
+      24.8,
+      84.2
+     ],
+     "never": 0.059
+    }
+   },
+   "factories_for_wear": [
+    1950.0,
+    3880.0,
+    8170.0
+   ]
+  },
+  "half the step": {
+   "A sends power away, 5120": {
+    "100GW": {
+     "year": [
+      12.6,
+      27.2,
+      114.1
+     ],
+     "never": 0.079
+    },
+    "1000GW": {
+     "year": [
+      33.6,
+      71.4,
+      null
+     ],
+     "never": 0.343
+    }
+   },
+   "B load on board, 320": {
+    "100GW": {
+     "year": [
+      7.0,
+      15.6,
+      58.1
+     ],
+     "never": 0.04
+    },
+    "1000GW": {
+     "year": [
+      13.1,
+      24.6,
+      89.2
+     ],
+     "never": 0.06
+    }
+   },
+   "factories_for_wear": [
+    1940.0,
+    3790.0,
+    8280.0
+   ]
+  }
+ },
+ "inputs": {
+  "line": {
+   "low": 700.0,
+   "mode": 1100.0,
+   "high": 2500.0,
+   "source": "m2 of finished cell per t of machines a year. Mode: whole silicon site, IEA PVPS T12-33:2026, site of 5 GW a year; low: with the steel of its buildings; high: cell, panel and half the facilities, as if film needs no ingot or wafer"
+  },
+  "line_share": {
+   "low": 0.2,
+   "mode": 0.32,
+   "high": 0.45,
+   "source": "share of factory mass that is process machinery and robots: 760 of 2,400 t (Claude, bom-2-3); ends assumed"
+  },
+  "ground_up": {
+   "low": 0.75,
+   "mode": 0.85,
+   "high": 0.92,
+   "source": "uptime behind the ground figures, assumed"
+  },
+  "r": {
+   "low": 0.3,
+   "mode": 1.0,
+   "high": 3.0,
+   "source": "kg of machinery per kg of factory a year, running all the time. Design studies 0.4-2.2, consensus 1.5-6 for metal; no machine has shown any of it; assumed"
+  },
+  "coat": {
+   "low": 0.5,
+   "mode": 1.0,
+   "high": 3.0,
+   "source": "passes over the tile area, each as heavy as the whole cell route, assumed"
+  },
+  "chip_mm2": {
+   "low": 0.5,
+   "mode": 2.1,
+   "high": 10.0,
+   "source": "mm2 of laser wafer per tile. 2.1: one chip of 30 W, 4.2 mm long, about 0.5 mm wide (Coherent SES30; width of chip assumed)"
+  },
+  "chip_yield": {
+   "low": 0.3,
+   "mode": 0.5,
+   "high": 0.8,
+   "source": "assumed"
+  },
+  "wafer_line": {
+   "low": 1.0,
+   "mode": 3.0,
+   "high": 8.0,
+   "source": "m2 of laser wafer per t of machines a year: 36,000 six-inch wafers a month at WIN Semiconductors in 2019 (Taipei Times), over an assumed 1,000-8,000 t of tools"
+  },
+  "parts": {
+   "low": 3.0,
+   "mode": 10.0,
+   "high": 40.0,
+   "source": "parts placed per tile, assumed"
+  },
+  "place": {
+   "low": 15000000.0,
+   "mode": 50000000.0,
+   "high": 100000000.0,
+   "source": "parts per t of placing machine a year: 60,000 an hour from 3.5 t (Siemens HS60, theoretical), a third to all of it real; assumed"
+  },
+  "closure": {
+   "low": 0.9,
+   "mode": 0.94,
+   "high": 0.98,
+   "source": "share of a factory's mass made in space: consensus 90-94%, Claude 4.6 98%"
+  },
+  "fac_life": {
+   "low": 15.0,
+   "mode": 20.0,
+   "high": 25.0,
+   "source": "yr: 25 in the consensus, 20 in Claude 4.6; low end assumed"
+  },
+  "spares": {
+   "low": 0.03,
+   "mode": 0.06,
+   "high": 0.15,
+   "source": "share of factory mass a year, as in material_demand_model"
+  },
+  "mw": {
+   "low": 20.0,
+   "mode": 35.0,
+   "high": 50.0,
+   "source": "MW a factory uses, consensus 20-50"
+  }
+ }
+}
