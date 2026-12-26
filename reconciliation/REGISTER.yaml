@@ -56,8 +56,8 @@ actions:
     waits_on: panel
     items: [bom-2-4, bom-2-5, bom-2-1, bom-2-2, bom-2-3]
     next: 'On the Databricks machine: node scripts/run-reassessment.js --phase=phase-2 --panel=latest, then --synthesize'
-    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83]
-    updated: '2026-12-25'
+    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83, P2-F14, P2-F15, CI-94, CI-96, CI-97, CI-99]
+    updated: '2026-12-26'
   - id: A-006
     title: 'Phase 3a and 3b re-assessed: thrust, power balance, unit counts, costs and sizes agree'
     sources: [CI-01, CI-02, CI-03, CI-04, CI-05, CI-06, CI-07, CI-09, CI-11, CI-13, CI-14, CI-23, CI-24, CI-25, CI-52, CI-54, CI-55, CI-56, CI-57, CI-58, CI-60]
@@ -141,11 +141,11 @@ actions:
     title: 'Factory number includes the emitter sheet, imported parts and factory life'
     sources: [P2-F03, CI-39, CI-49, CI-85]
     route: simulation
-    state: todo
     rq: [rq-2-34, rq-1-44, rq-0-45]
     items: [bom-2-3]
-    next: 'Add stiff laser tiles to swarm_buildup_model.py: about 3.9 million per sheet, link 3.2% after film heat. Wear alone then takes 1,700 (950-2,900) factories at 0.81 AU'
-    updated: '2026-12-25'
+    state: done
+    evidence: [publications/data/factory-fleet/SUMMARY.md]
+    updated: '2026-12-26'
 
   # ── Others ──
   - id: A-016
@@ -388,47 +388,180 @@ actions:
     next: 'The owner reads the table in rq-0-69 and keeps month 180, moves it, or sets a launch-by date'
     updated: '2026-12-24'
   - id: A-045
-    title: 'The swarm is one flat ring in plan, film and explorer, or crossing orbits are shown to be safe'
+    title: 'The shape of the swarm is settled: one flat ring, a rope beyond 30 million units; crossing orbits are safe at 100,000'
     sources: [CI-78, CI-61]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-30, rq-1-19]
     items: [bom-2-1]
-    next: 'How many units fit in one ring and in a stack of rings that never cross; what a crossing costs in hits; then one picture for film and explorer'
-    updated: '2026-12-24'
+    evidence: [publications/data/ring-shape/SUMMARY.md]
+    updated: '2026-12-26'
 
   # ── From the third batch of studies, 2026-12-25 ──
   - id: A-046
     title: 'The tug fleet is sized on regular service, with waits for windows from a dense search'
     sources: [CI-89, CI-90]
     route: simulation
-    state: todo
+    state: doing
     rq: [rq-0-52, rq-0-89]
     items: [bom-0-4]
     next: 'Dense search of departures for the ten best metal targets over one full repeat period; then schedule tugs with water_trips.py, also with two targets in turn, and correct the thrust rule in phase0_chain_model.py'
-    updated: '2026-12-25'
+    updated: '2026-12-26'
   - id: A-047
     title: 'Conclusions that a bet leans on are written from all three proposals, and the script records ties'
     sources: [CI-86, CI-87]
     route: edit
-    state: todo
-    next: 'First run-discussion.js: vary the list order, record ties, pass every proposal. Then list which bets lean on the first 20 conclusions and rewrite those on the Databricks machine'
-    updated: '2026-12-25'
+    state: waiting
+    waits_on: external
+    evidence: [publications/data/paper03-recount/REWRITE-LIST.md]
+    next: 'Script repaired (dyson, branch content/fourth-batch). On the Databricks machine: rewrite rq-1-42, rq-0-14, rq-1-24, rq-0-18 and rq-0-11 first, with the command in the list'
+    updated: '2026-12-26'
   - id: A-048
     title: 'It is known whether arrays with their load on board, near Earth, are worth a phase'
     sources: [CI-83, CI-84]
     route: simulation
-    state: todo
     rq: [rq-1-11, rq-2-37]
     items: [bom-2-1]
-    next: 'Cost of a computing array per delivered W against a ground data centre with firm power, same dates and life; launch price as the main axis'
-    updated: '2026-12-25'
+    state: done
+    evidence: [publications/data/onboard-load/SUMMARY.md, publications/data/onboard-load/SOURCES.md]
+    updated: '2026-12-26'
   - id: A-049
     title: 'The share of collectors lost to causes that ignore distance from the Sun has a source'
     sources: [CI-91]
     route: literature
-    state: todo
     rq: [rq-2-2, rq-1-19]
     items: [bom-2-1]
-    next: 'Failure records of large constellations and solar arrays: electronics, mechanisms, dust, early failures; the orbit bet falls above about 80%'
-    updated: '2026-12-25'
+    state: done
+    evidence: [publications/data/loss-causes/SUMMARY.md, research/rq-2-2-loss-causes/analysis.md]
+    updated: '2026-12-26'
+
+  # ── From the fourth batch of studies, 2026-12-26 ──
+  - id: A-050
+    title: 'It is known what growing the swarm to a real share of the Sun takes'
+    sources: [CI-24, CI-25, CI-55, CI-56, CI-101]
+    route: simulation
+    rq: [rq-2-38, rq-1-49, rq-2-30]
+    items: [bom-2-1, bom-2-3]
+    state: done
+    evidence: [publications/data/one-percent/SUMMARY.md, publications/data/one-percent/pace.json, research/rq-2-38-doubling-time/CHECK.md]
+    updated: '2026-12-26'
+  - id: A-051
+    title: 'The reference collector has a version without the laser sheet'
+    sources: [CI-83, CI-100]
+    route: simulation
+    state: done
+    rq: [rq-2-38, rq-2-34]
+    items: [bom-2-1]
+    evidence: [publications/data/plain-collector/SUMMARY.md]
+    updated: '2026-12-26'
+  - id: A-052
+    title: 'The plan has one launch price per date, with a range, and every trigger uses it'
+    sources: [CI-98]
+    route: edit
+    state: done
+    evidence: [publications/data/plain-collector/SUMMARY.md, reconciliation/PLAN-2026-12.md]
+    updated: '2026-12-26'
+  - id: A-053
+    title: 'There is an Earth yardstick for how fast industry can copy itself (weights of real plants were not found, see A-056)'
+    sources: [P2-F14, CI-94]
+    route: simulation
+    state: done
+    rq: [rq-2-38, rq-2-34]
+    items: [bom-2-3]
+    evidence: [publications/data/own-growth/SUMMARY.md]
+    updated: '2026-12-26'
+
+  # ── From the fifth batch of studies, 2026-12-26 ──
+  - id: A-054
+    title: 'It is known that the growth rate from input-output tables is not new, and how it compares with 1939-44 and 1973-2023'
+    sources: [P2-F15, CI-103]
+    route: literature
+    state: done
+    rq: [rq-2-38]
+    evidence: [research/rq-2-38-prior-work/README.md, publications/data/growth-history/SUMMARY.md]
+    updated: '2026-12-26'
+  - id: A-055
+    title: 'It is known how much robot replaces a worker, for jobs robots do now'
+    sources: [P2-F15, CI-103]
+    route: literature
+    state: done
+    rq: [rq-2-38, rq-2-34]
+    items: [bom-2-3]
+    evidence: [publications/data/robots-per-job/SUMMARY.md]
+    updated: '2026-12-26'
+  - id: A-056
+    title: 'The self-copying factory has a first list of steps with weights, and its yearly output follows from it'
+    sources: [P2-F14, P2-F15, CI-94]
+    route: simulation
+    state: done
+    rq: [rq-2-34]
+    items: [bom-2-3]
+    evidence: [publications/data/factory-machine-list/SUMMARY.md]
+    updated: '2026-12-26'
+  - id: A-057
+    title: 'A dead collector can keep facing the Sun by its shape, and the force to hold a rope of orbits is known'
+    sources: [CI-102]
+    route: simulation
+    state: done
+    rq: [rq-2-30, rq-1-41]
+    items: [bom-2-1]
+    evidence: [publications/data/fail-facing-sun/SUMMARY.md]
+    updated: '2026-12-26'
+
+  # ── From the sixth batch of studies, 2026-12-26 ──
+  - id: A-058
+    title: 'The weight of a refinery per tonne of metal a year has a source, for lunar rock and for a metal asteroid'
+    sources: [P2-F14, P2-F15, CI-94, CI-103]
+    route: simulation
+    state: done
+    rq: [rq-2-34, rq-1-44]
+    items: [bom-2-3, bom-1-8]
+    evidence: [publications/data/refinery-weight/SUMMARY.md]
+    updated: '2026-12-26'
+  - id: A-059
+    title: 'It was searched which real plants can be counted: one steel mill with a weight, no second machine tool plant'
+    sources: [P2-F15, CI-103]
+    route: literature
+    state: done
+    rq: [rq-2-38]
+    items: [bom-2-3]
+    evidence: [publications/data/plant-counts/SUMMARY.md]
+    updated: '2026-12-26'
+  - id: A-060
+    title: 'The swing of a dead collector dies out, with a film that bends'
+    sources: [CI-102]
+    route: simulation
+    state: done
+    rq: [rq-2-30, rq-1-41]
+    items: [bom-2-1]
+    evidence: [publications/data/damped-swing/SUMMARY.md]
+    updated: '2026-12-26'
+
+  # ── From the seventh batch of studies, 2026-12-26 ──
+  - id: A-061
+    title: 'The site of the first factory follows from ore, night, power and hauling'
+    sources: [P2-F14, P2-F15, CI-94, CI-104]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-1-44]
+    items: [bom-2-3]
+    next: 'Poles, mare and metal asteroid with the ore figures of A-058; full text of Guerrero-Gonzalez and Zabel 2023 first'
+    updated: '2026-12-26'
+  - id: A-062
+    title: 'It is known whether a few large sites copy themselves faster than many small factories'
+    sources: [P2-F15, CI-103]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-2-38]
+    items: [bom-2-3]
+    next: 'Scale rule per line of the list, against longer building time and one site to lose'
+    updated: '2026-12-26'
+  - id: A-063
+    title: 'The spacing of a small swarm gives a dead unit enough time'
+    sources: [CI-102]
+    route: simulation
+    state: todo
+    rq: [rq-2-30, rq-1-6]
+    items: [bom-2-1]
+    next: 'Rope of A-045 at 0.01-1% of the Sun with a wider spacing than the rule; time for a dead unit and cost in steering'
+    updated: '2026-12-26'

@@ -21,6 +21,7 @@
 | 08 | Space Solar Power Economics | 3 | Inputs cataloged | — |
 | 09 | Multi-Century Governance | 3 | Inputs cataloged | — |
 | 10 | In-Space Thin-Film Deposition | 3 | Inputs cataloged | Paper 04 (silicon overlap) |
+| 14 | How Fast Can a Factory Copy Itself | 1 | **Plan written** (2026-12-26), see `14-factory-self-copying/DEVELOPMENT-PLAN.md` | Main claim found to be published already; now rests on history, plant counts and the refinery. Needs more plants |
 
 ---
 

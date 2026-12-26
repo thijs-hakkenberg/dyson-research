@@ -1,13 +1,13 @@
-# Simulation and research roadmap (2026-12-23, updated 2026-12-25)
+# Simulation and research roadmap (2026-12-23, updated 2026-12-26)
 
-Of 190 research questions, 24 are answered and 166 are open or under investigation. Ten went back from answered
+Of 191 research questions, 24 are answered and 167 are open or under investigation. Ten went back from answered
 to investigating on 23 and 24 December 2026, because their simulator does not produce their tables (CI-51), or their comparison was not on equal terms (rq-1-12).
 Order below is by what unblocks the most, and by what could end the design soonest.
 Work that answers a review finding has an entry in `REGISTER.yaml` (the A-numbers below).
 
 | Group | Questions | What settles them |
 |---|---|---|
-| A. Model can answer | 75 | simulation or analysis on this machine |
+| A. Model can answer | 76 | simulation or analysis on this machine |
 | B. Model first, then a test | 26 | a model gives the limits, a test confirms them |
 | C. Test only | 26 | laboratory, supplier or flight data |
 | D. Literature, panel or people | 39 | literature review, model panel, authorities, partners |
@@ -45,15 +45,50 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | Tug trips and water | A-042 | Earth for Phase 0; asteroid or Moon stays open |
 | Votes in Paper 03, sources in Paper 04 | A-031, A-032 | Printed results fall in both |
 
-## Fourth batch: proposed
+## Fourth batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| To 1% of the Sun | A-050 | Out of reach as planned; 0.01% in one to five centuries, after the review of doubling times |
+| Factories with wear, sheets and imports | A-015 | At most 320, stop at 40; no fleet for beamed power |
+| Computers on board, near Earth | A-048 | Dearer than the ground at every launch price expected |
+| Losses that ignore distance | A-049 | 0.81 AU stands; trigger is now a loss rate |
+| Early conclusions from all three proposals | A-047 | Script repaired, list made. Rewriting needs the Databricks machine |
+| Tugs in regular service, with a dense search for windows | A-046 | still running |
+
+## Fifth batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| Industry that only copies itself, from US tables | A-053 | Doubling in 2.0 years (1.7–2.5) with robots for people. Weights of real plants not found |
+| A collector without a laser sheet | A-051 | 12 t instead of 31; the sheet leaves the reference design |
+| One ring, stacked rings or crossing orbits | A-045 | One line holds 30 million units; a rope that never crosses reaches 1% of the Sun |
+| Launch price per date | A-052 | One table; the lunar trigger moves with the price |
+
+## Sixth batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| Earlier work and a test on history | A-054 | Published already in May 2026; the tables are no ceiling |
+| Robots per job | A-055 | 0.85 dollars per dollar of yearly pay (0.57–1.28) |
+| A list of machines with weights | A-056 | 0.74 kg per kg a year (0.50–1.02), decided by the refinery |
+| A collector that fails while facing the Sun; force of a rope | A-057 | Works on paper with a 20 m boom, if the swing is damped |
+
+## Seventh batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| Weight of a refinery | A-058 | 0.5 / 0.2 / 0.1 t per t for highland, mare, metal asteroid |
+| More plants counted | A-059 | One steel mill with a weight; no second machine tool plant |
+| Damper for a dead collector | A-060 | Swing gone in one to two days; uneven ageing is the limit |
+
+## Eighth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Tugs in regular service, with a dense search for windows | A-046 | rq-0-52, rq-0-89 | more than six years per delivery: the fleet grows by half, or two targets are served in turn |
-| Arrays with their load on board, near Earth | A-048 | rq-1-11 | dearer than a ground data centre at any launch price we expect: then Phase 2 has no goal |
-| Factories with the 3% link, film life and emitter sheets | A-015 | rq-2-34 | the number for wear exceeds what can be built |
-| Losses that ignore distance: failures, dust, folding, electronics | A-049 | rq-2-2, rq-1-19 | above ~80% of all losses: the orbit bet falls |
-| Early conclusions written again from all three proposals | A-047 | – | a bet leans on a conclusion that changes. Needs the Databricks machine |
+| Where to put the first factory: poles, mare or metal asteroid, with night, power and hauling | A-061 | rq-2-34, rq-1-44 | mare or asteroid copies more than a third faster after hauling: the site moves |
+| A few large sites against many small factories | A-062 | rq-2-34, rq-2-38 | a site of 20,000 t copies more than a fifth faster: the unit of the plan changes |
+| Spacing and dead units while the swarm is still small | A-063 | rq-2-30, rq-1-6 | no spacing at 0.1% of the Sun gives a dead unit 100 days |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
@@ -177,7 +212,7 @@ rq-1-49, rq-2-19, rq-2-26.
 
 ## All open questions by group
 
-### A. Model can answer (75)
+### A. Model can answer (76)
 
 - rq-0-4 Dedicated launches vs rideshare opportunities
 - rq-0-8 Optimal fleet composition: homogeneous vs specialized
@@ -249,6 +284,7 @@ rq-1-49, rq-2-19, rq-2-26.
 - rq-2-35 How should the ground receivers be built up, and who has to say yes?
 - rq-2-36 Can a collector membrane send a laser beam across 1.7 AU?
 - rq-2-37 Which route should bring space power to Earth first: swarm, geostationary arrays or ground solar?
+- rq-2-38 What would it take to catch 1% of the Sun's light?
 - rq-3a-3 Inter-layer latency and consensus protocols for light-hour scale distributed computing
 - rq-3a-5 Gas giant atmospheric mining feasibility for swarm construction
 - rq-3b-3 Thermonuclear jet helium isotope economics and fuel cycle optimization

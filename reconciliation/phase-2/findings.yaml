@@ -209,3 +209,36 @@ findings:
       The share of losses that ignore distance is assumed, and it decides how much the orbit matters.
     question: >
       What should Phase 2 build, for whom, and how many? What collector life can you support with a test?
+
+  # Added 2026-12-26 from studies A-015, A-048, A-049 and A-050. Where it differs from P2-F03 or P2-F13, use this.
+  - id: P2-F14
+    kind: contradiction
+    severity: blocking
+    items: [bom-2-3, bom-2-1]
+    title: 'Factories can carry a swarm that uses its power on board, not one that sends it to Earth, and the copy time rests on an assumed number'
+    evidence:
+      - 'publications/data/factory-fleet: 3,800 factories (1,900-8,700) for the wear of 1 TW on Earth, 92 (50-190) for 1 TW on board'
+      - 'A copy takes 19 months (10-37) with 90% of the time on it, 57 (30-111) at the 30% in the consensus (CI-94)'
+      - 'Imported parts for 320 factories and their collectors: about 260,000 t, in no cost (CI-97)'
+      - 'publications/data/onboard-load: computers on board near Earth cost 1.4-1.5 times the ground at $20-150 per kg to orbit'
+      - 'publications/data/loss-causes: satellites lose 0.1-1.7% a year; no large sheet has a record (CI-99)'
+      - 'publications/data/one-percent: 1% of the Sun is out of reach with this collector; indium and polymer run out (CI-100)'
+    analysis: >
+      Machinery made per kilogram of factory a year (0.66, range 0.34-1.25) decides the copy time and has no measurement behind it.
+    question: >
+      How much machinery can one factory make a year, with which evidence, how many factories should there be, and when should copying stop?
+
+  # Added 2026-12-26 from studies A-045, A-051 and A-053. Where it differs from earlier findings, use this.
+  - id: P2-F15
+    kind: contradiction
+    severity: blocking
+    items: [bom-2-1, bom-2-3]
+    title: 'The reference collector carries a laser sheet nothing asks for, and the factories copy faster than the whole industry of the Earth could'
+    evidence:
+      - 'publications/data/plain-collector: 12 t (8-18) without the sheet, 31 t with it; a third less factory time'
+      - 'publications/data/own-growth: US industry making only its own machines doubles in 2.0 years (1.7-2.5) with robots for people, assumed at 0.5-3 dollars per dollar of yearly wage; our model copies a factory in 19 months'
+      - 'publications/data/ring-shape: a dead unit that tumbles must be gone in about 3 days at 1% of the Sun (CI-102)'
+    analysis: >
+      No list of machines with weights exists for the factory. The Earth figure is a best case for space.
+    question: >
+      Specify the collector without a laser sheet. List the machines of one self-copying factory with weights and yearly output, and name what it cannot make.
