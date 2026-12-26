@@ -3,6 +3,7 @@
     python run_tug_legs.py                        # the ten targets of the plan and five more; 2 to 10 minutes each, one process
     python run_tug_legs.py --check                # finer dates and flight times, all ways past the Moon, for two or three targets
     python run_tug_legs.py --load=150 | --load=300  # three targets solved again for a lighter or a heavier load
+    python run_tug_legs.py --orbit                # the first two of these on the orbit that JPL Horizons gives for 2048
     --only=99942,350523                           # some targets
     --fresh                                       # solve again what is there
 
@@ -19,7 +20,7 @@ import time
 import numpy as np
 
 arg = lambda k: next((a.split('=')[1] for a in sys.argv if a.startswith(f'--{k}=')), None)
-CHECK, LOAD, ONLY, FRESH = '--check' in sys.argv, arg('load'), arg('only'), '--fresh' in sys.argv
+CHECK, ORBIT, LOAD, ONLY, FRESH = '--check' in sys.argv, '--orbit' in sys.argv, arg('load'), arg('only'), '--fresh' in sys.argv
 sys.argv = [sys.argv[0], '--model=halo']  # read by run_trajectory_flyby_model at import
 
 import tug_windows as T  # noqa: E402
@@ -55,7 +56,7 @@ def elements_of(names, catalogue=False):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    names = ONLY.split(',') if ONLY else CHECKS if CHECK or LOAD else PLAN_TEN + EXTRA
+    names = ONLY.split(',') if ONLY else CHECKS if CHECK or LOAD or ORBIT else PLAN_TEN + EXTRA
     jobs = [(n, '', {}) for n in names]
     if CHECK:
         jobs = [(n, 'shift5', {'offset': 5.0}) for n in names]
@@ -64,6 +65,11 @@ def main():
     if LOAD:  # every other date of the first 18 years is enough to compare leg with leg
         jobs = [(n, f'load{LOAD}', {'mass_t': masses(float(LOAD)), 'step': 20.0, 'last': 2048.0}) for n in names]
     el = elements_of(names)
+    if ORBIT:  # the planets pull: how much does the schedule change on the orbit of the middle of the period?
+        import json
+        rows = json.load(open(os.path.join(OUT, '..', 'horizons-elements.json')))['elements']
+        el = {n: {k: v for k, v in rows[n][2].items() if k != 'miss_au'} for n in names}
+        jobs = [(n, 'orbit2048', {'step': 20.0}) for n in names[:2]]
     for n, tag, kw in jobs:
         path = os.path.join(OUT, n.replace(' ', '_') + (f'-{tag}' if tag else '') + '.csv.gz')
         if os.path.exists(path) and not FRESH:

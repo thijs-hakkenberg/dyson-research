@@ -164,7 +164,7 @@ def grid_check():
     res = {}
     for n in CHECKS:
         base = T.read_legs(leg_file(n))[n]
-        have = {tag: T.read_legs(leg_file(n, tag))[n] for tag in ('shift5', 'tof10', 'modes') if os.path.exists(leg_file(n, tag))}
+        have = {tag: T.read_legs(leg_file(n, tag))[n] for tag in ('shift5', 'tof10', 'modes', 'orbit2048') if os.path.exists(leg_file(n, tag))}
         grids = {'20 days': every_other(base), '10 days': base}
         if 'shift5' in have:
             grids['5 days'] = merge(base, have['shift5'])
@@ -172,6 +172,8 @@ def grid_check():
             grids['20 days, flight times every 10 days'] = have['tof10']
         if 'modes' in have:
             grids['20 days, five ways past the Moon'] = have['modes']
+        if 'orbit2048' in have:
+            grids['20 days, orbit of 2048 from Horizons'] = have['orbit2048']
         res[n] = {}
         for g, L in grids.items():
             net = net_of({n: L}, [n])
@@ -399,7 +401,8 @@ def main():
     rank = sorted(names + extra, key=lambda n: res['targets'][n]['service_moon_30d_unloading']['years_per_delivery'][1] if res['targets'][n]['service_moon_30d_unloading']['years_per_delivery'] else 99)
     res['best_for_service'] = rank
     pair = list(res['groups']['2 targets']['best_set'])
-    sets = {'one target, any of the ten': [[n] for n in names], 'one target, one of the three best': [[n] for n in rank[:3]], 'best pair, plant split': [pair]}
+    sets = {'one target, any of the ten': [[n] for n in names], 'one target, one of the three best': [[n] for n in rank[:3]], 'best pair, plant split': [pair],
+            'best pair without Apophis, plant split': [min((c for c in itertools.combinations([n for n in names if n != '99942'], 2)), key=lambda c: median(net_of(legs, c), starts=STARTS[::3]))]}
     res['fleet_and_cost'] = fleet_and_cost(legs, sets, bom)
     res['fleet_and_cost_moon_30d'] = fleet_and_cost(legs, sets, bom, moon=T.MOON_DV, turn=30.0)
     res['fleet_and_cost_cap_4_kms'] = fleet_and_cost(legs, sets, bom, cap=4.0)
