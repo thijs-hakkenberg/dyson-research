@@ -41,10 +41,16 @@ def masses(load_t, dry_t=54.0, cargo_t=10.0, dv=4.6, isp=2500.0):
     return (dry_t + cargo_t + m_in) * k, dry_t + load_t + m_in
 
 
-def elements_of(names):
+# Apophis passes the Earth on 13 April 2029 and leaves on another orbit. The catalogue elements (a = 0.922 AU) are those from before.
+# JPL Horizons, osculating elements at JD 2466154.5 (2040), retrieved 2026-12-26: ../data/tug-windows/horizons-elements.json
+AFTER_2029 = {'99942': {'a': 1.1031, 'e': 0.1891, 'i': 2.2219, 'om': 203.477, 'w': 71.58, 'ma': 38.4511, 'epoch': 2466154.5}}
+
+
+def elements_of(names, catalogue=False):
     cand = prefilter(load_catalogue(catalogue_path()), h_max=23.0)
     el, ix = elements(cand), {r['pdes']: k for k, r in enumerate(cand)}
-    return {n: {k: float(v[ix[n]]) for k, v in el.items()} for n in names}
+    res = {n: {k: float(v[ix[n]]) for k, v in el.items()} for n in names}
+    return res if catalogue else {n: AFTER_2029.get(n, e) for n, e in res.items()}
 
 
 def main():
