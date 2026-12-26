@@ -20,7 +20,7 @@ LONG = dict(life=50, recycle=0.99)
 ATTACKS = {
     "base": {}, "launch 98% and receiver 95% efficient": GOOD_LAUNCH, "radiators on the whole body at 1000 K": GOOD_HEAT,
     "collectors last 50 years, 99% recycled": LONG, "all three": {**GOOD_LAUNCH, **GOOD_HEAT, **LONG},
-    "factories as in the NASA design of 1979": dict(tonne_per_tpa=0.45), "factories as in bom-2-3": dict(tonne_per_tpa=5.0),
+    "machinery 3 kg per kg a year": dict(machine=3.0), "machinery 0.3 kg per kg a year": dict(machine=0.3), "film made 5 times faster": dict(film_m2=1.65),
     "five years from rock to machine": dict(delay=5.0), "no heat carried off by the rock": dict(carry=0.0), "digging costs 1 MJ/kg": dict(mine=1.0),
 }
 
@@ -47,7 +47,7 @@ def jobs():
         for sh in SHARES:
             for s in M.SOURCES:
                 yield "table", f"{d} | {sh:g}", s, sh, a, {}, {}
-    for goal, areal in ((1e-3, 0.25), (1e-2, 0.25), (1e-2, 0.085)):
+    for goal, areal in ((1e-4, 0.62), (1e-3, 0.25), (1e-2, 0.25)):
         for n, f in ATTACKS.items():
             for s in M.SOURCES:
                 yield "attacks", f"{goal:g}, {areal} kg/m2 | {n}", s, goal, areal, f, {}
@@ -72,16 +72,18 @@ def main():
     for s in M.SOURCES:
         r = M.years_to(1e-3, s, p, areal=0.25, dt=DT, horizon=HORIZON)
         score = np.where(np.isfinite(r["years"]), -r["years"], -HORIZON * (2 - r["reached"]))
-        c = {k: round(float(spearmanr(p[k], score)[0]), 2) for k in M.INPUT}
+        c = {k: round(float(spearmanr(p[k], score)[0]), 2) for k in (*M.INPUT, *M.RATES)}
         out["what_decides"][s] = dict(sorted(c.items(), key=lambda kv: -abs(kv[1]))[:6])
-    # sources together: what each can hold at once, at the goal of 1%
-    out["held_at_once_share_of_sun"] = {}
+    out["most_held_share_of_sun"] = {}
     for d, a in M.DESIGNS.items():
         for n, f in (("base", {}), ("all three improvements", ATTACKS["all three"])):
-            x = [M.years_to(1e-2, s, M.draw(N, **f), areal=a, dt=DT, horizon=HORIZON)["reached"] * 1e-2 for s in M.SOURCES]
-            out["held_at_once_share_of_sun"][f"{d} | {n}"] = q(np.sum(x, 0))
-    big = [np.median(M.years_to(1e-3, s, M.draw(2 * N, seed=51), areal=0.25, dt=DT / 2, horizon=HORIZON)["reached"]) for s in M.SOURCES]
-    out["stable"] = {s: [out["attacks"]["0.001, 0.25 kg/m2 | base"][s]["reached_share_of_goal"][1], float(f"{b:.3g}")] for s, b in zip(M.SOURCES, big)}
+            x = {s: M.most_held(s, M.draw(N, **f), a) for s in M.SOURCES}
+            e = {s: dict(share=q(v["share"]), limited_by_heat=float(np.mean(v["by_heat"])), fleet_over_swarm=q(v["fleet"])) for s, v in x.items()}
+            e["together"] = q(np.sum([v["share"] for v in x.values()], 0))
+            out["most_held_share_of_sun"][f"{d} | {n}"] = e
+    p2 = M.draw(2 * N, seed=51)
+    out["stable_never_0.01pct"] = {s: [out["table"]["without laser sheet | 0.0001"][s]["never"],
+                                       round(float(np.isinf(M.years_to(1e-4, s, p2, areal=0.25, dt=DT / 2, horizon=HORIZON)["years"]).mean()), 3)] for s in M.SOURCES}
     out["scarce_needed_over_whole_body"] = M.scarce()
     out["hits"] = {f"{s:g}": dict(years_between_hits_unsteered=M.hit_years(s), days_to_remove_a_dead_unit=M.dead_time_allowed(s)) for s in SHARES}
     out["earth_dimming_at_1pct"] = {f"tilt {i}": M.earth_dimming(0.01, i) for i in (2, 10, 30, 60, 90)}

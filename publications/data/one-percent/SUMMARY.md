@@ -5,44 +5,48 @@ Screening model, 26 December 2026. Medians with P10-P90. Most inputs are assumed
 ## Short answer
 
 **With the collector as planned, 1% of the Sun is out of reach: no draw gets there from any single source within 2,000 years.** By our own rule, written before the runs, that is a "no".
-Three limits do it, and energy is not one of them:
+Energy is not the limit, and up to a point neither is copying speed. Three other things are:
 
-1. **Heat.** Every kilogram lifted off Mercury leaves about 16 MJ (10-27) of heat behind. With a fifth of the planet under radiators at 750 K, Mercury can give 5e17 kg of product a year (1.7e17-1.3e18).
-   The planned swarm at 1% weighs 1.1e21 kg and loses 1/20 of it to wear each year. Worn collectors then ask for more than Mercury can send.
-2. **Rock.** The asteroid belt hardly has a heat limit, but holds too little: the planned design needs about all of it.
+1. **Heat.** Every kilogram of product lifted off Mercury leaves about 16 MJ (10-26) of heat behind. With a fifth of the planet under radiators at 750 K, Mercury can give 5e17 kg of product a year (1.7e17-1.3e18).
+   The planned swarm at 1% weighs 1.1e21 kg and loses about a twentieth of it a year, before counting the factories. Recycling 80% of that is not enough.
+2. **Rock.** The asteroid belt has little trouble with heat, but holds only 2.4e21 kg.
 3. **Elements.** The cells as drawn need 290 to 40,000 times more indium than Mercury or the belt holds. The polymer film needs three times the carbon in the belt.
 
-**What makes 1% possible** is a different collector and a cleaner launch, together:
+A fourth finding makes all three worse: **a factory makes its own weight in collectors only every 7 to 12 years** (A-015), so the factories that keep a swarm alive weigh 0.4 to 1.7 times the swarm itself.
 
-| At 1% of the Sun, no laser sheet (0.25 kg/m2) | Belt | Mercury | Moon |
+**What makes 1% possible** is a lighter collector and a cleaner launch, together:
+
+| 1% of the Sun, no laser sheet (0.25 kg/m2) | Belt | Mercury | Moon |
 |---|---|---|---|
-| Today's middle assumptions | 81% of draws never | never | never |
-| Plus launch 98% and receivers 95% efficient, whole body under radiators at 1000 K, collectors that last 50 years and are 99% recycled | 176 years (86-never) | **80 years (50-141)** | 87 years (53-160) |
+| Today's middle assumptions | never (99.6% of draws) | never (99.9%) | never (99.9%) |
+| Launch 98% and receivers 95% efficient, **and** the whole body under radiators at 1000 K, **and** collectors that last 50 years and are 99% recycled | 40% get there | **94 years (62-152)** | 108 years (69-183) |
+| Only the third of these | 1,060 years, 46% never | 1,660 years, 44% never | 1,360 years, 37% never |
 
-With today's middle assumptions the three sources together hold about 0.14% of the Sun (0.03-0.5) for the planned design, 0.46% (0.07-1.2) without the laser sheet, 1.2% (0.2-1.9) for bare film.
+With today's middle assumptions the three sources together can keep up about **0.25% of the Sun (0.04-0.6)** in the planned design, 0.45% (0.07-1.2) without the laser sheet, 0.6% (0.09-1.8) as bare film.
 
 ## How far each step reaches
 
-Years from the end of Phase 2. "never" = share of draws that do not get there in 2,000 years. Quickest source shown, by median.
+Years from the end of Phase 2, quickest source by median. "never" = share of draws not there in 2,000 years, for that source.
 
-| Share of the Sun | As planned, 0.62 kg/m2 | Without laser sheet, 0.25 | Bare film, 0.085 |
-|---|---|---|---|
-| 1.5e-11 (55 million collectors): covers the 2.25 PW the stellar engine lacks (CI-24) | 25 (15-46), Mercury | – | – |
-| one millionth | 56 (34-100), Mercury | 54 (32-96) | 51 (30-90) |
-| 0.001% | 64 (39-113), Mercury | 60 (36-107) | 57 (34-102) |
-| 0.01% | 113 (62-never), Moon | 80 (48-169), Mercury | 66 (41-117) |
-| 0.1% | 273 (96-never), belt; 43% never | 186 (87-never), belt; 24% never | 140 (70-never), Moon |
-| 1% | never | belt only, 81% never | 365 (99-never), belt; 48% never |
-| 10% | never | never | never |
+| Share of the Sun | As planned, 0.62 kg/m2 | Without laser sheet, 0.25 |
+|---|---|---|
+| 1.5e-11 (55 million collectors): covers the 2.25 PW the stellar engine lacks (CI-24) | 29 (18-51), Mercury | - |
+| one millionth | 61 (37-106), Mercury | 60 (36-104) |
+| 0.001% | 72 (46-122), Mercury | 69 (44-117) |
+| **0.01%** | 135 (75-never), Moon, 20% never; 155 (83-437), belt, 5% never | **101 (63-280), Mercury, 9% never** |
+| 0.1% | 358 (107-never), belt, 46% never | 231 (100-never), belt, 32% never |
+| 1% and more | never | never |
 
-**The pace up to about 0.01% is set by copying. Beyond that heat and rock take over.** So 0.01% is the natural next goal: 3.7e14 collectors, 3.7 billion times Phase 2 (32 doublings), reached with the planned design in 79% of draws from the Moon and 94% from the belt.
+**Up to about 0.001% copying sets the pace. At 0.01% heat already does in most draws at Mercury and the Moon, and at 0.1% rock joins in.** So 0.01% is the natural next goal: 3.7e14 collectors, 3.7 billion times Phase 2
+(32 doublings).
 
 ## What decides it
 
-- **Up to 0.01%: how much a factory makes per tonne of its own mass** (0.45-5 t of factory per t a year). It gives a doubling time of 1.9 years (1.2-3.4) at Mercury, 2.1 (1.3-3.8) near Earth and about
-  3.3 at the belt, where weak sunlight needs 7.7 times the solar panels. No evidence stands behind this range: it is the subject of the meta-study brief `publications/handover/rq-2-38-industrial-doubling-time-metastudy.md`.
-- **Beyond: radiators, launch efficiency, recycling and weight per m2.** On Mercury the first two carry most of the spread (rank correlation 0.63 for radiator temperature, 0.47 for cover, 0.32 for the launcher).
-- **100 times more factories at the start saves 10 to 30 years and changes no limit.**
+- **Up to 0.001%: how much machinery a factory makes per kg of itself** (0.66 kg a year, 0.34-1.25; A-015, assumed there). The doubling time is 1.9 years (1.1-3.4) at Mercury, 2.1 (1.3-3.8) near the Moon and 3.7 (1.9-9.3) in the
+  belt, where weak sunlight needs 7.7 times the solar panels. This has full effort on copying; A-015 gives 2.5 years (1.1-11) with whole copies. No measurement stands behind it: that is the subject of the brief
+  `publications/handover/rq-2-38-industrial-doubling-time-metastudy.md`.
+- **At 0.1%: radiators first** (rank correlation 0.58 for temperature, 0.43 for cover), then recycling (0.38), the launcher (0.30) and speed of film making (0.23).
+- **100 times more factories at the start saves 10 to 30 years and moves no limit.**
 - **Assumed:** wear of factories, delay, share of rock used, recycling, radiators, receivers, digging heat, heat carried off by the rock, power share of a factory.
 
 ## Other limits
@@ -66,26 +70,31 @@ away from Mercury. They do name the cooling of the core as a worry, not this. Sh
 
 | Attack | Effect |
 |---|---|
-| Heat limit switched off | 1% without laser sheet in 79 years from Mercury (48-141): heat is what stops it, not the copying |
-| Better launcher alone; radiators alone; long life alone | none is enough at 1% on Mercury: 66%, 76% and 89% of draws still never |
-| Rock carries no heat away, or digging costs 1 MJ/kg | the belt falls too: at 1% never. **The belt's freedom from heat rests on these two assumptions** |
-| Material thrown straight to 0.81 AU instead of spiralling out on electric thrust | far worse: 71 MJ of heat per kg at Mercury, belt impossible |
-| Swarm at 0.5 AU, 2.6 times less area | helps, not enough at 1% (Mercury 99% never). Film would run hotter; not counted |
-| Factories as slow as in bom-2-3 | 1% never, 0.1% only from the belt in a third of the draws |
-| Twice the draws, other seed, half the step | reached share moves by up to 6%; no conclusion changes |
+| Heat limit switched off | 1% without laser sheet in 86 years from Mercury (51-150): heat stops it, not copying |
+| One improvement at a time, at 1% from Mercury | launcher: 75% never. Radiators: 80% never. Long life and recycling: 44% never and more than 1,000 years |
+| Rock carries no heat away, or digging costs 1 MJ/kg | the belt falls: at 0.1% 84% and 98% never. **Its freedom from heat rests on these two assumptions** |
+| Material thrown straight to 0.81 AU instead of spiralling out on electric thrust | far worse for Mercury and the Moon, impossible for the belt |
+| Swarm at 0.5 AU, 2.6 times less area | helps at 0.1% (Mercury 50% never instead of 84%), not at 1%. Film would run hotter; not counted |
+| Machinery 0.3 instead of 0.66 | 0.01% takes about 200 years instead of 135 |
+| Film made 5 times faster | 0.01% in 106 years; 1% still never from Mercury |
+| Second method: the most a source can keep up, in closed form | agrees: 97% of the draws that reach 0.1% in the simulation lie under it (test) |
+| Twice the draws, other seed, half the step | share that never reaches 0.01% moves by at most 1 point |
+
+**Two versions before this one were wrong.** The first let recycling stop when heat became the limit. The second used one output figure for machinery and collectors; the factory study (A-015) showed collectors come five to eight times
+slower. Both were found before anything was published.
 
 **Corrects an earlier hand sum** of the same day: 9 MJ/kg to lift from Mercury is only the escape; thrown straight to 0.81 AU it is 40. And "Mercury must be the source" does not hold: up to 0.01% the Moon does as well,
-and at 0.1% to 1% the belt does better, unless Mercury's heat is solved.
+and at 0.1% the belt does better. Beyond 1% only Mercury has the mass, once its heat is solved.
 
 ## What it changes in the plan (bets, each with a trigger)
 
 | Bet | Reconsider when |
 |---|---|
-| A growth phase between Phases 2 and 3, with **0.01% of the Sun (3.7e14 collectors) as its goal**, not 1% | a user for that power is named, which no one has yet; or doubling proves slower than 5 years (meta-study) |
-| 1% is an outlook with conditions, not a goal: a collector below about 0.1 kg/m2 or 99% recycling, launch above 95% efficient, no indium, no polymer | one of these is shown on the ground |
-| Source stays open between Mercury, Moon and belt; decide on heat per kg and on what may be taken apart | a measured heat of digging and loading; a launcher tested above 95% |
-| Collectors for growth have no laser sheet: it takes 60% of the mass | a user far from the swarm pays for the beam |
-| Silicon or other common elements for cells, metal or glass for film | – |
+| If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun (3.7e14 collectors)**, about a century on, not 1% | doubling proves slower than 5 years (meta-study); a user for that power is named, which nobody has done |
+| 1% is an outlook with conditions: a collector of 0.25 kg/m2 or less, launch near 98% efficient, 99% recycling, no indium, no polymer | one of these is shown on the ground |
+| The source stays open between Mercury, Moon and belt | a measured heat of digging and loading; a launcher tested above 95%; a view on what may be taken apart |
+| Collectors for growth carry no laser sheet: it is 60% of the mass | a user far from the swarm pays for the beam |
+| Common elements only: silicon cells, metal or glass for film | - |
 
 **The plain objection stays:** nobody needs this power before a brain or something like it exists. Earth itself could not take more than about 3e-12 of the Sun (1% of the sunlight it absorbs) without warming.
 
@@ -104,7 +113,7 @@ rq-2-30 (dead units), CONSENSUS-ISSUES CI-24, CI-25, CI-56, and the homepage sen
 ```
 cd publications/scripts
 python run_one_percent.py -v                  # about a minute, two processes
-python -m pytest tests/test_one_percent.py    # 14 tests
+python -m pytest tests/test_one_percent.py    # 17 tests
 ```
 
 ## Sources
@@ -118,6 +127,7 @@ python -m pytest tests/test_one_percent.py    # 14 tests
 | mass of the belt, 4.008e-4 Earth masses | Pitjeva & Pitjev 2018, arXiv 1811.05191 | search result only |
 | indium 10-30 t/GW | MIT Energy Initiative 2015, WP-2015-02 | search result only |
 | indium in rock, 80 ppb | assumed; carbon-rich meteorites | – |
+| output of factories | A-015, `publications/data/factory-fleet` | our own study |
 | effect on Earth | Peters 2025, doi 10.1016/j.solmat.2025.113589 | abstract |
 
 ## Design, written before the first run (26 December 2026)

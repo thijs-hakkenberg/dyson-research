@@ -18,12 +18,11 @@ R_SWARM = 0.81                       # AU, plan
 UNIT = 5e4                           # m2, plan
 V_EARTH = 29.78                      # km/s
 INPUT = {
-    "tonne_per_tpa": (0.45, 1.5, 5.0, "t of factory with its power per t a year of product, material_demand_model.py: NASA 1979 design to bom-2-3"),
     "wear": (0.03, 0.07, 0.15, "share of factory mass replaced a year; 0.02-0.10 lost (bom-2-3), more for wear, assumed"),
     "delay": (0.3, 1.0, 3.0, "yr from rock to working machine at the source, assumed; 5 yr to a working collector in Armstrong & Sandberg 2013"),
     "seed_t": (12e3, 1e6, 6.2e6, "t of factories at the start: five of 2,400 t to 2,600 (plan); mode assumed"),
     "life": (10.0, 20.0, 25.0, "yr, collector life, consensus; no test behind it (A-017)"),
-    "recycle": (0.5, 0.8, 0.95, "share of a worn collector used again, assumed"),
+    "recycle": (0.5, 0.8, 0.95, "share of worn collectors and machines used again, assumed"),
     "usable": (0.3, 0.5, 0.7, "share of rock that ends in the product, assumed; 0.5 in Armstrong & Sandberg 2013"),
     "eff": (0.45, 0.70, 0.90, "mass driver, bom-1-5 0.45-0.85; high end raised in its favour"),
     "receive": (0.60, 0.80, 0.90, "beamed power to electricity on the ground, assumed"),
@@ -42,13 +41,20 @@ SOURCES = {
     "Mercury": dict(esc=4.25, direct=8.90, spiral=14.78, sun=0.387, area=7.48e13, mass=3.301e23, reach=0.5),
     "Moon": dict(esc=2.78, direct=3.21, spiral=3.31, sun=1.0, area=3.79e13, mass=7.346e22, reach=0.05),   # esc with the Earth's pull at its distance
 }
+# log-normal: median and P10-P90 of publications/data/factory-fleet (A-015), kg or m2 a year per kg of factory at real uptime
+RATES = {
+    "machine": (0.66, 0.34, 1.25, "machinery; assumed there, no measured value (rq-2-38)"),
+    "film_m2": (0.33, 0.17, 0.58, "collector without laser sheet: 0.08 (0.04-0.14) kg at 0.24 kg/m2; ground solar lines, scaled"),
+}
+SHEET_SLOWS = 0.69                    # with laser sheet: 0.14 kg at 0.62 kg/m2 = 0.23 m2 (A-015: 1.45 times the factory time)
 DESIGNS = {"as planned, with laser sheet": 0.62, "without laser sheet": 0.25, "bare thin film": 0.085}   # kg/m2
 
 
 def draw(n, seed=50, **fixed):
     rng = np.random.default_rng(seed)
     p = {k: rng.triangular(*v[:3], n) for k, v in INPUT.items()}
-    p["tonne_per_tpa"] = np.exp(rng.triangular(*np.log(INPUT["tonne_per_tpa"][:3]), n))
+    for k, (mid, lo, hi, _) in RATES.items():
+        p[k] = mid * np.exp(rng.standard_normal(n) * np.log(hi / lo) / 2.563)
     p["seed_t"] = np.exp(rng.triangular(*np.log(INPUT["seed_t"][:3]), n))
     for k, v in fixed.items():
         p[k] = np.full(n, float(v))
@@ -59,9 +65,19 @@ def swarm_area(share, r=R_SWARM):
     return share * 4 * np.pi * (r * AU) ** 2
 
 
+def far(p, src):
+    """Factory mass against one at 1 AU."""
+    return 1 + p["power_part"] * (SOURCES[src]["sun"] ** 2 - 1)
+
+
+def collectors_out(p, src, areal):
+    """kg of collector a year per kg of factory."""
+    return p["film_m2"] * (SHEET_SLOWS if areal > 0.5 else 1.0) * areal / far(p, src)
+
+
 def output(p, src):
-    """kg of product a year per kg of factory. Factories stand near the source; their solar panels grow with distance squared."""
-    return 1 / (p["tonne_per_tpa"] * (1 + p["power_part"] * (SOURCES[src]["sun"] ** 2 - 1)))
+    """kg of machinery a year per kg of factory. Factories stand near the source; their solar panels grow with distance squared."""
+    return p["machine"] / far(p, src)
 
 
 def growth_rate(p, src="Moon"):
@@ -106,6 +122,16 @@ def years_to(share, src, p, areal=0.62, dt=0.5, horizon=3000, seeds=1.0, heat=Tr
     return best
 
 
+def most_held(src, p, areal, r_swarm=R_SWARM, **kw):
+    """Largest share of the Sun a source can keep up, in closed form: losses not above the flow the heat allows, and rock enough for swarm and fleet."""
+    P, Pc = output(p, src), collectors_out(p, src, areal)
+    fleet = 1 / (p["life"] * Pc * np.maximum(1 - p["wear"] / P, 1e-6))              # kg of factory per kg of swarm, for wear alone
+    lost = (1 / p["life"] + p["wear"] * fleet) * (1 - p["recycle"])
+    heat = max_rate(p, src, **kw) / lost
+    rock = SOURCES[src]["mass"] * SOURCES[src]["reach"] * p["usable"] / (1 + fleet)
+    return dict(share=np.minimum(heat, rock) / (swarm_area(1.0, r_swarm) * areal), by_heat=heat < rock, fleet=fleet)
+
+
 def _years(share, src, p, areal, dt, horizon, seeds, heat, fleet, r_swarm, **kw):
     """Years until the swarm stands; limit (0 copying, 1 heat, 2 rock); largest swarm reached as part of the goal; factories; rock used."""
     M = swarm_area(share, r_swarm) * areal
@@ -113,22 +139,27 @@ def _years(share, src, p, areal, dt, horizon, seeds, heat, fleet, r_swarm, **kw)
     cap = max_rate(p, src, **kw) if heat else np.full_like(P, np.inf)
     store = SOURCES[src]["mass"] * SOURCES[src]["reach"] * p["usable"]
     # quickest: stop copying when factories weigh k/P of the swarm; never fewer than wear of swarm and factories asks for
-    want = np.maximum(fleet * M * np.clip(k, 0, None) / P, 1.3 * M / p["life"] / np.maximum(P - p["wear"], 1e-3))
+    Pc = collectors_out(p, src, areal)
+    keep = np.clip(p["wear"] / P, 0, 1)                                # share of the fleet's time that keeps the fleet itself
+    want = np.maximum(fleet * M * np.clip(k, 0, None) / Pc, 1.3 * M / p["life"] / np.maximum(Pc * (1 - keep), 1e-6))
     F, C = p["seed_t"] * 1e3 * seeds, np.zeros_like(P)
     used, done, best, peak = np.zeros_like(P), np.full_like(P, np.inf), np.zeros_like(P), F.copy()
     hot = np.zeros_like(P, bool)
     for i in range(int(horizon / dt)):
-        old = C / p["life"] * p["recycle"]                             # worn collectors come back as feed
+        old = (C / p["life"] + p["wear"] * F) * p["recycle"]           # worn collectors and machines come back as feed
         left = used < store
         feed = np.where(left, cap, 0.0) + old
-        out = np.minimum(np.minimum(P * F, feed), np.maximum(store - used, 0) / dt + old)
-        room = (P * F < feed) & (F < want) & (k > 0)
-        hot |= (P * F >= feed) & left & np.isinf(done)
-        make = np.where(room, 0.02 * out, np.maximum(out - p["wear"] * F, 0))
+        most = np.maximum(store - used, 0) / dt + old
+        room = (F < want) & (k > 0) & (Pc * F * (1 - keep) + p["wear"] * F < feed)     # no more factories than the rock flow can feed
+        ask = np.where(room, P * F, (Pc * (1 - keep) + p["wear"]) * F)
+        out = np.minimum(np.minimum(ask, feed), most)
+        hot |= (ask >= feed) & left & np.isinf(done)
+        fed = out / np.maximum(ask, 1e-30)
+        make = np.where(room, 0.0, np.maximum(out - p["wear"] * F, 0))
         live = np.isinf(done)
         used = used + dt * np.where(live, np.maximum(out - old, 0), 0)
         C = np.where(live, np.maximum(C + dt * (make - C / p["life"]), 0), C)
-        F = np.where(room & live, np.minimum(F * np.exp(np.clip(k, 0, None) * dt), want), F)
+        F = np.where(room & live, np.minimum(F * np.exp(k * dt * fed), want), F)
         best, peak = np.maximum(best, C / M), np.maximum(peak, F)
         done = np.where(live & (C >= M), (i + 1) * dt, done)
         if np.all(np.isfinite(done)):
