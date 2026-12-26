@@ -97,7 +97,7 @@ from run_tug_legs import CHECKS, EXTRA, PLAN_TEN, masses  # noqa: E402
 
 LEG_DIR = os.path.join(OUT, 'dense-legs')
 CAP = 5.0
-CAPS = (4.5, 5.0, 5.25, 5.5, 5.75)
+CAPS = (3.5, 4.0, 4.5, 5.0, 5.25, 5.5, 5.75)
 RUNS = (6.25, 10.0, 20.0)  # years of operation, as rq-0-61
 COMMISSION = 1.5  # years before the plant makes its first tonne: middle of the chain model's 1-2
 RESERVE = 2
@@ -144,14 +144,17 @@ def per_target(legs, names, st, thin_net):
                'work_90_120_180_days': [median(net_of(legs, [n], stay=s)) for s in (90.0, 120.0, 180.0)],
                'one_station': thin_net(n)}
         # exact plan against the earliest-return rule, and the same number of deliveries with least propellant
-        same, saved = [], []
+        same, saved, slow, kms = [], [], [], []
         for s in STARTS[::6]:
             early = base.run(day(s), day(s + HORIZON))
             m, plan = base.best_plan(day(s), day(s + HORIZON), dv_weight=1e-4)
             same.append(m == len(early))
-            if early:
+            if len(early) > 1:
+                slow.append(T.service(plan))
+                kms.append(np.mean([t.out_dv + t.in_dv for t in plan]))
                 saved.append(np.mean([t.out_dv + t.in_dv for t in early]) - np.mean([t.out_dv + t.in_dv for t in plan]))
         row['plan_equals_earliest_return'], row['kms_saved_per_round_by_plan'] = bool(all(same)), pct(saved)
+        row['least_propellant_plan'] = {'years_per_delivery': pct(slow), 'round_kms': pct(kms)}
         res[n] = row
     return res
 
@@ -345,6 +348,26 @@ def fleet_and_cost(legs, sets, bom, **kw):
     return res
 
 
+def count_targets(dense, tg):
+    """How many of the 58 targets of the bet serve a tug well, from the quick screen, set against the dense legs where both exist."""
+    path = os.path.join(OUT, 'screen.json')
+    if not os.path.exists(path):
+        return None
+    sc = json.load(open(path))['targets']
+    mid = {n: r['5.0 km/s']['service'][1] if r['5.0 km/s']['service'] else np.nan for n, r in sc.items()}
+    both = [(mid[n], dense[n]['service']['years_per_delivery'][1]) for n in dense if n in mid and dense[n]['service']['years_per_delivery']]
+    err = np.array([d - m for m, d in both])
+    shift = float(np.nanmedian(err))
+    metal = [n for n in sc if tg[n]['metal_plausible'] != '0']
+    est = {n: dense[n]['service']['years_per_delivery'][1] if n in dense else mid[n] + shift for n in metal}
+    return {'dense_minus_screen_years': pct(err), 'metal_not_excluded': len(metal), 'service_years': pct(list(est.values())),
+            'at_most': {str(y): sum(v <= y for v in est.values()) for y in (4.5, 5.0, 5.5, 6.0)},
+            'at_most_5_and_closing_from_half_the_places': [n for n, v in est.items() if v <= 5.0 and sc[n]['places_closing'] >= 4],
+            'synodic_above_4.3_years': sum(sc[n]['synodic_years'] >= 4.3 for n in metal),
+            'expected_with_one_station': {str(y): round(sum(sc[n]['places_closing'] / 8 for n, v in est.items() if v <= y), 1) for y in (5.0, 5.5, 6.0, 99)},
+            'service_by_synodic': {'below 4.3': pct([est[n] for n in metal if sc[n]['synodic_years'] < 4.3]), 'above 4.3': pct([est[n] for n in metal if sc[n]['synodic_years'] >= 4.3])}}
+
+
 def main():
     t0 = time.time()
     order, st, tg = ranking()
@@ -379,6 +402,8 @@ def main():
     sets = {'one target, any of the ten': [[n] for n in names], 'one target, one of the three best': [[n] for n in rank[:3]], 'best pair, plant split': [pair]}
     res['fleet_and_cost'] = fleet_and_cost(legs, sets, bom)
     res['fleet_and_cost_moon_30d'] = fleet_and_cost(legs, sets, bom, moon=T.MOON_DV, turn=30.0)
+    res['fleet_and_cost_cap_4_kms'] = fleet_and_cost(legs, sets, bom, cap=4.0)
+    res['station_and_screen'] = count_targets(res['targets'], tg)
     res['seconds'] = round(time.time() - t0)
     json.dump(res, open(os.path.join(OUT, 'results.json'), 'w'), indent=1, default=float)
     print(json.dumps(res['ten_targets'], indent=1), res['seconds'], 's')

@@ -170,7 +170,7 @@ def load_model_legs(path: str = MODEL_LEGS, burns=None) -> dict:
 
 
 # Fitted on legs of three metal targets solved again for 150 and 300 t, tested on the water targets of A-042 (run_tug_windows.py, thrust_rule)
-LOSS_C, LOSS_P, LOSS_MAX = 1.0, 2.0, 0.95
+LOSS_C, LOSS_P, LOSS_MAX = 1.0, 2.5, 0.95
 
 
 def thrust_loss(legs, s: float):
