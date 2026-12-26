@@ -162,7 +162,7 @@ The film test of A-017 cannot see any of this.
 - **Life in the plan:** use the mean life of a unit, 25 years (17–37) at 0.81 AU, not the film life.
 
 **Proposed issues**
-1. No failure rate of collectors has a source: 2–3% (bom-1-7), 1–5% (rq-2-7), 1–3% (rq-1-41, rq-1-42), 0.1–1% (rq-2-8). Satellites give 0.1–1.7%.
+1. No failure rate of collectors has a source: 2–3% (bom-1-7, one model), 1–3% (rq-1-41, rq-1-42), 2% (rq-2-7; its simulator allows 1–5%), 3% (fleet simulator), 0.1–1% (rq-2-8, `conclusion.md:49`). Satellites give 0.1–1.7%.
 2. The film life of 10–25 years and a random rate of 2–3% do not fit together at 0.81 AU: film would then end fewer than half of the units.
 3. A published hole rate for thin film (arXiv 2204.08361, 1.3×10⁻⁶ cm² per m² a year) is about 600 times below the bare cross-section of the dust in its own flux law. We do not use it.
 
@@ -177,6 +177,8 @@ S-12 of `SITE-UPDATES.md` stays valid; film life there is for film alone, so add
 | `src/content/research-questions/phase-2/rq-2-2-membrane-long-term-degradation.md:33` | the rate of film degradation shapes the mission | add: film ends about 57% (24–81%) of units at 0.81 AU; the rest fail before | dated note |
 | `src/content/research-questions/phase-2/rq-2-12-failure-mode-distribution.md:56` | build failure models from MIL-HDBK-217 | records show a falling rate that such constant-rate models miss; causes and rates in `research/rq-2-2-loss-causes/` | dated note |
 | `src/content/research-questions/phase-2/rq-2-7-depot-spacing-logistics-architecture.md:74` | 2% annual failure rate, no source | satellites 0.1–1.7%; planning value 1% | dated note |
+| `src/content/blog/research/depot-spacing-logistics-findings.md:29`, `:78` | 2% annual failure rate = 200,000 failures a year | the same note: 1% as planning value, 0.1–1.7% in satellites | dated correction in the post |
+| `src/lib/services/simulation/depot-logistics/monte-carlo.ts:32`, `src/lib/services/simulation/fleet-logistics/monte-carlo.ts:26` | 2% and 3% a year, no source | one shared default of 1%, with source; results on the pages rerun | simulator repair |
 | `src/content/research-questions/phase-1/rq-1-5-membrane-deployment-reliability.md:49` | 99% needs about 300 openings without failure | right; add the flight record: 1 of 7 sails tore, largest 200 m² | dated note |
 | `src/content/research-questions/phase-2/rq-2-34-factory-fleet-size.md:30` | 2,200 factories at 0.70 AU, 1,700 at 0.81, for wear alone | about 2,700 and 1,850 with random losses (scaled) | dated correction |
 | `src/lib/explore/CONSENSUS-ISSUES.md:440` | the same | the same | edit |
