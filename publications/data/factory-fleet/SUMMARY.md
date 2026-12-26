@@ -152,7 +152,7 @@ Phase 1 needs a fifth of one present-day silicon site by area, so its cell suppl
   Near 14 kg per kW the two cases import the same. Case B wins on factories in any case, but on imports only with a light or locally made load. A-048 has to give that mass.
 - **Second method for copying** gives 11 months against 19. It leaves out integration, test and idle machines, so we keep the slower one and let the range cover both.
 - **Old model:** with its film rate and nothing else counted the new code gives the 1,680 (950-2,910) of the film study within 8%. `swarm_buildup_model.py` is untouched and still gives its archived result.
-- **Stability:** double draws and another seed move the share of misses by at most 1.3 points and medians by at most 3 years (1 TW, case A); half the time step moves them by less.
+- **Stability:** double draws and another seed move the share of misses by at most 1.5 points and medians by at most 3 years (1 TW, case A); half the time step moves them by less.
 
 ## 8. What it changes in the plan
 
@@ -201,7 +201,7 @@ Seen in search results only: Haas VF-2 (3,539 kg, 22.4 kW), used in the second m
 2. Claude 4.6 gives a copy in 7 months at 60% of 5,000 t a year; its own numbers give 9.8.
 3. rq-0-28 and rq-0-45 say a foundry makes about 25 copies of itself in 12 months. That is one over the imported share (4%), which limits copies per tonne imported, not per year. It would take about 25 kg of machinery per kg of factory a year; the best design study has 2.2.
 4. The film output and the metal output of one node in bom-2-3 differ by 17-70 times in mass, so it is unclear what the rest of the metal is for.
-5. The $150B of bom-2-3 contains no imports. 320 factories take 46,000 t of parts for the factories, and some 260,000 t in all with their collectors until 1 TW on board, about $0.6T ($0.3-1.1T).
+5. The $150B of bom-2-3 names no imports; the budget post of February has $80B for all imported parts of Phase 2. 320 factories take 46,000 t of parts for the factories, and some 260,000 t in all with their collectors until 1 TW on board, about $0.6T ($0.3-1.1T).
 
 ## 12. Site updates needed
 
@@ -216,8 +216,8 @@ Line numbers from dyson-audit at 704c240. Searched: factories, factory, replicat
 | same file, "Why This Matters" | 1% a copy gives 10% after 10 | add 25 and 38 copies and the inspection needed (section 4); state: first model, no measured loss | edit |
 | `src/content/research-questions/phase-0/rq-0-28-isru-cost-methodology-validation.md:93` | each foundry makes ~25 copies per 12 months | same note | dated note |
 | `src/content/research-questions/phase-1/rq-1-44-minimum-viable-pv-production-rate.md` | open, no figure; Phase 2 "millions to billions of units" | 4.7 km2 a year for Phase 1, a fifth of one 5 GW site; 49 or 1,380 km2 a year to hold 1 TW | edit |
-| `src/content/research-questions/phase-2/rq-2-20*.md:97` | 1 TW needs 160,000-250,000 collectors | 744,000 (534,000-1,040,000) for power on Earth, 26,700 for power on board, at 0.81 AU | dated update |
-| `src/content/research-questions/phase-2/rq-2-17-fleet-coordination-scale-constraints.md:26` | copy cycles of 18-24 months | 19 months at 90% effort, doubling in 30 | dated note |
+| `src/content/research-questions/phase-2/rq-2-20-swarm-roi-threshold-humanity-power-needs.md:97` | 1 TW needs 160,000-250,000 collectors | 744,000 (534,000-1,040,000) for power on Earth, 26,700 for power on board, at 0.81 AU | dated update |
+| `src/content/research-questions/phase-2/rq-2-17-fleet-coordination-scale-constraints.md:26` | copy cycles of 18-24 months, 30% of capacity on copies | 19 months at 90% effort, doubling in 30; at 30% the fleet fails to grow in 57% of draws | dated note |
 | `src/lib/services/content.ts:284`, `:294`; `src/lib/services/bom/bom-data.ts:322` | 12-month replication cycle produces all subsequent capacity | copy 19 months (10-37), fleet doubles in about 30; imports not in the $150B | edit, both files together |
 | `src/lib/services/content.ts:285-286`, `bom-data.ts:316` | 5 self-replicating facilities | 5 at the start, up to 320 | edit after adoption |
 | `src/lib/services/content.ts:215` | "self-sustaining production capacity" | add: electronics and lasers still come from Earth | edit |
@@ -228,7 +228,7 @@ Line numbers from dyson-audit at 704c240. Searched: factories, factory, replicat
 | `src/lib/explore/core/tours.ts:857`, `sandboxes.ts:157-162` | copy times of 12, 14 and 18 months per model | keep as the models' claims; add that mass flow gives 19 (10-37), and the simulator has no losses of factories | notice |
 | `src/lib/services/simulation/self-replication/` | copy time is an input; factories never fail or wear out; quality lowers closure only | output per kg, factory life and failures as inputs | simulator repair |
 | `src/content/blog/research/self-replication-closure-threshold-findings.md` | quality beats closure | holds for many generations; add that output per kilogram and factory losses decide the copy time, and that repair in each copy holds quality | dated correction |
-| `src/content/blog/research-resolutions/budget-methodology-revision-capacity-cost-model.md:75` | foundries are the main cost driver, not the collectors | with beamed power the imported collector parts cost far more ($1.2T a year at 1 TW) | dated correction |
+| `src/content/blog/research-resolutions/budget-methodology-revision-capacity-cost-model.md:75-77` | foundries are the main cost driver, not the collectors; $80B of imports | with beamed power the imported collector parts cost far more ($1.2T a year at 1 TW) | dated correction |
 | `film/PHASING.md:16` | 530 factories for replacements | 3,800 (1,900-8,700) for beamed power, 92 without; changes S-04 | edit |
 | `film/PHASING.md:30` | growth stops at 320 to keep them countable; the plan gives no number | 320 is now the proposed bet | edit after adoption |
 | `film/PHASING.md:41`, `film/src/story.ts:238` | one collector every 10-25 days | every 24 days (15-36), or 35 (23-54) with a laser sheet; if the film keeps showing the beam | film text, with S-01 to S-03 |
