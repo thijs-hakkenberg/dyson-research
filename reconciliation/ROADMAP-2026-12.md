@@ -49,7 +49,7 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 
 | Study | Action | Result |
 |---|---|---|
-| To 1% of the Sun | A-050 | Out of reach as planned; 0.01% in about a century |
+| To 1% of the Sun | A-050 | Out of reach as planned; 0.01% in one to five centuries, after the review of doubling times |
 | Factories with wear, sheets and imports | A-015 | At most 320, stop at 40; no fleet for beamed power |
 | Computers on board, near Earth | A-048 | Dearer than the ground at every launch price expected |
 | Losses that ignore distance | A-049 | 0.81 AU stands; trigger is now a loss rate |
@@ -60,7 +60,7 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| How fast industrial equipment copies itself (literature review, outside researcher) | A-050 | rq-2-38 | slower than one doubling in five years: growth to 0.01% takes centuries |
+| Weight and yearly output of real plants: a machine tool builder, a foundry, a steel works | A-053 | rq-2-38, rq-2-34 | less than 0.5 kg of machinery per kg a year: the factory bet stops at its own rule |
 | A collector without a laser sheet: mass, cost, factory time | A-051 | rq-2-38, rq-2-34 | nothing in Phase 2 needs the sheet: it leaves the reference design |
 | One ring, stacked rings or crossing orbits | A-045 | rq-2-30 | 100,000 units fit in rings that never cross: film and explorer follow |
 

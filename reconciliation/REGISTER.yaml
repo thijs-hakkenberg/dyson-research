@@ -442,10 +442,8 @@ actions:
     route: simulation
     rq: [rq-2-38, rq-1-49, rq-2-30]
     items: [bom-2-1, bom-2-3]
-    state: waiting
-    waits_on: external
-    evidence: [publications/data/one-percent/SUMMARY.md, publications/handover/rq-2-38-industrial-doubling-time-metastudy.md]
-    next: 'Model done. The literature review of doubling times is with an outside researcher; when it is back, rerun with its range'
+    state: done
+    evidence: [publications/data/one-percent/SUMMARY.md, publications/data/one-percent/pace.json, research/rq-2-38-doubling-time/CHECK.md]
     updated: '2026-12-26'
   - id: A-051
     title: 'The reference collector has a version without the laser sheet'
@@ -462,4 +460,13 @@ actions:
     route: edit
     state: todo
     next: 'Take the forecasts for 2026-2040 from publications/data/onboard-load/SOURCES.md, choose a middle and a range per date, then check the triggers of the lunar items and of made-in-space parts'
+    updated: '2026-12-26'
+  - id: A-053
+    title: 'It is known how much machinery real plants make per kilogram of their own equipment'
+    sources: [P2-F14, CI-94]
+    route: literature
+    state: todo
+    rq: [rq-2-38, rq-2-34]
+    items: [bom-2-3]
+    next: 'Equipment list with weights and yearly tonnage shipped for one machine tool builder, one foundry and one steel works; plant sale catalogues and 1940s industry statistics first'
     updated: '2026-12-26'

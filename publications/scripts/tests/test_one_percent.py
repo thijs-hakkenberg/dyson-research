@@ -116,3 +116,8 @@ def test_collector_rates_match_the_factory_study():
 def test_drawn_rates_keep_their_percentiles():
     p = M.draw(20000)
     assert np.percentile(p["machine"], [10, 50, 90]) == pytest.approx([0.34, 0.66, 1.25], rel=0.05)
+
+
+def test_paced_draws_double_in_the_time_asked():
+    p = M.paced(M.draw(50), 7.3)
+    assert np.log(2) / M.growth_rate(p, "Moon") == pytest.approx(np.full(50, 7.3), rel=1e-6)

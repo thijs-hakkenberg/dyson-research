@@ -65,6 +65,12 @@ def swarm_area(share, r=R_SWARM):
     return share * 4 * np.pi * (r * AU) ** 2
 
 
+def paced(p, T):
+    """The same draws with factories that double in T years at 1 AU (number or array): machinery output is what that pace asks for."""
+    k = np.log(2) / T
+    return {**p, "machine": (k + p["wear"]) * np.exp(k * p["delay"])}
+
+
 def far(p, src):
     """Factory mass against one at 1 AU."""
     return 1 + p["power_part"] * (SOURCES[src]["sun"] ** 2 - 1)
