@@ -1,4 +1,4 @@
-# Simulation and research roadmap (2026-12-23, updated 2026-12-24)
+# Simulation and research roadmap (2026-12-23, updated 2026-12-25)
 
 Of 190 research questions, 24 are answered and 166 are open or under investigation. Ten went back from answered
 to investigating on 23 and 24 December 2026, because their simulator does not produce their tables (CI-51), or their comparison was not on equal terms (rq-1-12).
@@ -35,17 +35,25 @@ settles the question alone. The full list is at the end.
 | Debris and faults that strike a cluster | A-038 | No chain in a flat ring; limit 1 in 10,000 proposed; 25 km is a margin |
 A study ends when the reviewer has reproduced it, not when its author reports.
 
-## Third batch: proposed
+## Third batch: done 2026-12-25
 
-Four of the open bets hang on measurements, so preparing tests comes before more models.
+| Study | Action | Result |
+|---|---|---|
+| Users of power in space | A-040 | None before Phase 3 for whom a beam is cheapest |
+| Material demand | A-013 | Phase 1 needs no lunar material, Phase 2 only at tens of thousands of collectors; drivers behind a trigger |
+| Film ageing test | A-017, desk part | 0.81 AU stands; trigger corrected; test designed, 21–33 months, not started |
+| Tug trips and water | A-042 | Earth for Phase 0; asteroid or Moon stays open |
+| Votes in Paper 03, sources in Paper 04 | A-031, A-032 | Printed results fall in both |
+
+## Fourth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| What the swarm is for: users of power in space, and what they would pay | A-040 | rq-1-11 | no user needs more than arrays near Earth can give: then the swarm has no purpose before Phase 3 |
-| Film ageing test: samples, dose at 0.70 and 0.81 AU, temperatures, laboratories | A-017 | rq-1-1, rq-2-2 | existing data already show how wear depends on distance: then the orbit bet is settled or falls |
-| Material demand without the laser route, and without power for Earth | A-013 | rq-1-53, rq-2-32 | Phases 1 and 2 need no lunar material: then the mass drivers move or go |
-| Round-trip time of a tug, then the water comparison again | A-042 | rq-2-32, rq-0-52 | under five years: asteroid; above: Moon |
-| Votes in Paper 03, sources in Paper 04 | A-031, A-032 | – | a printed result falls |
+| Tugs in regular service, with a dense search for windows | A-046 | rq-0-52, rq-0-89 | more than six years per delivery: the fleet grows by half, or two targets are served in turn |
+| Arrays with their load on board, near Earth | A-048 | rq-1-11 | dearer than a ground data centre at any launch price we expect: then Phase 2 has no goal |
+| Factories with the 3% link, film life and emitter sheets | A-015 | rq-2-34 | the number for wear exceeds what can be built |
+| Losses that ignore distance: failures, dust, folding, electronics | A-049 | rq-2-2, rq-1-19 | above ~80% of all losses: the orbit bet falls |
+| Early conclusions written again from all three proposals | A-047 | – | a bet leans on a conclusion that changes. Needs the Databricks machine |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
@@ -100,7 +108,7 @@ back to the panel (A-007). 2.8 with rq-0-87 is A-009.
 
 3.5 to 3.7 used the 8–13% link. With film heat it is 3.2% (2.3–4.5), so all three grow about threefold.
 
-In the register: 3.1 is A-013, 3.2 and 3.3 are A-014, 3.4 and 3.5 are A-015, 3.6 is A-016.
+3.1 is done (A-013): no lunar material in Phase 1. In the register: 3.2 and 3.3 are A-014, 3.4 and 3.5 are A-015, 3.6 is A-016.
 
 ## Wave 4: swarm safety and scale
 
@@ -134,7 +142,7 @@ rq-1-49, rq-2-19, rq-2-26.
 
 1. An outside engineer for the route comparison (A-023); the brief is ready for the owner to send.
 2. A-004 and A-005 the model panel, now also with a node gate, film temperatures and the new prices.
-3. A-031 and A-032, the checks of Papers 03 and 04. Papers 01, 02 and 05 are checked and need a revision (A-043). No paper goes out before that.
+3. All five papers are checked and all five need a revision (A-043). No paper goes out before that.
 4. A-039 and A-041, simulators on the site: repair or remove.
 5. A-026 the met falsifier of D-02.
 6. A-027 automatic tests, a tagged release, a second administrator. A-028 citations.
@@ -143,7 +151,7 @@ rq-1-49, rq-2-19, rq-2-26.
 
 | Topic | Questions | Route |
 |---|---|---|
-| Collector life in space (A-017) | rq-1-1, rq-2-2, rq-1-9 | exposure tests at 345, 375 and 395 K with ultraviolet; sets the factory count **and the swarm orbit** |
+| Collector life in space (A-017) | rq-1-1, rq-2-2, rq-1-9 | 144 cells per material on a grid of 345, 375 and 395 K by 1.5, 2.4 and 5 Suns of ultraviolet; protocol in `publications/handover/film-ageing-test-protocol.md`; sets film life and the factory count |
 | Robotic assembly of a collector | rq-1-22 | ground demonstration; the gate of the node needs it, and no plan step has it |
 | Lock-on time of an inter-satellite radio | rq-1-24, rq-2-22 | supplier data or a bench test; the control link holds only below 10 ms |
 | Metal grade and separation | rq-0-50, rq-0-51, rq-0-56 | meteorite samples, bench tests |

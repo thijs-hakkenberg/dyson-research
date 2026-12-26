@@ -192,3 +192,20 @@ findings:
       How two large film sheets behave when they touch slowly is assumed; no test was found.
     question: >
       Fix one reference collector, its safe state, the ring layout and the allowed rate of hits.
+
+  # Added 2026-12-25 from studies A-040 and A-017. Where it differs from P2-F11, use this.
+  - id: P2-F13
+    kind: contradiction
+    severity: blocking
+    items: [bom-2-1, bom-2-3]
+    title: 'No user before Phase 3 is served best by power sent from the swarm, and collector life has no source'
+    evidence:
+      - 'publications/data/space-power-users: a beam costs 20 times (12-34) arrays on the spot at 1 AU, 11 times (7-19) at Mars (CI-83)'
+      - 'Only terawatt candidate: computing on board collectors near Earth, a different machine without a beam'
+      - 'publications/data/film-ageing: longest lamp test of a thin film cell found is about 2,000 sun hours, 41 days at 0.70 AU (CI-92)'
+      - 'Wear alone takes 1,700 (950-2,900) factories at 0.81 AU with the 3% link (CI-39)'
+      - 'The film factory weighs about 5 t per yearly tonne; a 1979 study assumed 0.45 (CI-81)'
+    analysis: >
+      The share of losses that ignore distance is assumed, and it decides how much the orbit matters.
+    question: >
+      What should Phase 2 build, for whom, and how many? What collector life can you support with a test?

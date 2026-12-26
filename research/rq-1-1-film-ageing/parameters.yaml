@@ -1,0 +1,68 @@
+# Inputs of the film wear model (publications/scripts/film_ageing_model.py) against the literature. Compiled 2026-12-25.
+# basis: measured | computed | analogue | not-found
+
+parameters:
+
+  - key: light_power_p
+    assumed: "0.5-1.0 (A-037, mode 0.72)"
+    supported: [0.5, 1.0]
+    conditions: "223 cases of polymers and photographic, electric and biological systems; not space film"
+    basis: analogue
+    sources: ["NIST pub 860407"]
+    note: "62% of cases have p = 1. The 0.72 used before was seen in a search summary only."
+
+  - key: heat_with_light_eV
+    assumed: "0.30-1.06, mode 0.60 (A-037)"
+    supported: [0.24, 0.50]
+    conditions: "perovskite cells at 20-110 C, about one sun, not in vacuum ultraviolet"
+    basis: measured
+    sources: ["10.1039/d6el00021e", "NIMS MDR 511da2a4", "10.1126/science.abn5679"]
+    note: "Lower than A-037 assumed. For polymers only the direction is measured: FEP covers wear faster under ultraviolet when hot (NTRS 19780018602). Kapton and CIGS: not found."
+
+  - key: heat_alone_eV
+    assumed: "0.25-1.10, mode 0.60"
+    supported: null
+    conditions: "-"
+    basis: not-found
+    sources: []
+    note: "Contact metal spreads into CdTe in orbit (10.1002/pip.3423), but no rate against temperature was found."
+
+  - key: proton_healing_CIGS
+    assumed: "heals within days at both orbits"
+    supported: "1.1 eV; voltage back to within 5% at about 400 K"
+    conditions: "after 1 MeV electrons and 4 MeV protons; time at 400 K not in the abstract, half an hour assumed"
+    basis: measured
+    sources: ["10.1557/PROC-668-H3.2"]
+    note: "At 345 K about 3 days. If this holds at swarm flux, protons do not set CIGS life at either orbit. Current lost by other routes is not covered."
+
+  - key: proton_power_of_distance
+    assumed: "0.7-2.7, mode 2.0"
+    supported: [0.7, 2.7]
+    conditions: "single events at 0.3-1 AU"
+    basis: measured
+    sources: ["ESA Solar Orbiter nugget", "ECSS-E-ST-10-04C"]
+    note: "Older model 0.7-1.5; recent events 1.4-2.7. Kept apart in the note, drawn together."
+
+  - key: film_life_years
+    assumed: "10-25 (consensus)"
+    supported: null
+    conditions: "-"
+    basis: not-found
+    sources: ["NTRS 20170005334", "NTRS 20250003078", "JpGU 2007 J250-004"]
+    note: "Longest lamp test of a thin film cell found: about 2,000 sun hours, or 41 days at 0.70 AU. Bare CIGS lost 30% or more in it. A flight of CIGS for 600 days in Earth orbit lost about 1% of voltage. No source supports or rules out 10-25 years."
+
+  - key: share_of_wear_that_ignores_distance
+    assumed: "0-90%, mode 30%"
+    supported: null
+    conditions: "failures, folding, dust, electronics"
+    basis: not-found
+    sources: []
+    note: "The input that decides most."
+
+  - key: flight_wear_against_distance
+    assumed: null
+    supported: null
+    conditions: "missions inside 1 AU"
+    basis: not-found
+    sources: ["ISAS P1-077"]
+    note: "No published loss of array power against distance was found for MESSENGER, Solar Orbiter, Parker Solar Probe, BepiColombo or Helios. IKAROS followed the prediction from ground ultraviolet tests for some months."

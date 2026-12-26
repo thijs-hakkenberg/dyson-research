@@ -3,6 +3,8 @@
 # Produced 2026-12-23 while planning the construction film and following up its gaps
 # (film/PHASING.md, CI-32 to CI-42 in src/lib/explore/CONSENSUS-ISSUES.md).
 # Findings are claims for the models to test, not decisions. Same format as reconciliation/phase-0/findings.yaml.
+# Since 2026-12-26 bom-1-5, bom-1-8 and bom-1-9 are in the Phase 2 parts list, behind a trigger (D-10). They stay here because the
+# findings below are about them.
 
 phase: phase-1
 title: Initial Swarm Deployment
@@ -19,7 +21,7 @@ items:
   bom-1-9: cargo-catcher           # provisional (D-06)
 
 phase_asks:
-  - 'Specify bom-1-8 and bom-1-9 from scratch, or say why they should not exist. They are in the BOM provisionally; the figures are first sizings by the project, not by a panel.'
+  - 'Specify bom-1-8 and bom-1-9 from scratch, or say why they should not exist. They are in the BOM provisionally, in Phase 2 since 2026-12-26 (D-10); the figures are first sizings by the project, not by a panel.'
   - 'A mass table for Phase 1: what is made where, what each launch system carries, in tonnes a year.'
   - 'What Phase 1 needs from Phase 0A, item by item, and the earliest start that follows.'
   - 'Where models still disagree, keep both positions with their reasoning; do not force a single answer.'
@@ -136,3 +138,19 @@ findings:
       The evidence date is assumed and decides the gain: 2.3 years if it comes in year 8.5, 0.9 in year 11.4.
     question: >
       Which evidence must exist before the node is built and before it flies, who shows robotic assembly, and what do demonstrator and test cost?
+
+  # Added 2026-12-25 from study A-013. Where it differs from P1-F01 to P1-F03, use this.
+  - id: P1-F09
+    kind: contradiction
+    severity: major
+    items: [bom-1-5, bom-1-8, bom-1-9]
+    title: 'Phase 1 needs no lunar material, and no item refines lunar soil'
+    evidence:
+      - 'publications/data/material-demand: Phase 1 weighs 33 kt (25-46); lunar supply is cheaper in 0% of draws at $400 per kg, 4% at $1,600'
+      - 'Break-even about 50,000 t a year for 15 years at $400 per kg, 7,000 t at $1,000'
+      - 'bom-1-8 (80-250 t) presses soil; refining for one driver takes about 4,600 t (2,700-8,500) (CI-79)'
+      - 'The film needs carbon, hydrogen and nitrogen, which lunar soil lacks (CI-80)'
+    analysis: >
+      The masses are assumed for the counted collector of about 31 t. No failure or delay on the lunar side is counted; both would raise the break-even.
+    question: >
+      The owner moved drivers, plant and catcher to Phase 2 behind a trigger (D-10). Is the trigger right? If you would keep them in Phase 1, name what they carry.
