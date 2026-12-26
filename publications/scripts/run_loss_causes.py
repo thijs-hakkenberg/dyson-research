@@ -45,7 +45,8 @@ def study(n=20_000, seed=0):
     p, v, x = L.everything(n, seed)
     nil, one = 0 * x["random"], 0 * x["random"] + 1
     out = {"fate": {f"{r:g} AU": fates(p, v, x, r) for r in (0.65, 0.70, 0.81, 1.0)}}
-    out["orbit"] = {"0.81 against 0.70": bet(p, v, x), "0.81 against 0.65": bet(p, v, x, base=0.65), "0.65 against 0.70": bet(p, v, x, r=0.65)}
+    out["orbit"] = {"0.81 against 0.70": bet(p, v, x), "0.81 against 0.65": bet(p, v, x, base=0.65), "0.65 against 0.70": bet(p, v, x, r=0.65),
+                    "0.85 against 0.81": bet(p, v, x, r=0.85, base=0.81), "0.90 against 0.81": bet(p, v, x, r=0.90, base=0.81)}
     c = []
     for r in O.RADII:
         f = L.lives(p, v, x, r)
@@ -72,6 +73,11 @@ def study(n=20_000, seed=0):
         if w.sum() > 500:
             out["by_share_at_070_all_ignore"][f"{lo:.0%}-{lo + 0.1:.0%}"] = dict(usd_per_mwh=q(a[w]), cheaper=share(a[w] < 1))
     out["retired_by_plan"] = {f"after {y} years": bet(p, v, x, retire=float(y)) for y in (5, 10, 15, 20, 25, 30, 40)}
+    lo, hi = 5.0, 30.0
+    for _ in range(9):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if np.median(L.orbit(p, v, x, retire=m)[0]) > 1 else (lo, m)
+    out["retired_by_plan_tie_years"] = round(lo, 1)
     out["retired_after_10_years_081_against_065"] = bet(p, v, x, base=0.65, retire=10.0)
     ten = dict(level, random=np.minimum(10 * x["random"], 5))
     out["losses_ten_times_all_ignore_081_against_065"] = bet(p, v, ten, base=0.65)
