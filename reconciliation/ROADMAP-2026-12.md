@@ -1,13 +1,13 @@
-# Simulation and research roadmap (2026-12-23, updated 2026-12-25)
+# Simulation and research roadmap (2026-12-23, updated 2026-12-26)
 
-Of 190 research questions, 24 are answered and 166 are open or under investigation. Ten went back from answered
+Of 191 research questions, 24 are answered and 167 are open or under investigation. Ten went back from answered
 to investigating on 23 and 24 December 2026, because their simulator does not produce their tables (CI-51), or their comparison was not on equal terms (rq-1-12).
 Order below is by what unblocks the most, and by what could end the design soonest.
 Work that answers a review finding has an entry in `REGISTER.yaml` (the A-numbers below).
 
 | Group | Questions | What settles them |
 |---|---|---|
-| A. Model can answer | 75 | simulation or analysis on this machine |
+| A. Model can answer | 76 | simulation or analysis on this machine |
 | B. Model first, then a test | 26 | a model gives the limits, a test confirms them |
 | C. Test only | 26 | laboratory, supplier or flight data |
 | D. Literature, panel or people | 39 | literature review, model panel, authorities, partners |
@@ -45,15 +45,24 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | Tug trips and water | A-042 | Earth for Phase 0; asteroid or Moon stays open |
 | Votes in Paper 03, sources in Paper 04 | A-031, A-032 | Printed results fall in both |
 
-## Fourth batch: proposed
+## Fourth batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| To 1% of the Sun | A-050 | Out of reach as planned; 0.01% in about a century |
+| Factories with wear, sheets and imports | A-015 | At most 320, stop at 40; no fleet for beamed power |
+| Computers on board, near Earth | A-048 | Dearer than the ground at every launch price expected |
+| Losses that ignore distance | A-049 | 0.81 AU stands; trigger is now a loss rate |
+| Early conclusions from all three proposals | A-047 | Script repaired, list made. Rewriting needs the Databricks machine |
+| Tugs in regular service, with a dense search for windows | A-046 | still running |
+
+## Fifth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Tugs in regular service, with a dense search for windows | A-046 | rq-0-52, rq-0-89 | more than six years per delivery: the fleet grows by half, or two targets are served in turn |
-| Arrays with their load on board, near Earth | A-048 | rq-1-11 | dearer than a ground data centre at any launch price we expect: then Phase 2 has no goal |
-| Factories with the 3% link, film life and emitter sheets | A-015 | rq-2-34 | the number for wear exceeds what can be built |
-| Losses that ignore distance: failures, dust, folding, electronics | A-049 | rq-2-2, rq-1-19 | above ~80% of all losses: the orbit bet falls |
-| Early conclusions written again from all three proposals | A-047 | – | a bet leans on a conclusion that changes. Needs the Databricks machine |
+| How fast industrial equipment copies itself (literature review, outside researcher) | A-050 | rq-2-38 | slower than one doubling in five years: growth to 0.01% takes centuries |
+| A collector without a laser sheet: mass, cost, factory time | A-051 | rq-2-38, rq-2-34 | nothing in Phase 2 needs the sheet: it leaves the reference design |
+| One ring, stacked rings or crossing orbits | A-045 | rq-2-30 | 100,000 units fit in rings that never cross: film and explorer follow |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
@@ -177,7 +186,7 @@ rq-1-49, rq-2-19, rq-2-26.
 
 ## All open questions by group
 
-### A. Model can answer (75)
+### A. Model can answer (76)
 
 - rq-0-4 Dedicated launches vs rideshare opportunities
 - rq-0-8 Optimal fleet composition: homogeneous vs specialized
@@ -249,6 +258,7 @@ rq-1-49, rq-2-19, rq-2-26.
 - rq-2-35 How should the ground receivers be built up, and who has to say yes?
 - rq-2-36 Can a collector membrane send a laser beam across 1.7 AU?
 - rq-2-37 Which route should bring space power to Earth first: swarm, geostationary arrays or ground solar?
+- rq-2-38 What would it take to catch 1% of the Sun's light?
 - rq-3a-3 Inter-layer latency and consensus protocols for light-hour scale distributed computing
 - rq-3a-5 Gas giant atmospheric mining feasibility for swarm construction
 - rq-3b-3 Thermonuclear jet helium isotope economics and fuel cycle optimization

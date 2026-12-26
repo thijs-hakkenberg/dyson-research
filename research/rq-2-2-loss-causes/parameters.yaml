@@ -1,0 +1,63 @@
+# Inputs of publications/scripts/loss_causes_model.py against the literature. Compiled 2026-12-26.
+# basis: measured | computed | analogue | not-found. Everything measured is about satellites near the Earth, none about a 50,000 m2 sheet.
+
+parameters:
+  - key: early_loss
+    used: [0.005, 0.03, 0.15]
+    supported: [0.000, 0.04]
+    conditions: "satellites; 0.2-2.3% in large fleets, 3-4% in the first 30 days in a mixed group 1981-2000. Sails: 1 of 7 tore on opening (80% range 4-37%)"
+    basis: analogue
+    sources: ["planet4589 constellation statistics", "Langer thesis", "arXiv:2411.12492"]
+
+  - key: random_loss_a_year
+    used: [0.001, 0.010, 0.050]
+    supported: [0.0003, 0.017]
+    conditions: "loss of the whole satellite. 0.1-0.3% Starlink since 2021 (after launch, without control), 1.7% Starlink 2019-2020, 0.07% OneWeb, below 0.33% Iridium Next (90% confidence: no loss in 688 satellite-years), 1.6% first Iridium generation, 0.65% on average over 15 years for 1,584 satellites, 1.7% Fox et al."
+    basis: analogue
+    sources: ["planet4589 constellation statistics", "Langer thesis", "arXiv:2603.25835"]
+    note: "3.5% of the 2023 satellites a year were lowered or died; that includes planned retirement and is an upper bound."
+
+  - key: share_from_environment
+    used: [0.05, 0.20, 0.34]
+    supported: [0.08, 0.34]
+    conditions: "anomalies, not losses; includes charging in geostationary orbit, which the swarm does not meet in that form"
+    basis: analogue
+    sources: ["RADC-TR-85-229", "Lao and Wade 2024"]
+
+  - key: share_from_parts
+    used: [0.10, 0.24, 0.45]
+    supported: [0.16, 0.24]
+    conditions: "parts, and parts with quality"
+    basis: analogue
+    sources: ["RADC-TR-85-229"]
+
+  - key: heat_of_electronics
+    used: "0.3-0.7 eV; feels 0-50% of the change in film temperature"
+    supported: null
+    basis: not-found
+    sources: []
+
+  - key: dust_with_distance
+    used: [1.3, 1.8, 3.0]
+    supported: [1.3, 2.0]
+    basis: measured
+    sources: ["10.1017/S0074180900066912", "arXiv:2104.09974"]
+
+  - key: area_and_grain_that_end_a_unit
+    used: "5-100 m2; 1-100 mg"
+    supported: null
+    basis: not-found
+    sources: []
+
+  - key: cosmic_rays_with_distance
+    used: "no change"
+    supported: "2-7% less per AU inward"
+    basis: measured
+    sources: ["arXiv:1905.01052"]
+
+  - key: loss_rate_of_large_sheets
+    used: "same as satellites"
+    supported: null
+    conditions: "largest flown 200 m2; no fleet; a few unit-years in all"
+    basis: not-found
+    sources: ["arXiv:2411.12492", "eoPortal IKAROS"]

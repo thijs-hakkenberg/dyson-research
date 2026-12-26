@@ -56,8 +56,8 @@ actions:
     waits_on: panel
     items: [bom-2-4, bom-2-5, bom-2-1, bom-2-2, bom-2-3]
     next: 'On the Databricks machine: node scripts/run-reassessment.js --phase=phase-2 --panel=latest, then --synthesize'
-    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83]
-    updated: '2026-12-25'
+    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83, P2-F14, CI-94, CI-96, CI-97, CI-99]
+    updated: '2026-12-26'
   - id: A-006
     title: 'Phase 3a and 3b re-assessed: thrust, power balance, unit counts, costs and sizes agree'
     sources: [CI-01, CI-02, CI-03, CI-04, CI-05, CI-06, CI-07, CI-09, CI-11, CI-13, CI-14, CI-23, CI-24, CI-25, CI-52, CI-54, CI-55, CI-56, CI-57, CI-58, CI-60]
@@ -141,11 +141,11 @@ actions:
     title: 'Factory number includes the emitter sheet, imported parts and factory life'
     sources: [P2-F03, CI-39, CI-49, CI-85]
     route: simulation
-    state: todo
     rq: [rq-2-34, rq-1-44, rq-0-45]
     items: [bom-2-3]
-    next: 'Add stiff laser tiles to swarm_buildup_model.py: about 3.9 million per sheet, link 3.2% after film heat. Wear alone then takes 1,700 (950-2,900) factories at 0.81 AU'
-    updated: '2026-12-25'
+    state: done
+    evidence: [publications/data/factory-fleet/SUMMARY.md]
+    updated: '2026-12-26'
 
   # ── Others ──
   - id: A-016
@@ -402,33 +402,64 @@ actions:
     title: 'The tug fleet is sized on regular service, with waits for windows from a dense search'
     sources: [CI-89, CI-90]
     route: simulation
-    state: todo
+    state: doing
     rq: [rq-0-52, rq-0-89]
     items: [bom-0-4]
     next: 'Dense search of departures for the ten best metal targets over one full repeat period; then schedule tugs with water_trips.py, also with two targets in turn, and correct the thrust rule in phase0_chain_model.py'
-    updated: '2026-12-25'
+    updated: '2026-12-26'
   - id: A-047
     title: 'Conclusions that a bet leans on are written from all three proposals, and the script records ties'
     sources: [CI-86, CI-87]
     route: edit
-    state: todo
-    next: 'First run-discussion.js: vary the list order, record ties, pass every proposal. Then list which bets lean on the first 20 conclusions and rewrite those on the Databricks machine'
-    updated: '2026-12-25'
+    state: waiting
+    waits_on: external
+    evidence: [publications/data/paper03-recount/REWRITE-LIST.md]
+    next: 'Script repaired (dyson, branch content/fourth-batch). On the Databricks machine: rewrite rq-1-42, rq-0-14, rq-1-24, rq-0-18 and rq-0-11 first, with the command in the list'
+    updated: '2026-12-26'
   - id: A-048
     title: 'It is known whether arrays with their load on board, near Earth, are worth a phase'
     sources: [CI-83, CI-84]
     route: simulation
-    state: todo
     rq: [rq-1-11, rq-2-37]
     items: [bom-2-1]
-    next: 'Cost of a computing array per delivered W against a ground data centre with firm power, same dates and life; launch price as the main axis'
-    updated: '2026-12-25'
+    state: done
+    evidence: [publications/data/onboard-load/SUMMARY.md, publications/data/onboard-load/SOURCES.md]
+    updated: '2026-12-26'
   - id: A-049
     title: 'The share of collectors lost to causes that ignore distance from the Sun has a source'
     sources: [CI-91]
     route: literature
-    state: todo
     rq: [rq-2-2, rq-1-19]
     items: [bom-2-1]
-    next: 'Failure records of large constellations and solar arrays: electronics, mechanisms, dust, early failures; the orbit bet falls above about 80%'
-    updated: '2026-12-25'
+    state: done
+    evidence: [publications/data/loss-causes/SUMMARY.md, research/rq-2-2-loss-causes/analysis.md]
+    updated: '2026-12-26'
+
+  # ── From the fourth batch of studies, 2026-12-26 ──
+  - id: A-050
+    title: 'It is known what growing the swarm to a real share of the Sun takes'
+    sources: [CI-24, CI-25, CI-55, CI-56, CI-101]
+    route: simulation
+    rq: [rq-2-38, rq-1-49, rq-2-30]
+    items: [bom-2-1, bom-2-3]
+    state: waiting
+    waits_on: external
+    evidence: [publications/data/one-percent/SUMMARY.md, publications/handover/rq-2-38-industrial-doubling-time-metastudy.md]
+    next: 'Model done. The literature review of doubling times is with an outside researcher; when it is back, rerun with its range'
+    updated: '2026-12-26'
+  - id: A-051
+    title: 'The reference collector has a version without the laser sheet'
+    sources: [CI-83, CI-100]
+    route: simulation
+    state: todo
+    rq: [rq-2-38, rq-2-34]
+    items: [bom-2-1]
+    next: 'Mass, cost, factory time and common materials of a collector that uses its power on board'
+    updated: '2026-12-26'
+  - id: A-052
+    title: 'The plan has one launch price per date, with a range, and every trigger uses it'
+    sources: [CI-98]
+    route: edit
+    state: todo
+    next: 'Take the forecasts for 2026-2040 from publications/data/onboard-load/SOURCES.md, choose a middle and a range per date, then check the triggers of the lunar items and of made-in-space parts'
+    updated: '2026-12-26'
