@@ -209,3 +209,21 @@ findings:
       The share of losses that ignore distance is assumed, and it decides how much the orbit matters.
     question: >
       What should Phase 2 build, for whom, and how many? What collector life can you support with a test?
+
+  # Added 2026-12-26 from studies A-015, A-048, A-049 and A-050. Where it differs from P2-F03 or P2-F13, use this.
+  - id: P2-F14
+    kind: contradiction
+    severity: blocking
+    items: [bom-2-3, bom-2-1]
+    title: 'Factories can carry a swarm that uses its power on board, not one that sends it to Earth, and the copy time rests on an assumed number'
+    evidence:
+      - 'publications/data/factory-fleet: 3,800 factories (1,900-8,700) for the wear of 1 TW on Earth, 92 (50-190) for 1 TW on board'
+      - 'A copy takes 19 months (10-37) with 90% of the time on it, 57 (30-111) at the 30% in the consensus (CI-94)'
+      - 'Imported parts for 320 factories and their collectors: about 260,000 t, in no cost (CI-97)'
+      - 'publications/data/onboard-load: computers on board near Earth cost 1.4-1.5 times the ground at $20-150 per kg to orbit'
+      - 'publications/data/loss-causes: satellites lose 0.1-1.7% a year; no large sheet has a record (CI-99)'
+      - 'publications/data/one-percent: 1% of the Sun is out of reach with this collector; indium and polymer run out (CI-100)'
+    analysis: >
+      Machinery made per kilogram of factory a year (0.66, range 0.34-1.25) decides the copy time and has no measurement behind it.
+    question: >
+      How much machinery can one factory make a year, with which evidence, how many factories should there be, and when should copying stop?
