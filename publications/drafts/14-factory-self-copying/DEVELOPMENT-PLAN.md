@@ -2,28 +2,33 @@
 
 Plan of 26 December 2026. Nothing of the paper is written. This lists what we have, what we must dive into, and what could sink it.
 
-**Working title:** *How fast can industry copy itself? An upper bound from input-output tables, and what is missing for a factory in space.*
+**Working title:** *How fast can a factory copy itself? What history, one real plant and a list of machines say.*
 
 ## Why it matters
 
 Every plan for a Dyson swarm, ours too, rests on machines that make machines. Papers in the field assume doubling times from weeks to a few years, mostly without a measurement. If the time is 2 years, 0.01% of the Sun takes about a century.
 At 17 years it takes nearly five. No other number in our plan moves the end date this much.
 
-## The claim we could defend
+## The claim we could defend (rewritten after the first two checks, 26 December)
 
-1. **No one has measured it.** A review (rq-2-38) found no plant with its own weight and its yearly output of equipment side by side.
-2. **There is a yardstick without weights.** An industry that makes nothing but its own machines has a largest growth rate that can be read from national tables. For the US it is a doubling in 1.4 years with people for free, 2.0 (1.7-2.5) with assumed robots, 2.6 with buildings (A-053).
-3. **Looking at one factory misleads.** Leaving out its suppliers gives 0.9 years.
-4. **Space makes it slower, by a factor nobody knows.** At 2.8 times the machines per product the doubling takes 5 years. The paper shows which parts of that factor matter and how to measure them.
+**The first check took away what we thought was new.** The growth rate of a robot economy from US tables was published in May 2026, in more detail than ours (`research/rq-2-38-prior-work/`). We cite it and do not claim it. What is left, in order of strength:
 
-Claim 2 is the possible new part. Von Neumann, Leontief and later authors computed such rates for people-run economies. **Whether anyone did it with robots for labour, or for self-copying factories, must be searched before we claim it.**
+1. **The method is tested on history, and it is no ceiling.** In fast growth US factories needed about half as many extra machines as the tables say; with idle machines taken out 0.65 to 0.93 times as many (A-054). We found no such test elsewhere. It does not reach the speeds that matter: the war saw machines grow 14% a year, a two-year doubling is 35%.
+2. **A real plant can be counted.** At Mazak's Minokamo plant in 1986 each machine tool made about 50 machine tools a year (A-056). Machining is quick; material is slow.
+3. **In space the ore decides.** A list of steps from rock to machine gives 0.74 kg per kg a year on lunar highland rock, 1.1 on mare rock and 1.3 with a metal asteroid (A-056, A-058). The lunar plant in the literature makes an alloy that is four fifths silicon; per tonne of iron it is nearly five times as heavy as it looks.
+4. **Real robot systems cost about six times what the earlier work assumes**: 0.85 dollars per dollar of yearly pay (0.57-1.28) for jobs robots do now (A-055).
+
+**Is there a paper? Yes, but a smaller and different one:** not "we computed how fast", but "what history, one real plant and a list of machines say about how fast". Claim 2 rests on one visit and claim 3 on one abstract; both need more before it can be written.
 
 ## What we have
 
 | Piece | Where | State |
 |---|---|---|
 | Review of doubling times | `research/rq-2-38-doubling-time/` | made by one AI reviewer; main figures checked by us, five sources not |
-| Growth rate from US tables | `publications/data/own-growth/` | first version, one country, 71 industries |
+| Growth rate from US tables | `publications/data/own-growth/` | first version; the earlier work is better, use it as the check |
+| Test on history | `publications/data/growth-history/` | done for 1939-44 and 1973-2023; state plants of the war from a second-hand figure |
+| Robots per job | `publications/data/robots-per-job/` | for jobs robots do now |
+| List of steps with weights | `publications/data/factory-machine-list/` | first version, one line from a real plant |
 | Growth of a fleet with wear, delay, spares, imports | `publications/data/factory-fleet/` | machinery per kg a year is assumed |
 | What a doubling time means for the swarm | `publications/data/one-percent/` | done for 1.1 to 16.6 years |
 | Factory design | bom-2-3, 2,400 t, 90-98% made in space | from language models; no list of machines with weights |
@@ -71,14 +76,15 @@ Claim 2 is the possible new part. Von Neumann, Leontief and later authors comput
 
 ## Order of work
 
-1. Literature search for claim 2 (economics: von Neumann growth, dynamic Leontief, turnpike; engineering: self-replicating factories). **Decides whether there is a paper.**
-2. Test on the 1939 and 1947 tables. **Decides whether the method holds.**
-3. Detailed and foreign tables; robots per job.
-4. Machine list with weights, then the line-by-line model.
-5. Letters to plants, and the first stage of the weighing, at the same time as 3 and 4 because answers take long.
-6. Write; review by models with `run-peer-review.js`; then an input-output economist and a production engineer. **No draft goes out before a person from each field has read it.**
+1. ~~Literature search~~ done: not new, see above. A person repeats it in economics journals before anything is sent.
+2. ~~Test on history~~ done for the war and for 1973-2023. Still to do: open Field 2023 and Gordon 1969 for the plants of the state.
+3. ~~Weight of a refinery~~ first version done (A-058), from an abstract. **The full text of Guerrero-Gonzalez and Zabel 2023 must be read, or the authors asked,** before the silicon point is published.
+4. **More plants.** Geneva Steel's mill has a weight (A-059). Steel plants sold and moved are the best source of weights; machine tool plants need letters.
+5. The list with real machines line by line, checked by a production engineer.
+6. The first stage of the weighing experiment, alongside.
+7. Write; review by models with `run-peer-review.js`; then an input-output economist and a production engineer. **No draft goes out before a person from each field has read it.**
 
-Steps 1 to 3 can be done here. Step 4 needs a panel or a production engineer to check the list. Step 5 needs people.
+From here most steps need people: the full text, letters to plants, a production engineer.
 
 **Where it could go:** a journal of industrial ecology or economic systems for claims 1 to 3; a space journal such as Acta Astronautica for the whole. To choose after step 1.
 

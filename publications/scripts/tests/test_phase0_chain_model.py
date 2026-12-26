@@ -127,3 +127,44 @@ def test_modelled_flyby_legs_run_node_to_node(tmp_path):
     assert g['in'][0, 0] == pytest.approx(2032.5 * 365.25) and g['in'][0, 1] == pytest.approx(374.8)
     assert best_cycle(g, 5.0, 1.0, 1.0, 0.0)[0] == pytest.approx((1.5 * 365.25 + 300 + 74.8 + 104.8) / 365.25)
     assert 'A' not in load_model_legs(str(path), burns=(150,)) or len(load_model_legs(str(path), burns=(150,))['A'][0.0]['in']) == 0
+
+
+# --- options of A-046: thrust losses (CI-90) and tugs in regular service (CI-89) ---------------
+
+import json  # noqa: E402
+import os  # noqa: E402
+
+from phase0_chain_model import LOSS_MAX, thrust_loss  # noqa: E402
+from phase0_cost_risk import ROOT  # noqa: E402
+
+
+def test_default_options_reproduce_the_archived_bet():
+    from run_phase0_chain_v2 import run
+    data = os.path.join(ROOT, 'publications', 'data')
+    old = json.load(open(os.path.join(data, 'phase0-chain', 'direct-halo-120-c5-y5.json')))['places']['0']['cycle <=5 yr']['full']['6.25 yr']
+    c = ChainSettings(trajectory='optimised', replacements=True, flyby_legs=os.path.join(data, 'nea-trajectories', 'legs-direct-halo-120-p0-c5-y5.csv'),
+                      flyby_burns_ms=(150, 300), leg_cap=5.0, max_cycle_years=5.0, ops_years=(6.25, 6.25))
+    assert run(BOM, c) == old
+
+
+def test_thrust_loss_is_nothing_at_the_study_mass_and_grows_for_a_heavier_tug():
+    legs = np.array([[0.0, 300.0, 4.0, 0.3], [0.0, 300.0, 4.0, 0.7]])
+    assert np.allclose(thrust_loss(legs, 1.0), legs)
+    heavy = thrust_loss(legs, 0.8)
+    assert 4.0 < heavy[0, 2] < 4.4
+    assert len(heavy) == 1 or heavy[1, 3] <= LOSS_MAX
+    assert len(thrust_loss(legs, 0.6)) == 1  # 0.7 / 0.6 is more thrust than there is
+    assert thrust_loss(legs, 1.3)[0, 2] < 4.0
+
+
+def test_a_heavier_payload_has_fewer_targets_under_the_loss_rule():
+    c = replace(OPT, thrust_rule='loss')
+    light, heavy = simulate(BOM, replace(c, payload_t=(150, 150))), simulate(BOM, replace(c, payload_t=(300, 300)))
+    assert heavy['targets_sampled'] < light['targets_sampled']
+
+
+def test_service_rows_set_fleet_and_start_of_deliveries():
+    kw = dict(payload_t=(200, 200), product_t_per_yr=(1200, 1200), ops_years=(10, 10), **SMALL)
+    r = simulate(BOM, ChainSettings(service=((5.5, 4.5, 4.5, 3.0),), **kw))
+    assert r['fleet']['P50'] == np.ceil(6 * 5.5) + 2
+    assert r['delivered_kt']['P50'] == pytest.approx(1.2 * (10 - 1.5 - 3.0), rel=0.02)
