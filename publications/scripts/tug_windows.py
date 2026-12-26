@@ -5,7 +5,7 @@ Three parts:
              the solver, the tug, the lunar flyby table and the time allowances of rq-0-52 (run_trajectory_flyby_model.py, halo node);
   schedules  a tug's state is its place and the day. Waiting is allowed, so being earlier is never worse. For one target the earliest
              return is therefore the best schedule; `best_plan` (dynamic programming over all leg dates) is exact for any set of targets;
-  fleet      loads leave the asteroid as the plant makes them; the smallest fleet is the largest number of tugs away at once.
+  fleet      loads leave the asteroid no sooner than the plant makes them; the smallest fleet is found by trying.
 
 Days are counted from 2000.0 (JD 2451545). Screening model: two-body legs, patched flyby, power as at 1 AU.
 """
@@ -299,33 +299,50 @@ def single_cycle(net, target=None, first=(2030.0, 2040.0)):
 
 # --------------------------------------------------------------------------- fleet
 
-def fleet_for_plants(net, targets, start, years, rate_t, load_t):
-    """Tugs needed to carry off everything the plants at these targets make (equal shares), with the windows as they are.
-    start: day the plants start. A load is ready every load_t / share years. Each load takes the leg that brings it home first; its tug
-    left the node on the last leg that is there in time. These are fixed intervals of time and any tug can do any of them, so the smallest
-    fleet is the largest number that overlap. Loads home after start + years are not flown.
-    Returns dict(fleet, loads, lag: mean years from ready to home, first: years from start to the first delivery)."""
+def haul(net, targets, start, years, rate_t, load_t, tugs):
+    """Loads home by the end of a run with a given number of tugs. The plants at these targets start on day `start` and share the output;
+    a load is ready every load_t / share years. Loads are served in the order they are ready, each by the tug that brings it home first; of tugs
+    that do equally well, the one that came home last. Tugs may leave the node before the plant starts.
+    Returns (days of return, years each load waited and flew)."""
     end = start + years * YEAR
-    spans, lags, back = [], [], []
-    for t in targets:
+    every = load_t / (rate_t / len(targets)) * YEAR
+    loads = sorted((start + every * k, t) for t in targets for k in range(1, int(years * YEAR / every) + 1))
+    free = np.full(tugs, -np.inf)
+    back, lag = [], []
+    late = set()
+    for ready, t in loads:
+        if t in late:
+            continue
         o, r = net.sets[t]['out'], net.sets[t]['in']
-        by = np.argsort(o[:, 1], kind='stable')
-        arr, leave = o[by, 1], np.maximum.accumulate(o[by, 0])
-        every = load_t / (rate_t / len(targets)) * YEAR
-        for ready in start + every * np.arange(1, int(years * YEAR / every) + 1):
-            j = net.home(t, ready)
-            if j < 0 or r[j, 1] > end:
-                break  # later loads are home no sooner
-            k = np.searchsorted(arr, r[j, 0] - net.stay + 1e-9) - 1
-            if k < 0:
-                continue
-            spans.append((leave[k], r[j, 1] + net.turn))
-            back.append(r[j, 1])
-            lags.append(r[j, 1] - ready)
-    if not spans:
+        i = net.soon[t]['out'][np.searchsorted(o[:, 0], free - 1e-9)]
+        there = np.where(i >= 0, o[i, 1], np.inf) + net.stay
+        j = net.soon[t]['in'][np.searchsorted(r[:, 0], np.maximum(there, ready) - 1e-9)]
+        home = np.where(j >= 0, r[j, 1], np.inf)
+        best = home.min()
+        if best > end:
+            late.add(t)  # later loads from here are home no sooner
+            continue
+        k = np.nonzero(home <= best + 1e-9)[0]
+        k = k[np.argmax(free[k])]
+        free[k] = best + net.turn
+        back.append(best)
+        lag.append((best - ready) / YEAR)
+    return np.sort(back), np.array(lag)
+
+
+def fleet_for_plants(net, targets, start, years, rate_t, load_t, share=0.95, most=120):
+    """The smallest fleet that brings home `share` of what a fleet without limit would, by the end of the run.
+    Returns dict(fleet, loads, lag: mean years from ready to home, first: years from start to the first delivery)."""
+    count = lambda n: len(haul(net, targets, start, years, rate_t, load_t, n)[0])
+    top = count(most)
+    if not top:
         return {'fleet': 0, 'loads': 0, 'lag': np.nan, 'first': np.nan}
-    ev = sorted([(s, 1) for s, _ in spans] + [(e, -1) for _, e in spans])  # on one day, tugs that return come before tugs that leave
-    return {'fleet': int(np.cumsum([e[1] for e in ev]).max()), 'loads': len(spans), 'lag': float(np.mean(lags)) / YEAR, 'first': (min(back) - start) / YEAR}
+    lo, hi = 0, most
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        lo, hi = (lo, mid) if count(mid) >= share * top else (mid, hi)
+    back, lag = haul(net, targets, start, years, rate_t, load_t, hi)
+    return {'fleet': hi, 'loads': len(back), 'lag': float(lag.mean()), 'first': (back[0] - start) / YEAR}
 
 
 # --------------------------------------------------------------------------- one station: legs thinned as the direct solve found

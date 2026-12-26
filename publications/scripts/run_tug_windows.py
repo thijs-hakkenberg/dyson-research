@@ -176,6 +176,21 @@ def grid_check():
     return res
 
 
+def by_load():
+    """Years per delivery with 150, 225 and 300 t on board, each with its own legs: every other date, 2030 to 2048."""
+    res = {}
+    for n in CHECKS:
+        L = every_other(T.read_legs(leg_file(n))[n])
+        sets = {225: {k: a[a[:, 0] < day(2048.0)] for k, a in L.items()}}
+        sets |= {q: T.read_legs(leg_file(n, f'load{q}'))[n] for q in (150, 300) if os.path.exists(leg_file(n, f'load{q}'))}
+        res[n] = {}
+        for q in sorted(sets):
+            net = net_of({n: sets[q]}, [n])
+            tr = [net.run(day(s), day(2050.0)) for s in STARTS[::3]] if net.sets else []
+            res[n][f'{q} t'] = {'single_cycle': round(float(T.single_cycle(net)), 2) if net.sets else None, 'years_per_delivery': pct([T.service(t) for t in tr]) if tr else None}
+    return res
+
+
 def groups(legs, names, sizes=(2, 3)):
     """Tugs that may go to any of a set of targets, against taking turns, and against the simple rule."""
     single = {n: median(net_of(legs, [n])) for n in names}
@@ -348,6 +363,7 @@ def main():
                           'one_station': pct([r['one_station']['5.0 km/s']['years_per_delivery'][1] if r['one_station']['5.0 km/s']['years_per_delivery'] else np.nan for r in ten]),
                           'one_station_moon_30d': pct([r['one_station']['5.0 km/s moon_30d']['years_per_delivery'][1] if r['one_station']['5.0 km/s moon_30d']['years_per_delivery'] else np.nan for r in ten])}
     res['grid_check'] = grid_check()
+    res['by_load'] = by_load()
     res['groups'] = groups(legs, names)
     fit, test = thrust_data()
     if len(fit):

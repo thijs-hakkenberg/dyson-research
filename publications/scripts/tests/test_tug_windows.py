@@ -100,11 +100,24 @@ def test_a_second_target_never_hurts_and_turns_follow_the_order():
 def test_fleet_is_rate_times_interval():
     """Little's law: with windows once every S years and a trip of T < S, everything made in S years leaves at once."""
     net = T.Network({'x': periodic(4.6, copies=30)})
-    r = T.fleet_for_plants(net, ['x'], 0.0, 100.0, rate_t=1125.0, load_t=225.0)
-    assert r['fleet'] == pytest.approx(5 * 4.6, abs=1.01)
+    r = T.fleet_for_plants(net, ['x'], 0.0, 100.0, rate_t=1125.0, load_t=225.0, share=0.98)
+    assert r['fleet'] == pytest.approx(5 * 4.6, abs=1.5)
     net3 = T.Network({'x': periodic(3.0, copies=40)})
-    r3 = T.fleet_for_plants(net3, ['x'], 0.0, 100.0, rate_t=1125.0, load_t=225.0)
-    assert r3['fleet'] == pytest.approx(5 * 6.0, abs=1.01)  # two groups, each back for every second window
+    r3 = T.fleet_for_plants(net3, ['x'], 0.0, 100.0, rate_t=1125.0, load_t=225.0, share=0.98)
+    assert r3['fleet'] == pytest.approx(5 * 6.0, abs=1.5)  # two groups, each back for every second window
+
+
+def test_haul_conserves_loads_and_more_tugs_never_bring_less():
+    rng = np.random.default_rng(3)
+    net = random_net(rng, targets=2, n=40)
+    last = 0
+    for tugs in (1, 2, 4, 8, 60):
+        back, lag = T.haul(net, ['0', '1'], 200.0, 8.0, 1000.0, 225.0, tugs)
+        assert len(back) <= 8.0 * 1000 / 225 and (lag > 0).all() and (back <= 200.0 + 8.0 * Y).all()
+        assert len(back) >= last
+        last = len(back)
+    one = T.haul(net, ['0'], -1e4, 40.0, 1e6, 225.0, 1)[0]  # product without limit: one tug does what the best plan does
+    assert len(one) == len(T.Network({'0': net.sets['0']}).run(-np.inf, -1e4 + 40.0 * Y))
 
 
 def test_thinning_keeps_the_share_that_the_direct_solve_kept():
@@ -149,6 +162,5 @@ def test_quick_mismatch_is_the_same_flight():
     r0, v0 = (np.ravel(x) for x in earth_state(np.array([2462000.0])))
     rf, vf = (np.ravel(x) for x in kepler_state(1.2, 0.2, 3.0, 40.0, 60.0, 10.0, 2461000.0, np.array([2462500.0])))
     X = np.random.default_rng(0).normal(0, 1e-4, (5, 63))
-    original = getattr(O, '_original_mismatch', O._mismatch)
     for end in ('start', 'end'):
-        assert np.allclose(original(X, r0, v0, rf, vf, 500.0, 20, end), T.quick_mismatch(X, r0, v0, rf, vf, 500.0, 20, end), atol=1e-11)
+        assert np.allclose(O._mismatch(X, r0, v0, rf, vf, 500.0, 20, end), T.quick_mismatch(X, r0, v0, rf, vf, 500.0, 20, end), atol=1e-11)
