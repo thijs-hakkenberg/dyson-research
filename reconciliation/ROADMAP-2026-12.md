@@ -54,7 +54,7 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | Computers on board, near Earth | A-048 | Dearer than the ground at every launch price expected |
 | Losses that ignore distance | A-049 | 0.81 AU stands; trigger is now a loss rate |
 | Early conclusions from all three proposals | A-047 | Script repaired, list made. Rewriting needs the Databricks machine |
-| Tugs in regular service, with a dense search for windows | A-046 | still running |
+| Tugs in regular service, with a dense search for windows | A-046 | 5.7 years per delivery and 31 tugs for any good asteroid; 4.5 and 25 if chosen for its windows |
 
 ## Fifth batch: done 2026-12-26
 
@@ -88,6 +88,7 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 |---|---|---|---|
 | Where to put the first factory: poles, mare or metal asteroid, with night, power and hauling | A-061 | rq-2-34, rq-1-44 | mare or asteroid copies more than a third faster after hauling: the site moves |
 | A few large sites against many small factories | A-062 | rq-2-34, rq-2-38 | a site of 20,000 t copies more than a fifth faster: the unit of the plan changes |
+| Scheduled tug legs solved from the station, for the three or four best asteroids | A-064 | rq-0-52, rq-0-89 | the best asteroid needs more than five years per delivery |
 | Spacing and dead units while the swarm is still small | A-063 | rq-2-30, rq-1-6 | no spacing at 0.1% of the Sun gives a dead unit 100 days |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
