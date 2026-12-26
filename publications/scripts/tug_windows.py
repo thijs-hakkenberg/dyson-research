@@ -1,0 +1,304 @@
+"""Cargo tugs in regular service: dense search for windows, and exact schedules over 30 years (A-046, rq-0-52, rq-0-89).
+
+Three parts:
+  legs       every departure date over 36 years on a fine grid, seeded from impulsive transfers and solved as low-thrust legs with
+             the solver, the tug, the lunar flyby table and the time allowances of rq-0-52 (run_trajectory_flyby_model.py, halo node);
+  schedules  a tug's state is its place and the day. Waiting is allowed, so being earlier is never worse. For one target the earliest
+             return is therefore the best schedule; `best_plan` (dynamic programming over all leg dates) is exact for any set of targets;
+  fleet      loads leave the asteroid as the plant makes them; the smallest fleet is the largest number of tugs away at once.
+
+Days are counted from 2000.0 (JD 2451545). Screening model: two-body legs, patched flyby, power as at 1 AU.
+"""
+
+from __future__ import annotations
+
+import csv
+import gzip
+from dataclasses import dataclass
+
+import numpy as np
+
+YEAR = 365.25
+J2000 = 2451545.0
+FIRST, LAST = 2030.0, 2066.0  # leg departures
+STAY, TURN = 60.0, 0.0  # days at the asteroid and at the node: the terms of phase0_chain_model.py
+MOON_DV = 0.135  # km/s per leg, median of rq-0-52's check with the Moon's gravity
+COLUMNS = ('target', 'leg', 'depart_day', 'tof_days', 'revs', 'burn_ms', 'allowance_days', 'dv_kms', 'thrust_fraction', 'vinf_kms')
+
+
+def synodic(a_au):
+    """Years after which target and Earth are in the same relative place."""
+    p = np.asarray(a_au, float) ** 1.5
+    return 1.0 / np.abs(1.0 - 1.0 / p)
+
+
+# --------------------------------------------------------------------------- windows
+
+def pick_cells(dv, tofs, accel, caps=(5.0, 6.5), slack=0.5, duty=0.85, burn=0.3):
+    """Cells (departure, flight time) worth solving, from a table of impulsive velocity changes: on every date the local minima over
+    flight time, and for each cap the shortest flight the tug has thrust for."""
+    fits = dv * 1e3 <= accel * duty * tofs[None, :] * 86400.0
+    good = (dv <= max(caps) - burn + slack) & fits
+    pad = np.pad(np.where(fits, dv, np.inf), ((0, 0), (1, 1)), constant_values=np.inf)
+    keep = good & (pad[:, 1:-1] <= pad[:, :-2]) & (pad[:, 1:-1] < pad[:, 2:])
+    for cap in caps:
+        ok = fits & (dv <= cap - burn)
+        rows = np.nonzero(ok.any(1))[0]
+        keep[rows, ok[rows].argmax(1)] = True
+    return np.argwhere(keep)
+
+
+def impulsive_legs(el1, step=10.0, tof_step=20.0, burn=0.3, allowance=74.8, accel=None):
+    """All legs of one target by the impulsive table alone: a quick screen. Same layout as solved legs."""
+    from nea_accessibility import TUG_IN, TUG_OUT
+    from trajectory_opt import impulsive_tables
+    t = J2000 + np.arange((FIRST - 2000) * YEAR, (LAST - 2000) * YEAR, step)
+    tofs = np.arange(80.0, 1001.0, tof_step)
+    one = {k: np.asarray([v]) for k, v in el1.items()}
+    res = {}
+    for leg, veh in (('out', TUG_OUT), ('in', TUG_IN)):
+        dv = impulsive_tables(one, t, tofs, leg == 'out', credits=(1.5,))[1.5][0][0]
+        cells = pick_cells(dv, tofs, veh.accel, slack=0.0)
+        v = dv[cells[:, 0], cells[:, 1]]
+        tf = v * 1e3 / (veh.accel * 0.85 * tofs[cells[:, 1]] * 86400)
+        res[leg] = np.column_stack([t[cells[:, 0]] - J2000, tofs[cells[:, 1]], np.full(len(v), allowance), v + burn, tf])
+    return res
+
+
+def solve_legs(el1, name, step=10.0, tof_step=20.0, offset=0.0, mass_t=(175.0, 330.0), modes=((300, 60), (300, 105)), all_modes=False,
+               first=FIRST, last=LAST, legs=('out', 'in')):
+    """Low-thrust legs of one target on a grid of dates, by the solver of rq-0-52 against the pooled halo reach table.
+    The quickest way past the Moon is tried first; the slower ones only if it fails or costs more than 5 km/s (all_modes: always)."""
+    import run_trajectory_flyby_model as F
+    from nea_accessibility import TUG_IN, TUG_OUT
+    from trajectory_opt import impulsive_tables, low_thrust_leg, seed_velocities
+    t = J2000 + np.arange((first - 2000) * YEAR, (last - 2000) * YEAR, step) + offset
+    tofs = np.arange(80.0, 1001.0, tof_step)
+    one = {k: np.asarray([v]) for k, v in el1.items()}
+    rows, tried = [], 0
+    for leg, veh, mass in (('out', TUG_OUT, mass_t[0]), ('in', TUG_IN, mass_t[1])):
+        if leg not in legs:
+            continue
+        out = leg == 'out'
+        accel = veh.accel * veh.mass_kg / (mass * 1e3)
+        tab, which = impulsive_tables(one, t, tofs, out, credits=(1.5,))[1.5]
+        for d, k in pick_cells(tab[0], tofs, accel):
+            r1, vs1, r2, vs2, v1, v2 = seed_velocities(el1, t[d], tofs[k], out, True, int(which[0][d, k]))
+            if not np.all(np.isfinite(v1)):
+                continue
+            for mode in modes:
+                te = t[d] if out else t[d] + tofs[k]
+                rc = F.reach(mode, te, r1 if out else r2, not out)
+                res = low_thrust_leg(r1, vs1, r2, vs2, tofs[k], accel, 0.85, seed=(v1, v2), free_end='start' if out else 'end', reach=rc)
+                tried += 1
+                if res.ok and res.dv_kms + mode[0] / 1e3 <= 7.0:
+                    rows.append((name, leg, t[d] - J2000, tofs[k], int(which[0][d, k]), mode[0], mode[1] + F.MOON_WAIT_DAYS,
+                                 res.dv_kms + mode[0] / 1e3, res.thrust_fraction, res.vinf_kms))
+                    if rows[-1][7] <= 5.0 and not all_modes:
+                        break
+    return rows, tried
+
+
+def write_legs(path, rows):
+    with (gzip.open if path.endswith('.gz') else open)(path, 'wt', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(COLUMNS)
+        for r in rows:
+            w.writerow([r[0], r[1], round(r[2], 2), round(r[3], 1), r[4], r[5], round(r[6], 1), round(r[7], 3), round(r[8], 3), round(r[9], 3)])
+
+
+def read_legs(*paths):
+    """{target: {'out'|'in': array(depart day, flight, allowance, velocity change, thrust fraction)}}"""
+    legs = {}
+    for p in paths:
+        for r in csv.DictReader((gzip.open if p.endswith('.gz') else open)(p, 'rt')):
+            d = legs.setdefault(r['target'], {'out': [], 'in': []})
+            d[r['leg']].append(tuple(float(r[k]) for k in ('depart_day', 'tof_days', 'allowance_days', 'dv_kms', 'thrust_fraction')))
+    return {t: {k: np.array(v).reshape(-1, 5) for k, v in d.items()} for t, d in legs.items()}
+
+
+# --------------------------------------------------------------------------- schedules
+
+def usable(legs, cap=5.0, moon_dv=0.0, margin=1.0):
+    """Node-to-asteroid and asteroid-to-node times of the legs within the cap: arrays (leaves, arrives, velocity change), by leaving day.
+    margin: largest thrust fraction allowed (legs are solved at the tug's own mass, so 1 by default)."""
+    res = {}
+    for leg, a in legs.items():
+        a = a[(a[:, 3] + moon_dv <= cap) & (a[:, 4] <= margin)]
+        off = a[:, 2] if leg == 'out' else 0.0
+        end = 0.0 if leg == 'out' else a[:, 2]
+        b = np.column_stack([a[:, 0] - off, a[:, 0] + a[:, 1] + end, a[:, 3] + moon_dv])
+        res[leg] = b[np.argsort(b[:, 0], kind='stable')]
+    return res
+
+
+def _soonest(a):
+    """For legs sorted by leaving day: index of the earliest arrival among legs from k on."""
+    idx = np.empty(len(a) + 1, int)
+    idx[-1] = -1
+    for k in range(len(a) - 1, -1, -1):
+        j = idx[k + 1]
+        idx[k] = k if j < 0 or a[k, 1] <= a[j, 1] else j
+    return idx
+
+
+@dataclass
+class Trip:
+    target: str
+    leave: float
+    arrive: float
+    depart: float
+    back: float
+    out_dv: float
+    in_dv: float
+
+
+class Network:
+    """The legs of one or more targets, ready for scheduling. sets: {target: usable(...)}"""
+
+    def __init__(self, sets, stay=STAY, turn=TURN):
+        self.stay, self.turn = stay, turn
+        self.sets = {t: s for t, s in sets.items() if len(s['out']) and len(s['in'])}
+        self.soon = {t: {k: _soonest(s[k]) for k in s} for t, s in self.sets.items()}
+
+    def home(self, t, day):
+        """Index of the return leg that reaches the node first, for a tug that can leave target t from `day`; -1 if none."""
+        i = np.searchsorted(self.sets[t]['in'][:, 0], day - 1e-9)
+        return self.soon[t]['in'][i]
+
+    def earliest(self, day, targets=None):
+        """The trip that is back at the node first, for a tug ready on `day`. Among equal returns it leaves as late as it can."""
+        best = None
+        for t in targets or self.sets:
+            o, r = self.sets[t]['out'], self.sets[t]['in']
+            i = self.soon[t]['out'][np.searchsorted(o[:, 0], day - 1e-9)]
+            if i < 0:
+                continue
+            j = self.home(t, o[i, 1] + self.stay)
+            if j >= 0 and (best is None or r[j, 1] < best[2][1]):
+                best = (t, o, r[j])
+        if best is None:
+            return None
+        t, o, r = best
+        ok = np.nonzero((o[:, 0] >= day - 1e-9) & (o[:, 1] + self.stay <= r[0] + 1e-9))[0]
+        k = ok[-1]
+        return Trip(t, o[k, 0], o[k, 1], r[0], r[1], o[k, 2], r[2])
+
+    def next_departure(self, day, targets=None):
+        """The simple rule: take the next leg that leaves for any target (the quickest of that day), then the next leg home."""
+        best = None
+        for t in targets or self.sets:
+            o = self.sets[t]['out']
+            i = np.searchsorted(o[:, 0], day - 1e-9)
+            if i < len(o) and (best is None or (o[i, 0], o[i, 1]) < (best[1][0], best[1][1])):
+                best = (t, o[i])
+        if best is None:
+            return None
+        t, o = best
+        r = self.sets[t]['in']
+        j = np.searchsorted(r[:, 0], o[1] + self.stay - 1e-9)
+        return Trip(t, o[0], o[1], r[j, 0], r[j, 1], o[2], r[j, 2]) if j < len(r) else None
+
+    def run(self, day, end, rule='earliest', turns=None):
+        """Trips of one tug from `day`, all back by `end`. turns: visit these targets in this order, over and over."""
+        trips = []
+        while True:
+            t = [turns[len(trips) % len(turns)]] if turns else None
+            r = (self.earliest if rule == 'earliest' else self.next_departure)(day, t)
+            if r is None or r.back > end:
+                return trips
+            trips.append(r)
+            day = r.back + self.turn
+
+    def best_plan(self, day, end, dv_weight=0.0, last_day=False):
+        """Exact: the plan with most deliveries back by `end`, by dynamic programming over all leg dates, latest first.
+        dv_weight: deliveries given up per km/s (a small one only breaks ties: least propellant). last_day: ties go to the plan that ends first.
+        Returns (deliveries, trips)."""
+        ev = []  # (leaving day, kind, target, index)
+        for t, s in self.sets.items():
+            ev += [(d, 0, t, k) for k, d in enumerate(s['out'][:, 0])] + [(d, 1, t, k) for k, d in enumerate(s['in'][:, 0])]
+        ev.sort(key=lambda e: e[0], reverse=True)
+        node, site = [(np.inf, 0.0, None)], {t: [(np.inf, -np.inf, None)] for t in self.sets}  # (from day, value, leg), days falling
+        days_node, days_site = [-np.inf], {t: [-np.inf] for t in self.sets}  # negated days, rising, for bisection
+        from bisect import bisect_right
+
+        def at(days, table, day):
+            return table[bisect_right(days, -day + 1e-9) - 1]
+
+        for d, kind, t, k in ev:
+            leg = self.sets[t]['in' if kind else 'out'][k]
+            if kind:  # leaves the asteroid: worth one delivery and what follows at the node
+                if leg[1] > end:
+                    continue
+                v = 1.0 + at(days_node, node, leg[1] + self.turn)[1] - dv_weight * leg[2] - (1e-9 * leg[1] if last_day else 0.0)
+                tab, days = site[t], days_site[t]
+            else:
+                v = at(days_site[t], site[t], leg[1] + self.stay)[1] - dv_weight * leg[2]
+                tab, days = node, days_node
+            if v > tab[-1][1] + 1e-12:
+                tab.append((d, v, (t, k)))
+                days.append(-d)
+        # read the plan back
+        trips, now = [], day
+        while True:
+            _, v, o = at(days_node, node, now)
+            if o is None:
+                break
+            t, k = o
+            lo = self.sets[t]['out'][k]
+            _, _, (t, j) = at(days_site[t], site[t], lo[1] + self.stay)
+            li = self.sets[t]['in'][j]
+            trips.append(Trip(t, lo[0], lo[1], li[0], li[1], lo[2], li[2]))
+            now = li[1] + self.turn
+        return len(trips), trips
+
+
+def service(trips):
+    """(years from the first delivery to the last, per delivery after the first), nan with fewer than two."""
+    return (trips[-1].back - trips[0].back) / YEAR / (len(trips) - 1) if len(trips) > 1 else np.nan
+
+
+def single_cycle(net, target=None, first=(2030.0, 2040.0)):
+    """Shortest one round trip (years) that leaves the node in the given years: the measure of rq-0-52 and the chain model."""
+    best = np.inf
+    for t in [target] if target else net.sets:
+        o, r = net.sets[t]['out'], net.sets[t]['in']
+        for k in np.nonzero((o[:, 0] >= (first[0] - 2000) * YEAR) & (o[:, 0] < (first[1] - 2000) * YEAR))[0]:
+            j = net.home(t, o[k, 1] + net.stay)
+            if j >= 0:
+                best = min(best, r[j, 1] - o[k, 0])
+    return best / YEAR
+
+
+# --------------------------------------------------------------------------- fleet
+
+def fleet_for_plant(net, target, start, years, rate_t, load_t, transit_first=True):
+    """Tugs needed to carry off everything a plant at one target makes, with the windows as they are.
+    start: day the plant starts; loads are ready every load_t / rate_t years. Each load takes the leg that brings it home first; its tug
+    left the node on the last leg that is there in time. These are fixed intervals of time, so the smallest fleet is the largest number that
+    overlap. Loads home after start + years do not count. Returns dict(fleet, mean number away, day of every delivery)."""
+    o, r = net.sets[target]['out'], net.sets[target]['in']
+    end = start + years * YEAR
+    lead = np.full(len(o), -np.inf)
+    spans, back = [], []
+    by_arrival = np.argsort(o[:, 1], kind='stable')
+    arr, lv = o[by_arrival, 1], np.maximum.accumulate(o[by_arrival, 0])
+    n = 1
+    while True:
+        ready = start + n * load_t / rate_t * YEAR
+        n += 1
+        if ready > end:
+            break
+        j = net.home(target, ready)
+        if j < 0 or r[j, 1] > end:
+            break
+        k = np.searchsorted(arr, r[j, 0] - net.stay + 1e-9) - 1
+        if k < 0:
+            continue
+        spans.append((lv[k], r[j, 1] + net.turn))
+        back.append(r[j, 1])
+    if not spans:
+        return {'fleet': 0, 'away': 0.0, 'back': np.array([])}
+    ev = sorted([(s, 1) for s, _ in spans] + [(e, -1) for _, e in spans], key=lambda x: (x[0], x[1]))
+    level = np.cumsum([e[1] for e in ev])
+    return {'fleet': int(level.max()), 'away': float(sum(e - s for s, e in spans) / (max(e for _, e in spans) - min(s for s, _ in spans))), 'back': np.sort(back)}

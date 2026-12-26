@@ -1,0 +1,130 @@
+"""Tugs in regular service (A-046): schedules against brute force and hand cases, fleet as overlap, legs against the archive."""
+
+import csv
+import itertools
+import os
+import sys
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+import tug_windows as T  # noqa: E402
+
+Y = T.YEAR
+
+
+def arr(rows):
+    """rows of (leaves, arrives, velocity change) in days."""
+    a = np.array(rows, float).reshape(-1, 3)
+    return a[np.argsort(a[:, 0], kind='stable')]
+
+
+def periodic(s_years, out_y=1.0, back_y=2.0, copies=12):
+    """One window out and one window home in every synodic period; the way home opens as soon as the tug has stayed 60 days."""
+    k = np.arange(copies) * s_years * Y
+    o = np.column_stack([k, k + out_y * Y, np.full(copies, 4.0)])
+    d = k + out_y * Y + 60.0
+    return {'out': o, 'in': np.column_stack([d, d + back_y * Y, np.full(copies, 4.0)])}
+
+
+def random_net(rng, targets=2, n=5):
+    sets = {}
+    for t in range(targets):
+        lo, li = rng.uniform(0, 3000, n), rng.uniform(0, 3500, n)
+        sets[str(t)] = {'out': arr(np.column_stack([lo, lo + rng.uniform(100, 500, n), rng.uniform(3, 5, n)])),
+                        'in': arr(np.column_stack([li, li + rng.uniform(100, 700, n), rng.uniform(3, 5, n)]))}
+    return T.Network(sets)
+
+
+def brute(net, day, end):
+    """Most deliveries by trying every sequence of legs."""
+    best = 0
+    for t, s in net.sets.items():
+        for o in s['out']:
+            if o[0] < day:
+                continue
+            for r in s['in']:
+                if r[0] >= o[1] + net.stay and r[1] <= end:
+                    best = max(best, 1 + brute(net, r[1] + net.turn, end))
+    return best
+
+
+def test_synodic_period_of_known_orbits():
+    assert T.synodic(1.523679) == pytest.approx(2.135, abs=0.005)  # Mars
+    assert T.synodic(0.723332) == pytest.approx(1.599, abs=0.005)  # Venus
+
+
+def test_a_trip_longer_than_one_period_waits_for_the_second():
+    """Hand case: a trip of 1 + 60 days + 2 years. It fits in a period of 4.6 years, not in one of 3."""
+    for s, expect in ((4.6, 4.6), (3.0, 6.0), (1.7, 3.4)):
+        net = T.Network({'x': periodic(s)})
+        assert T.service(net.run(0.0, 30 * Y)) == pytest.approx(expect, abs=0.01)
+        assert T.single_cycle(T.Network({'x': periodic(s)}), first=(2000, 2010)) == pytest.approx(3 + 60 / Y, abs=0.01)
+
+
+def test_plan_equals_brute_force_and_earliest_return_is_best_for_one_target():
+    rng = np.random.default_rng(5)
+    for k in range(60):
+        net = random_net(rng, targets=1 + k % 2)
+        best = brute(net, 0.0, 3600.0)
+        assert net.best_plan(0.0, 3600.0)[0] == best
+        assert len(net.run(0.0, 3600.0)) == best  # the node is the only place where trips meet, so this holds for more targets too
+        assert len(net.run(0.0, 3600.0, rule='next')) <= best
+
+
+def test_plan_is_flyable_and_the_tie_break_saves_propellant():
+    rng = np.random.default_rng(8)
+    for _ in range(40):
+        net = random_net(rng, targets=2, n=8)
+        n0, trips = net.best_plan(0.0, 3600.0, dv_weight=1e-4)
+        early = net.run(0.0, 3600.0)
+        assert n0 == len(early)
+        day = 0.0
+        for t in trips:
+            assert t.leave >= day and t.depart >= t.arrive + net.stay and t.back <= 3600.0
+            day = t.back + net.turn
+        assert sum(t.out_dv + t.in_dv for t in trips) <= sum(t.out_dv + t.in_dv for t in early) + 1e-9
+
+
+def test_a_second_target_never_hurts_and_turns_follow_the_order():
+    a, b = periodic(3.0), periodic(3.0)
+    for s in b.values():
+        s[:, :2] += 1.6 * Y  # its windows lie between those of the first
+    one, two = T.Network({'a': a}), T.Network({'a': a, 'b': b})
+    assert T.service(two.run(0.0, 30 * Y)) < T.service(one.run(0.0, 30 * Y))
+    assert [t.target for t in two.run(0.0, 25 * Y, turns=('a', 'b'))][:4] == ['a', 'b', 'a', 'b']
+
+
+def test_fleet_is_rate_times_interval():
+    """Little's law: with windows once every S years and a trip of T < S, everything made in S years leaves at once."""
+    net = T.Network({'x': periodic(4.6, copies=30)})
+    r = T.fleet_for_plant(net, 'x', 0.0, 100.0, rate_t=1125.0, load_t=225.0)
+    assert r['fleet'] == pytest.approx(5 * 4.6, abs=1.01)
+    net3 = T.Network({'x': periodic(3.0, copies=40)})
+    r3 = T.fleet_for_plant(net3, 'x', 0.0, 100.0, rate_t=1125.0, load_t=225.0)
+    assert r3['fleet'] == pytest.approx(5 * 6.0, abs=1.01)  # two groups, each back for every second window
+
+
+def test_cells_respect_thrust_and_cap():
+    tofs = np.arange(100.0, 1000.0, 50.0)
+    dv = np.tile(np.abs(tofs - 500.0) / 100.0 + 2.0, (3, 1))
+    cells = T.pick_cells(dv, tofs, accel=2.2e-4)
+    assert {c[1] for c in cells} >= {8}  # the minimum at 500 days
+    for d, k in cells:
+        assert dv[d, k] * 1e3 <= 2.2e-4 * 0.85 * tofs[k] * 86400 and dv[d, k] <= 6.7
+
+
+def test_a_leg_agrees_with_the_archive():
+    """The dense solver is the solver of rq-0-52: on dates the archive has, dense legs are no dearer than the archived one."""
+    import water_trips as W
+    path = os.path.join(W.HERE, '..', 'data', 'tug-windows', 'legs', '382875.csv.gz')
+    new, old = T.read_legs(path)['382875'], W.load_legs()['382875']
+    worse = []
+    for leg in ('out', 'in'):
+        for d in old[leg][old[leg][:, 3] <= 4.9]:
+            n = new[leg]
+            near = n[(np.abs(n[:, 0] - d[0]) <= 10) & (n[:, 1] + n[:, 2] <= d[1] + d[2] + 30)]
+            worse.append(near[:, 3].min() - d[3] if len(near) else 9.0)
+    assert np.mean(np.array(worse) <= 0.1) >= 0.9
