@@ -172,7 +172,7 @@ Prices are those of the chain model and carry its spread. Schedule results repea
 **Bet:** five years, one station, 24–25 tugs stands, **if the asteroid is chosen on years per delivery**. **Revisit when** the chosen asteroid needs more than five years per delivery on directly solved legs from the real station, or surveys
 leave no metal-bearing asteroid under five years. Then buy 31 tugs or open a second site.
 
-**Changes in the plan:** the gate for the target asks "at most five years per delivery in regular service" beside "cycle of five years"; keep "20 asteroids" for single trips only, since about 7 meet five years in service, and let the owner of the gate set a number for service;
+**Changes in the plan:** the gate for the target asks "at most five years per delivery in regular service" beside "cycle of five years"; keep "20 asteroids" for single trips, and add "three surveyed asteroids with metal at five years or less in service" (three is our proposal: two sites and a spare);
 drop "about 1.5 times too few"; tug count depends on the run: 12–14 for 6.25 years, 24–25 for a steady rate.
 
 **Proposed issues.** (1) Apophis is on its orbit from before 2029 in the rq-0-52 screens and leg files; every leg to it leaves after 2030. (2) The parts list has 14 tugs, a steady 1,150 t a year needs 24 or more.
