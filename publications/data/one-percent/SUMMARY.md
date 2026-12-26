@@ -40,11 +40,30 @@ Years from the end of Phase 2, quickest source by median. "never" = share of dra
 **Up to about 0.001% copying sets the pace. At 0.01% heat already does in most draws at Mercury and the Moon, and at 0.1% rock joins in.** So 0.01% is the natural next goal: 3.7e14 collectors, 3.7 billion times Phase 2
 (32 doublings).
 
+## With the pace that real industry showed (26 December, after the review)
+
+An outside review (`research/rq-2-38-doubling-time/`) found **no measured value for the number that sets the pace**, and no industry that doubled in one to two years on its own means.
+We therefore ran the model at the doubling times real industry did show. Years from the end of Phase 2 with material from Mercury, P10 / **P50** / P90; horizon 4,000 years; 0.25 kg/m2, first column 0.62.
+
+| Doubling time | Seen in | 2.25 PW | 0.001% | 0.01% | 0.01% never |
+|---|---|---|---|---|---|
+| 1.1 years | aircraft floor space in wartime, supplied from outside | 14 / **17** / 20 | 35 / **40** / 51 | 49 / **71** / 154 | 6% |
+| 2.2 | solar module output, supplied from outside | 25 / **30** / 36 | 63 / **69** / 79 | 78 / **93** / 168 | 7% |
+| 5 | the limit in our brief | 52 / **64** / 76 | 131 / **146** / 160 | 150 / **172** / 279 | 9% |
+| 7.3 | all machine tools in the US, 1940-45 | 76 / **93** / 111 | 187 / **210** / 230 | 209 / **239** / never | 11% |
+| 10.7 | middle of three whole stocks | 104 / **125** / 153 | 257 / **291** / 322 | 289 / **330** / never | 14% |
+| 16.6 | all machinery in the world, 2000-19 | 140 / **176** / 215 | 357 / **416** / 468 | 405 / **476** / never | 16% |
+
+- **0.01% of the Sun takes one to five centuries**, not "about a century". The century needs a pace that no industry has kept up by itself.
+- **The conclusion on 1% does not move**: heat, rock and elements stop it, and slower copying does not help.
+- Our own middle, 0.66 kg of machinery per kg a year, equals a doubling in about two years. Doubling in 7.3 years asks for 0.20 (0.16-0.25).
+- Check: 27 doublings of 7.3 years are 200 years; the model gives 210 for 0.001%. Twice the draws and another seed give 241 instead of 239.
+- From the Moon everything takes 10 to 30% longer at the slow paces, since the start is the same but solar panels weigh more there.
+
 ## What decides it
 
 - **Up to 0.001%: how much machinery a factory makes per kg of itself** (0.66 kg a year, 0.34-1.25; A-015, assumed there). The doubling time is 1.9 years (1.1-3.4) at Mercury, 2.1 (1.3-3.8) near the Moon and 3.7 (1.9-9.3) in the
-  belt, where weak sunlight needs 7.7 times the solar panels. This has full effort on copying; A-015 gives 2.5 years (1.1-11) with whole copies. No measurement stands behind it: that is the subject of the brief
-  `publications/handover/rq-2-38-industrial-doubling-time-metastudy.md`.
+  belt, where weak sunlight needs 7.7 times the solar panels. This has full effort on copying; A-015 gives 2.5 years (1.1-11) with whole copies. No measurement stands behind it; a review found none (above).
 - **At 0.1%: radiators first** (rank correlation 0.58 for temperature, 0.43 for cover), then recycling (0.38), the launcher (0.30) and speed of film making (0.23).
 - **100 times more factories at the start saves 10 to 30 years and moves no limit.**
 - **Assumed:** wear of factories, delay, share of rock used, recycling, radiators, receivers, digging heat, heat carried off by the rock, power share of a factory.
@@ -90,7 +109,7 @@ and at 0.1% the belt does better. Beyond 1% only Mercury has the mass, once its 
 
 | Bet | Reconsider when |
 |---|---|
-| If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun (3.7e14 collectors)**, about a century on, not 1% | doubling proves slower than 5 years (meta-study); a user for that power is named, which nobody has done |
+| If the swarm grows beyond Phase 2, its next goal is **0.01% of the Sun (3.7e14 collectors)**, one to five centuries on, not 1% | the first copies of a factory show the pace; a user for that power is named, which nobody has done |
 | 1% is an outlook with conditions: a collector of 0.25 kg/m2 or less, launch near 98% efficient, 99% recycling, no indium, no polymer | one of these is shown on the ground |
 | The source stays open between Mercury, Moon and belt | a measured heat of digging and loading; a launcher tested above 95%; a view on what may be taken apart |
 | Collectors for growth carry no laser sheet: it is 60% of the mass | a user far from the swarm pays for the beam |
@@ -113,7 +132,8 @@ rq-2-30 (dead units), CONSENSUS-ISSUES CI-24, CI-25, CI-56, and the homepage sen
 ```
 cd publications/scripts
 python run_one_percent.py -v                  # about a minute, two processes
-python -m pytest tests/test_one_percent.py    # 17 tests
+python run_one_percent_pace.py                # 15 s, doubling times from the review
+python -m pytest tests/test_one_percent.py    # 18 tests
 ```
 
 ## Sources
