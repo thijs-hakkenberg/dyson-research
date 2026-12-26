@@ -513,26 +513,55 @@ actions:
     title: 'The weight of a refinery per tonne of metal a year has a source, for lunar rock and for a metal asteroid'
     sources: [P2-F14, P2-F15, CI-94, CI-103]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-1-44]
     items: [bom-2-3, bom-1-8]
-    next: 'Metal and glass per tonne of oxygen from published lunar plant designs; smelting of nickel-iron as the other case; steel works on Earth as a check'
+    evidence: [publications/data/refinery-weight/SUMMARY.md]
     updated: '2026-12-26'
   - id: A-059
-    title: 'Three to five real plants are counted: their machines against what they make in a year'
+    title: 'It was searched which real plants can be counted: one steel mill with a weight, no second machine tool plant'
     sources: [P2-F15, CI-103]
     route: literature
-    state: todo
+    state: done
     rq: [rq-2-38]
     items: [bom-2-3]
-    next: 'Trip reports of the 1980s and maker histories for machine tools, castings, steel and motors; open Field 2023 and Gordon 1969; letters to plants need the owner'
+    evidence: [publications/data/plant-counts/SUMMARY.md]
     updated: '2026-12-26'
   - id: A-060
     title: 'The swing of a dead collector dies out, with a film that bends'
     sources: [CI-102]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-30, rq-1-41]
     items: [bom-2-1]
-    next: 'Passive damper by weight and time; bending film with uneven ageing; how the unit gets from edge-on to facing the Sun when its computer dies'
+    evidence: [publications/data/damped-swing/SUMMARY.md]
+    updated: '2026-12-26'
+
+  # ── From the seventh batch of studies, 2026-12-26 ──
+  - id: A-061
+    title: 'The site of the first factory follows from ore, night, power and hauling'
+    sources: [P2-F14, P2-F15, CI-94]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-1-44]
+    items: [bom-2-3]
+    next: 'Poles, mare and metal asteroid with the ore figures of A-058; full text of Guerrero-Gonzalez and Zabel 2023 first'
+    updated: '2026-12-26'
+  - id: A-062
+    title: 'It is known whether a few large sites copy themselves faster than many small factories'
+    sources: [P2-F15, CI-103]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-2-38]
+    items: [bom-2-3]
+    next: 'Scale rule per line of the list, against longer building time and one site to lose'
+    updated: '2026-12-26'
+  - id: A-063
+    title: 'The spacing of a small swarm gives a dead unit enough time'
+    sources: [CI-102]
+    route: simulation
+    state: todo
+    rq: [rq-2-30, rq-1-6]
+    items: [bom-2-1]
+    next: 'Rope of A-045 at 0.01-1% of the Sun with a wider spacing than the rule; time for a dead unit and cost in steering'
     updated: '2026-12-26'

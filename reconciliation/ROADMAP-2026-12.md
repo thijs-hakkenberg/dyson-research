@@ -74,13 +74,21 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | A list of machines with weights | A-056 | 0.74 kg per kg a year (0.50–1.02), decided by the refinery |
 | A collector that fails while facing the Sun; force of a rope | A-057 | Works on paper with a 20 m boom, if the swing is damped |
 
-## Seventh batch: proposed
+## Seventh batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| Weight of a refinery | A-058 | 0.5 / 0.2 / 0.1 t per t for highland, mare, metal asteroid |
+| More plants counted | A-059 | One steel mill with a weight; no second machine tool plant |
+| Damper for a dead collector | A-060 | Swing gone in one to two days; uneven ageing is the limit |
+
+## Eighth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Weight of a refinery per tonne of metal, from lunar rock and from a metal asteroid | A-058 | rq-2-34, rq-1-44 | over 1 t per t a year for both: the factory bet stops |
-| More plants counted: machine tools, castings, steel, motors | A-059 | rq-2-38 | plants need ten times what Minokamo needed: the list falls |
-| Damper and bending film for the collector that faces the Sun | A-060 | rq-2-30, rq-1-41 | no damping within a year: dead units must be collected within weeks |
+| Where to put the first factory: poles, mare or metal asteroid, with night, power and hauling | A-061 | rq-2-34, rq-1-44 | mare or asteroid copies more than a third faster after hauling: the site moves |
+| A few large sites against many small factories | A-062 | rq-2-34, rq-2-38 | a site of 20,000 t copies more than a fifth faster: the unit of the plan changes |
+| Spacing and dead units while the swarm is still small | A-063 | rq-2-30, rq-1-6 | no spacing at 0.1% of the Sun gives a dead unit 100 days |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
