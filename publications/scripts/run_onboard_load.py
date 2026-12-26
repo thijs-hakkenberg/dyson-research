@@ -181,6 +181,11 @@ def main(n=20_000, seed=1):
             out["saving_if_the_seller_is_right"][f"{name}, launch {L:.0f}"] = {"usd_per_w_year": q(save), "wins": round(float((save > 0).mean()), 4),
                 "gw_to_earn_back_25_billion_in_15_years": round(25 * float(M.crf(15)) / med, 1) if med > 0 else None}
 
+    out["mark_usd_per_w_in_orbit"] = {}
+    for w in ("own_firm", "gas_on_site"):                    # few losses, seller's mass: everything in orbit may cost this much
+        z = seller(low, 0.0, hw=300.0)
+        out["mark_usd_per_w_in_orbit"][w] = q((M.ground(low, w)["total"] - z["it"] - z["ops"]) / (z["hardware"] / z["usd_per_w"]))
+
     # stability and second method
     p2, p3 = M.draw(2 * n, seed), M.draw(n, seed + 7)
     out["stability_ratio_at_150"] = {"double": q(M.space(p2, 150.0)["total"] / M.ground(p2)["total"]), "other_seed": q(M.space(p3, 150.0)["total"] / M.ground(p3)["total"])}
