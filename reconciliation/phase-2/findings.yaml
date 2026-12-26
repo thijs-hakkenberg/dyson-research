@@ -227,3 +227,18 @@ findings:
       Machinery made per kilogram of factory a year (0.66, range 0.34-1.25) decides the copy time and has no measurement behind it.
     question: >
       How much machinery can one factory make a year, with which evidence, how many factories should there be, and when should copying stop?
+
+  # Added 2026-12-26 from studies A-045, A-051 and A-053. Where it differs from earlier findings, use this.
+  - id: P2-F15
+    kind: contradiction
+    severity: blocking
+    items: [bom-2-1, bom-2-3]
+    title: 'The reference collector carries a laser sheet nothing asks for, and the factories copy faster than the whole industry of the Earth could'
+    evidence:
+      - 'publications/data/plain-collector: 12 t (8-18) without the sheet, 31 t with it; a third less factory time'
+      - 'publications/data/own-growth: US industry making only its own machines doubles in 2.0 years (1.7-2.5) with robots for people, assumed at 0.5-3 dollars per dollar of yearly wage; our model copies a factory in 19 months'
+      - 'publications/data/ring-shape: a dead unit that tumbles must be gone in about 3 days at 1% of the Sun (CI-102)'
+    analysis: >
+      No list of machines with weights exists for the factory. The Earth figure is a best case for space.
+    question: >
+      Specify the collector without a laser sheet. List the machines of one self-copying factory with weights and yearly output, and name what it cannot make.

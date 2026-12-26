@@ -80,6 +80,8 @@ We therefore ran the model at the doubling times real industry did show. Years f
 Not modelled: heat the swarm sends to Earth. Peters (2025, abstract read) finds that a sphere of solar cells that lets life on Earth go on must lie outside Earth's orbit, and warms Earth.
 At 1% and inside Earth's orbit this needs its own study.
 
+**Corrected 26 December (A-045, `../ring-shape/`).** 1% does fit on orbits that never cross, if the units form a rope: tilt and stretch of each orbit tied together. Dead units stay the limit: one that tumbles must be gone in about 3 days at 1%, not 9, but it strikes at 64 m/s.
+
 ## Against the published plans
 
 Armstrong and Sandberg (2013) take Mercury apart in 31 years. They give nine tenths of the energy to chemistry and losses. If that heat stays on the planet its surface reaches about 9,000 K. Their plan needs that work done

@@ -56,13 +56,23 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | Early conclusions from all three proposals | A-047 | Script repaired, list made. Rewriting needs the Databricks machine |
 | Tugs in regular service, with a dense search for windows | A-046 | still running |
 
-## Fifth batch: proposed
+## Fifth batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| Industry that only copies itself, from US tables | A-053 | Doubling in 2.0 years (1.7–2.5) with robots for people. Weights of real plants not found |
+| A collector without a laser sheet | A-051 | 12 t instead of 31; the sheet leaves the reference design |
+| One ring, stacked rings or crossing orbits | A-045 | One line holds 30 million units; a rope that never crosses reaches 1% of the Sun |
+| Launch price per date | A-052 | One table; the lunar trigger moves with the price |
+
+## Sixth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Weight and yearly output of real plants: a machine tool builder, a foundry, a steel works | A-053 | rq-2-38, rq-2-34 | less than 0.5 kg of machinery per kg a year: the factory bet stops at its own rule |
-| A collector without a laser sheet: mass, cost, factory time | A-051 | rq-2-38, rq-2-34 | nothing in Phase 2 needs the sheet: it leaves the reference design |
-| One ring, stacked rings or crossing orbits | A-045 | rq-2-30 | 100,000 units fit in rings that never cross: film and explorer follow |
+| Earlier work on the growth rate of self-copying industry, and a test on the US tables of 1939 and 1947 | A-054 | rq-2-38 | the method fails on 1940–45: the Earth yardstick falls, and the paper with it |
+| Robots per job: what it takes to replace the people in a factory | A-055 | rq-2-38, rq-2-34 | more than 5 dollars of robot per dollar of yearly wage: a doubling takes over 4 years |
+| A list of machines with weights for one factory that copies itself | A-056 | rq-2-34 | under 0.5 kg of machinery per kg a year: the factory bet stops |
+| A collector that fails while facing the Sun, and the force to hold a rope | A-057 | rq-2-30, rq-1-41 | no passive shape does it: growth beyond ~0.01% needs a fleet of catchers |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
