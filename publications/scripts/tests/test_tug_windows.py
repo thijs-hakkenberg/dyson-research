@@ -100,11 +100,21 @@ def test_a_second_target_never_hurts_and_turns_follow_the_order():
 def test_fleet_is_rate_times_interval():
     """Little's law: with windows once every S years and a trip of T < S, everything made in S years leaves at once."""
     net = T.Network({'x': periodic(4.6, copies=30)})
-    r = T.fleet_for_plant(net, 'x', 0.0, 100.0, rate_t=1125.0, load_t=225.0)
+    r = T.fleet_for_plants(net, ['x'], 0.0, 100.0, rate_t=1125.0, load_t=225.0)
     assert r['fleet'] == pytest.approx(5 * 4.6, abs=1.01)
     net3 = T.Network({'x': periodic(3.0, copies=40)})
-    r3 = T.fleet_for_plant(net3, 'x', 0.0, 100.0, rate_t=1125.0, load_t=225.0)
+    r3 = T.fleet_for_plants(net3, ['x'], 0.0, 100.0, rate_t=1125.0, load_t=225.0)
     assert r3['fleet'] == pytest.approx(5 * 6.0, abs=1.01)  # two groups, each back for every second window
+
+
+def test_thinning_keeps_the_share_that_the_direct_solve_kept():
+    rng = np.random.default_rng(1)
+    n = 4000
+    legs = {'out': np.column_stack([np.arange(n) * 10.0, np.full(n, 300.0), np.full(n, 75.0), np.full(n, 4.0), np.full(n, 0.5)])}
+    res = T.thin(legs, {'out': np.array([[np.inf, 0.0], [0.0, 0.0], [0.5, -30.0], [np.inf, 0.0]])}, rng)['out']
+    assert len(res) / n == pytest.approx(0.5, abs=0.03)
+    assert set(np.round(res[:, 3], 6)) == {4.0, 4.5} and set(res[:, 2]) == {75.0, 45.0}
+    assert res[res[:, 3] == 4.5][0, 4] == pytest.approx(0.5 * 4.5 / 4.0)
 
 
 def test_cells_respect_thrust_and_cap():
@@ -116,15 +126,29 @@ def test_cells_respect_thrust_and_cap():
         assert dv[d, k] * 1e3 <= 2.2e-4 * 0.85 * tofs[k] * 86400 and dv[d, k] <= 6.7
 
 
-def test_a_leg_agrees_with_the_archive():
-    """The dense solver is the solver of rq-0-52: on dates the archive has, dense legs are no dearer than the archived one."""
+def test_dense_legs_hold_what_the_archive_holds():
+    """The solver is the one of rq-0-52, the grid another: near each archived leg there is a dense one about as cheap, and adding the archive
+    to the dense legs does not change the time per delivery."""
+    import run_tug_windows as R
     import water_trips as W
-    path = os.path.join(W.HERE, '..', 'data', 'tug-windows', 'legs', '382875.csv.gz')
-    new, old = T.read_legs(path)['382875'], W.load_legs()['382875']
+    new, old = T.read_legs(R.leg_file('382875'))['382875'], W.load_legs()['382875']
     worse = []
     for leg in ('out', 'in'):
         for d in old[leg][old[leg][:, 3] <= 4.9]:
             n = new[leg]
             near = n[(np.abs(n[:, 0] - d[0]) <= 10) & (n[:, 1] + n[:, 2] <= d[1] + d[2] + 30)]
             worse.append(near[:, 3].min() - d[3] if len(near) else 9.0)
-    assert np.mean(np.array(worse) <= 0.1) >= 0.9
+    assert np.mean(np.array(worse) <= 0.3) >= 0.85
+    dense = R.median(R.net_of({'x': new}, ['x']))
+    assert R.median(R.net_of({'x': R.merge(new, old)}, ['x'])) == pytest.approx(dense, abs=0.1)
+
+
+def test_quick_mismatch_is_the_same_flight():
+    import trajectory_opt as O
+    from nea_accessibility import earth_state, kepler_state
+    r0, v0 = (np.ravel(x) for x in earth_state(np.array([2462000.0])))
+    rf, vf = (np.ravel(x) for x in kepler_state(1.2, 0.2, 3.0, 40.0, 60.0, 10.0, 2461000.0, np.array([2462500.0])))
+    X = np.random.default_rng(0).normal(0, 1e-4, (5, 63))
+    original = getattr(O, '_original_mismatch', O._mismatch)
+    for end in ('start', 'end'):
+        assert np.allclose(original(X, r0, v0, rf, vf, 500.0, 20, end), T.quick_mismatch(X, r0, v0, rf, vf, 500.0, 20, end), atol=1e-11)

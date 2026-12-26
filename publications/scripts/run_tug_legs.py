@@ -1,12 +1,13 @@
 """Dense legs for the tug schedules of A-046, one file per target; a target that is already there is skipped.
 
-    python run_tug_legs.py                        # the ten targets of the plan and the extra ones; about five minutes each, one process
-    python run_tug_legs.py --check                # finer and shifted grids, all flyby modes, for three targets
+    python run_tug_legs.py                        # the ten targets of the plan and five more; 2 to 10 minutes each, one process
+    python run_tug_legs.py --check                # finer dates and flight times, all ways past the Moon, for two or three targets
     python run_tug_legs.py --load=150 | --load=300  # three targets solved again for a lighter or a heavier load
     --only=99942,350523                           # some targets
+    --fresh                                       # solve again what is there
 
 Dates 2030 to 2066 every 10 days, flight times 80 to 1,000 days every 20. The study tug leaves the node at 175 t and the asteroid at 330 t.
-Writes publications/data/tug-windows/legs/<target>[-variant].csv.gz.
+Writes publications/data/tug-windows/dense-legs/<target>[-variant].csv.gz.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ import time
 import numpy as np
 
 arg = lambda k: next((a.split('=')[1] for a in sys.argv if a.startswith(f'--{k}=')), None)
-CHECK, LOAD, ONLY = '--check' in sys.argv, arg('load'), arg('only')
+CHECK, LOAD, ONLY, FRESH = '--check' in sys.argv, arg('load'), arg('only'), '--fresh' in sys.argv
 sys.argv = [sys.argv[0], '--model=halo']  # read by run_trajectory_flyby_model at import
 
 import tug_windows as T  # noqa: E402
@@ -26,9 +27,9 @@ from nea_accessibility import elements, load_catalogue, prefilter  # noqa: E402
 from run_nea_accessibility import catalogue_path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', 'data', 'tug-windows', 'legs')
+OUT = os.path.join(HERE, '..', 'data', 'tug-windows', 'dense-legs')
 PLAN_TEN = ['99942', '350523', '441304', '382875', '307564', '10302', '762379', '2015 XA352', '89136', '363305']  # rule in run_tug_windows.py
-EXTRA = []
+EXTRA = ['341843', '2006 YF', '2025 VD24', '2016 UP41', '401954']  # best of the rest in the quick screen, closing from four or more places
 CHECKS = ['382875', '762379', '350523']  # synodic period 3.1, 4.6 and 6.5 years
 G0 = 9.80665
 
@@ -51,14 +52,15 @@ def main():
     names = ONLY.split(',') if ONLY else CHECKS if CHECK or LOAD else PLAN_TEN + EXTRA
     jobs = [(n, '', {}) for n in names]
     if CHECK:
-        jobs = [(n, tag, kw) for n in names for tag, kw in (('shift5', {'offset': 5.0}), ('tof10', {'offset': 0.0, 'tof_step': 10.0, 'step': 20.0}),
-                                                           ('modes', {'step': 20.0, 'all_modes': True, 'modes': ((150, 60), (150, 90), (150, 150), (300, 60), (300, 105))}))]
-    if LOAD:
-        jobs = [(n, f'load{LOAD}', {'mass_t': masses(float(LOAD))}) for n in names]
+        jobs = [(n, 'shift5', {'offset': 5.0}) for n in names]
+        jobs += [(n, 'tof10', {'tof_step': 10.0, 'step': 20.0}) for n in names[:2]]
+        jobs += [(n, 'modes', {'step': 20.0, 'modes': ((300, 105), (150, 150), (300, 60), (150, 60), (150, 90))}) for n in names[:2]]
+    if LOAD:  # every other date of the first 18 years is enough to compare leg with leg
+        jobs = [(n, f'load{LOAD}', {'mass_t': masses(float(LOAD)), 'step': 20.0, 'last': 2048.0}) for n in names]
     el = elements_of(names)
     for n, tag, kw in jobs:
         path = os.path.join(OUT, n.replace(' ', '_') + (f'-{tag}' if tag else '') + '.csv.gz')
-        if os.path.exists(path):
+        if os.path.exists(path) and not FRESH:
             continue
         t0 = time.time()
         rows, tried = T.solve_legs(el[n], n, **kw)
