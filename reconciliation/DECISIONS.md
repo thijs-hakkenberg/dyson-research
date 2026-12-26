@@ -37,3 +37,13 @@ Asked what the swarm is for, if not power for Earth: "initially yes to power ear
 
 - **Effect.** The purpose is, initially, power for Earth. Which route serves it best is not decided here: that is
   rq-2-37, a `programme-trade` question.
+
+## D-10 · Lunar supply moves to Phase 2 (accepted by the owner, 2026-12-26)
+
+Asked whether to accept moving the three lunar items to Phase 2, so that the parts lists, phase totals and explorer can be
+updated: "yes proceed".
+
+- **Effect.** bom-1-5 (mass drivers), bom-1-8 (feedstock plant) and bom-1-9 (cargo catcher) are in Phase 2. Phase 1 goes from
+  $175B to $150B, Phase 2 goes up by $25B and still reads about $6.3T. The item numbers stay.
+- **Built only if** the trigger of rq-1-53 is met. The trigger itself is a bet from a screening model (A-013), not part of the decision.
+- **Not covered.** The other bets of the third batch, such as what Phase 2 is for.
