@@ -29,9 +29,9 @@ arrival at a fast flyby instead of a rendezvous (would shorten it).
 
 **Hand calculation.**
 
-- *Windows.* A target with period P years meets the Earth in the same relative place every S = 1/|1 - 1/P| years. The ten have S of 2.5 to 3.6 years (six of
-  them), 4.6 (one) and above 6 (two, Apophis and 2000 EA14, and one of 3.3 with a round trip that just misses).
-- *A round trip of 4.3 years does not fit in one S of 3.* The tug misses the next window and takes the one after: 2 S = 5.0 to 7.3 years. With S = 4.6 it fits:
+- *Windows.* A target with period P years meets the Earth in the same relative place every S = 1/|1 - 1/P| years. Seven of the ten have S of 2.5 to 3.6
+  years, one 4.6 (2011 CG2), two above 6 (Apophis 7.8, 2000 EA14 6.5).
+- *A round trip of 4.3 years does not fit in one S of 3.* The tug misses the next window and takes the one after: 2 S = 5.1 to 7.3 years. With S = 4.6 it fits:
   one delivery every 4.6 years. With S of 8 the windows are wide but rare: two trips in 8 years at best, one at worst.
 - *So expect* 5 to 7 years for one target, with 2 S as the rule, and a dense search changes this only where the grid missed a leg that makes
   the trip shorter than one S.

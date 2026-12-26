@@ -80,6 +80,12 @@ class ChainSettings:
     plant_life_yr: tuple = (10, 15)
     plant_replace_fraction: tuple = (0.4, 0.7)
     robot_attrition_per_yr: tuple = (0.3, 0.7)
+    # CI-90. 'ratio': the archived rule; the chosen cycle is that of the mean tug, whatever payload is drawn. 'loss': see thrust_loss; every draw
+    # flies legs its own payload, dry mass and specific impulse allow, and pays their extra velocity change
+    thrust_rule: str = 'ratio'
+    # CI-89, tugs in regular service (tug_windows.py): rows of (years of tug time per load, out Δv, in Δv, years from plant output to delivery). Takes
+    # the place of the cycles above: the first sizes the fleet, the last sets the start of deliveries, where the archived model has half a cycle
+    service: tuple = None
     isp_s: tuple = (2000, 3000)  # bom-0-4 ~2,500 s; bom-0-16 trade 3,000–3,500
     efficiency: float = 0.6
     tug_dry_t: tuple = (38, 70)  # bom-0-4 divergent views
@@ -163,10 +169,26 @@ def load_model_legs(path: str = MODEL_LEGS, burns=None) -> dict:
     return legs
 
 
-def best_cycle(g: dict, leg_cap: float, s_out: float, s_in: float, lga: float, lga_days: float = LGA_DAYS):
+# Fitted on legs of three metal targets solved again for 150 and 300 t, tested on the water targets of A-042 (run_tug_windows.py, thrust_rule)
+LOSS_C, LOSS_P, LOSS_MAX = 1.0, 2.0, 0.95
+
+
+def thrust_loss(legs, s: float):
+    """The legs (depart, tof, Δv, thrust fraction) as flown by a tug with s times the study's acceleration. A weaker tug thrusts longer,
+    further from the best point of the orbit, so Δv grows: Δv ∝ 1 + c·f^p with f the thrust fraction. Above LOSS_MAX there is no leg."""
+    a = legs.copy()
+    f = legs[:, 3]
+    a[:, 2] = legs[:, 2] * (1 + LOSS_C * (f / s) ** LOSS_P) / (1 + LOSS_C * f ** LOSS_P)
+    a[:, 3] = f / s * a[:, 2] / legs[:, 2]
+    return a[a[:, 3] <= LOSS_MAX]
+
+
+def best_cycle(g: dict, leg_cap: float, s_out: float, s_in: float, lga: float, lga_days: float = LGA_DAYS, rule: str = 'ratio'):
     """Shortest cycle (years) and its leg Δv for one target, using only legs the tug can fly:
     Δv within the cap and thrust fraction within the tug's acceleration relative to the study's."""
     o, i = g['out'], g['in']
+    if rule == 'loss':
+        o, i, s_out, s_in = thrust_loss(o, s_out), thrust_loss(i, s_in), np.inf, np.inf
     o = o[(o[:, 2] <= leg_cap) & (o[:, 3] <= 0.95 * s_out)]
     i = i[(i[:, 2] <= leg_cap) & (i[:, 3] <= 0.95 * s_in)]
     if len(o) == 0 or len(i) == 0:
@@ -197,7 +219,7 @@ def optimised_cycles(c: 'ChainSettings', dry_t: float, payload_t: float, isp_s: 
             continue
         s_out, s_in, res = thrust, thrust, None
         for _ in range(2):
-            res = best_cycle(g, c.leg_cap, s_out, s_in, lga, c.lga_days)
+            res = best_cycle(g, c.leg_cap, s_out, s_in, lga, c.lga_days, c.thrust_rule)
             if res is None:
                 break
             _, dvo, dvi = res
@@ -207,10 +229,27 @@ def optimised_cycles(c: 'ChainSettings', dry_t: float, payload_t: float, isp_s: 
             s_in = thrust * STUDY['m_in_t'] / m_in_start
             s_out = thrust * STUDY['m_out_t'] / m_out_start
         if res is not None:
-            res = best_cycle(g, c.leg_cap, s_out, s_in, lga, c.lga_days)
+            res = best_cycle(g, c.leg_cap, s_out, s_in, lga, c.lga_days, c.thrust_rule)
         if res is not None and res[0] <= c.max_cycle_years:
             rows.append((name,) + res)
     return rows
+
+
+def per_draw_cycles(c: 'ChainSettings', md, mp, isp, u):
+    """(cycle, out Δv, in Δv) for every draw, from the targets its own tug can serve. Draws are grouped in 5 payloads × 3 dry masses ×
+    3 values of specific impulse; u in 0..1 picks the target in the group's list, sorted by cycle. NaN where nothing closes."""
+    bins = lambda x, k: np.minimum(((x - x.min()) / max(np.ptp(x), 1e-9) * k).astype(int), k - 1)
+    group = bins(mp, 5) * 9 + bins(md, 3) * 3 + bins(isp, 3)
+    res, count = np.full((3, len(mp)), np.nan), np.zeros(len(mp))
+    for b in np.unique(group):
+        m = group == b
+        rows = sorted(optimised_cycles(c, float(md[m].mean()), float(mp[m].mean()), float(isp[m].mean())), key=lambda r: r[1])
+        rows = rows[:max(1, int(np.ceil(len(rows) * c.target_fraction)))]
+        if rows:
+            a = np.array([r[1:4] for r in rows])
+            res[:, m] = a[np.minimum((u[m] * len(a)).astype(int), len(a) - 1)].T
+            count[m] = len(rows)
+    return res, count
 
 
 def simulate(bom: dict, c: ChainSettings = ChainSettings()) -> dict:
@@ -219,7 +258,13 @@ def simulate(bom: dict, c: ChainSettings = ChainSettings()) -> dict:
     lines = sample_lines(bom, Settings(**{**c.cost.__dict__, 'n': n}), rng)
 
     # --- trajectories --------------------------------------------------------------------
-    if c.trajectory == 'consensus':
+    lag = None
+    if c.service is not None:
+        rows = np.asarray(c.service, float)
+        pick = rng.integers(0, len(rows), n)
+        T, dv_out, dv_in, lag = rows[pick].T
+        targets = len(rows)
+    elif c.trajectory == 'consensus':
         T = np.full(n, 3.0)
         dv_out = np.full(n, 5.0)
         dv_in = np.full(n, 5.0)
@@ -250,6 +295,10 @@ def simulate(bom: dict, c: ChainSettings = ChainSettings()) -> dict:
     md = _u(rng, c.tug_dry_t, n) * power_scale
     mp = _u(rng, c.payload_t, n)
     cargo = rng.uniform(0, 20, n)
+    unserved = 0.0
+    if c.thrust_rule == 'loss' and c.trajectory == 'optimised' and c.service is None:
+        (T, dv_out, dv_in), count = per_draw_cycles(c, md, mp, isp, (pick + 0.5) / max(1, int(np.ceil(targets * c.target_fraction))))
+        unserved, targets = float(np.isnan(T).mean()), float(np.median(count))
     m_in = (md + mp) * (np.exp(dv_in / ve) - 1)
     m_out = (md + cargo + m_in) * np.exp(dv_out / ve) - (md + cargo + m_in)
     prop_cycle = m_in + m_out
@@ -261,7 +310,7 @@ def simulate(bom: dict, c: ChainSettings = ChainSettings()) -> dict:
     # --- run length and delivered mass ---------------------------------------------------
     Y = _u(rng, c.ops_years, n)
     commissioning = rng.uniform(1, 2, n)
-    first_delivery = commissioning + T / 2
+    first_delivery = commissioning + (T / 2 if lag is None else lag)
     delivered_t = P * np.maximum(Y - first_delivery, 0)
 
     # --- imported and launched mass ------------------------------------------------------
@@ -323,22 +372,25 @@ def simulate(bom: dict, c: ChainSettings = ChainSettings()) -> dict:
     def q(x, p):
         return float(np.quantile(x[np.isfinite(x)], p)) if np.isfinite(x).any() else None
 
+    share = lambda hit: float(hit[np.isfinite(T)].mean())  # over the draws that have a target
+
     inputs = {'cycle_years': T, 'dv_in': dv_in, 'dv_out': dv_out, 'isp': isp, 'payload_t': mp, 'tug_dry_t': md,
               'product_t_per_yr': P, 'launch_price': price, 'site_power_t': site_power}
     finite = np.isfinite(per_kg_0b)
     sens = {k: float(spearmanr(v[finite], per_kg_0b[finite]).statistic) for k, v in inputs.items() if np.std(v) > 0}
     return {
         'targets_sampled': targets,
+        **({'draws_without_target': unserved} if c.thrust_rule != 'ratio' else {}),
         'fleet': {'P10': q(fleet, 0.1), 'P50': q(fleet, 0.5), 'P90': q(fleet, 0.9)},
         'propellant_per_cycle_t': {'P10': q(prop_cycle, 0.1), 'P50': q(prop_cycle, 0.5), 'P90': q(prop_cycle, 0.9)},
         'propellant_t_per_yr': {'P10': q(prop_yr, 0.1), 'P50': q(prop_yr, 0.5), 'P90': q(prop_yr, 0.9)},
         'import_ratio': {'P10': q(import_ratio, 0.1), 'P50': q(import_ratio, 0.5), 'P90': q(import_ratio, 0.9),
-                         'P(<=0.5)': float((import_ratio <= 0.5).mean()), 'P(<=0.35)': float((import_ratio <= 0.35).mean())},
-        'import_ratio_with_replacements': {'P50': q(import_ratio_all, 0.5), 'P(<=0.5)': float((import_ratio_all <= 0.5).mean())},
+                         'P(<=0.5)': share(import_ratio <= 0.5), 'P(<=0.35)': share(import_ratio <= 0.35)},
+        'import_ratio_with_replacements': {'P50': q(import_ratio_all, 0.5), 'P(<=0.5)': share(import_ratio_all <= 0.5)},
         'cycle_years': {'P10': q(T, 0.1), 'P50': q(T, 0.5), 'P90': q(T, 0.9)},
         'replacement_cost_B': {'P50': q(replace_b / 1e9, 0.5)},
         'launch_kt': {'P10': q(launch_t / 1e3, 0.1), 'P50': q(launch_t / 1e3, 0.5), 'P90': q(launch_t / 1e3, 0.9),
-                      'P(<1.3)': float((launch_t < 1300).mean()), 'P(>6)': float((launch_t > 6000).mean())},
+                      'P(<1.3)': share(launch_t < 1300), 'P(>6)': share(launch_t > 6000)},
         'propellant_share_of_launch': q(propellant_t / launch_t, 0.5),
         'delivered_kt': {'P10': q(delivered_t / 1e3, 0.1), 'P50': q(delivered_t / 1e3, 0.5), 'P90': q(delivered_t / 1e3, 0.9)},
         '0B_cost_with_contingency_B': {'P10': q(with_cont_b / 1e9, 0.1), 'P50': q(with_cont_b / 1e9, 0.5), 'P90': q(with_cont_b / 1e9, 0.9)},
@@ -346,7 +398,7 @@ def simulate(bom: dict, c: ChainSettings = ChainSettings()) -> dict:
         'per_kg_0B_base': {'P50': q(per_kg_0b_base, 0.5)},
         'per_kg_0A_and_0B': {'P50': q(per_kg_all, 0.5)},
         'earth_per_kg': {'P10': q(earth, 0.1), 'P50': q(earth, 0.5), 'P90': q(earth, 0.9)},
-        'P(0B beats Earth)': float((per_kg_0b < earth).mean()),
+        'P(0B beats Earth)': share(per_kg_0b < earth),
         'ratio_0B_to_earth': {'P10': q(per_kg_0b / earth, 0.1), 'P50': q(per_kg_0b / earth, 0.5), 'P90': q(per_kg_0b / earth, 0.9)},
         'breakeven_launch_price_per_kg': {'P10': q(breakeven, 0.1), 'P50': q(breakeven, 0.5), 'P90': q(breakeven, 0.9)},
         'sensitivity_spearman_per_kg': dict(sorted(sens.items(), key=lambda kv: -abs(kv[1]))),
