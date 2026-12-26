@@ -350,6 +350,25 @@ def fleet_and_cost(legs, sets, bom, **kw):
     return res
 
 
+def fleet_one_station(legs, sets, bom, seed=47, reps=6, **kw):
+    """As fleet_and_cost, with the station at one fixed place: the terms of the archived bet (place 0). Legs drawn at random per group, see one_station."""
+    outcomes = T.direct_outcomes([os.path.join(NEA, f'node-legs-direct-halo-120-p{p}-c5-y5-legs.csv') for p in range(8)])
+    rng, res = np.random.default_rng(seed), {}
+    for label, gs in sets.items():
+        nets = []
+        for g in gs:
+            for _ in range(reps):
+                net = net_of({n: T.thin(legs[n], outcomes, rng) for n in g}, list(g), **kw)
+                if net.sets:
+                    nets.append((g, net))
+        res[label] = {'groups': [list(g) for g in gs], 'draws': len(nets), 'years_per_delivery': pct(np.concatenate([years_per_delivery(n, starts=STARTS[::4])[:, 0] for _, n in nets]))}
+        for y in RUNS:
+            f = np.concatenate([fleet_rows(n, g, y) for g, n in nets])
+            rows = [r for g, n in nets for r in service_rows(n, g, y)]
+            res[label][f'{y} yr'] = {'working_tugs': pct(f[:, 0], 1), 'tonnes_home': pct(f[:, 1], 0), 'first_delivery_year': pct(f[:, 2]), 'chain': chain(bom, rows, y)}
+    return res
+
+
 def count_targets(dense, tg):
     """How many of the 58 targets of the bet serve a tug well, from the quick screen, set against the dense legs where both exist."""
     path = os.path.join(OUT, 'screen.json')
@@ -406,6 +425,12 @@ def main():
     res['fleet_and_cost'] = fleet_and_cost(legs, sets, bom)
     res['fleet_and_cost_moon_30d'] = fleet_and_cost(legs, sets, bom, moon=T.MOON_DV, turn=30.0)
     res['fleet_and_cost_cap_4_kms'] = fleet_and_cost(legs, sets, bom, cap=4.0)
+    at_one = sorted(names + extra, key=lambda n: (res['targets'][n]['one_station']['5.0 km/s moon_30d']['years_per_delivery'] or [99, 99])[1])
+    res['best_for_service_one_station'] = at_one
+    sets1 = {'one target, any of the ten': [[n] for n in names], 'one target, one of the three best': [[n] for n in at_one[:3]],
+             'pair of the best two': [at_one[:2]], 'pair of the best two without Apophis': [[n for n in at_one if n != '99942'][:2]]}
+    res['fleet_one_station'] = fleet_one_station(legs, sets1, bom)
+    res['fleet_one_station_moon_30d'] = fleet_one_station(legs, sets1, bom, moon=T.MOON_DV, turn=30.0)
     res['station_and_screen'] = count_targets(res['targets'], tg)
     res['seconds'] = round(time.time() - t0)
     json.dump(res, open(os.path.join(OUT, 'results.json'), 'w'), indent=1, default=float)
