@@ -1,0 +1,190 @@
+# Sources for rq-2-2 and rq-1-19: what ends the life of a spacecraft, and which causes depend on distance from the Sun
+# Compiled: 2026-12-26 (A-049).
+# access: full-text     = document opened and read (parts that matter)
+#         abstract-only = abstract opened, full text not read
+# Studies known only through another document are listed under that document, not as entries of their own.
+
+papers:
+  - id: "planet4589 constellation statistics"
+    url: "https://planet4589.org/space/con/star/stats.html"
+    also: ["https://www.planet4589.org/space/con/ow/stats.html", "https://planet4589.org/space/con/iri/stats.html", "https://planet4589.org/space/con/kp/stats.html"]
+    title: "Starlink, OneWeb, Iridium and Kuiper Statistics (data of 2026-12-25)"
+    authors: ["Jonathan McDowell"]
+    year: 2026
+    venue: "Jonathan's Space Pages, CC-BY"
+    relevance: critical
+    access: full-text
+    counted: "status of every satellite from its orbit, per launch: 13,146 Starlink since 2018, 688 OneWeb since 2019, 97 + 80 Iridium since 1997 and 2017, 498 Kuiper since 2023"
+    summary: "Separates satellites lost before service, lowered under control, and dead without control. No causes. 'Lowered' mixes retirement and faults. 40 of the 42 early losses of Kuiper are one launch failure, 58 of Starlink's come from two launches (2022-010, 2024-129). First Iridium generation: 31 of 97 dead in orbit, 2 lost early. Iridium Next: none of 80 in 8.6 years on average."
+
+  - id: "FCC, SpaceX semi-annual report 2026-07-01"
+    url: "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/bff0244acfb947505791bf252f851ce6"
+    title: "SpaceX Gen 1 and Gen 2 Semi-Annual Reports, December 1, 2025 - May 31, 2026"
+    authors: ["Space Exploration Holdings, LLC"]
+    year: 2026
+    venue: "Federal Communications Commission filing"
+    relevance: high
+    access: full-text
+    counted: "all satellites in orbit, half a year"
+    summary: "Four satellites, two of each generation, lost control after raising, all suspected or known hardware failures. Some 260 were lowered on purpose; the company says it retires satellites on forecasts of reliability, before critical parts fail. So the lowered satellites are not a count of failures."
+
+  - id: "arXiv:2603.25835"
+    url: "https://arxiv.org/abs/2603.25835"
+    title: "Starlink Constellation: Deployment, Configuration, and Dynamics"
+    year: 2026
+    venue: "arXiv preprint"
+    relevance: high
+    access: full-text
+    counted: "six years of orbit data of Starlink"
+    summary: "Survival 0.83 at day 1,395; mean loss 0.0128% a day (4.6% a year) in the first 1,000 days, then a wear-out peak near day 1,850. Read by the authors as failures, but planned lowering cannot be told apart. More early losses, then flat, then a rise."
+
+  - id: "RADC-TR-85-229"
+    url: "https://everyspec.com/USAF/USAF-RADC/RADC-TR-85-229_20583/"
+    title: "Reliability Prediction for Spacecraft"
+    authors: ["Herbert Hecht", "Myron Hecht"]
+    year: 1985
+    venue: "Rome Air Development Center"
+    relevance: critical
+    access: full-text
+    read: "chapters 2 and 3 of a scan, with text recognition and by eye for figure 2-6"
+    counted: "over 2,500 malfunction reports of 300 satellites launched from the early 1960s to January 1984"
+    summary: "Causes: design 24.8%, environment 21.4%, parts 16.3%, quality 7.7%, operation 4.7%, other known 6.3%, unknown 18.9%. Design and environment failures fall steeply with age; parts and quality turn constant after about three years. Reports are anomalies, most did not end a mission."
+
+  - id: "Lao and Wade 2024"
+    url: "https://spw.aerospace.org/files/2024/07/5_EG3_Y.-Lao_Presentation.pdf"
+    title: "Survey of Electrical Power Subsystem On-Orbit Anomalies with a Focus on Solar Arrays"
+    authors: ["Yao Y. Lao", "Christina Wade"]
+    year: 2024
+    venue: "Space Power Workshop, The Aerospace Corporation"
+    relevance: critical
+    access: full-text
+    counted: "1,174 power anomalies 1970-2024 (ASSET), 458 of them solar arrays; 600 solar array anomalies in Seradata. Number of satellites watched not given, so no rate"
+    summary: "Solar arrays: drive 80, wiring 74, space environment 73, deployment 37, mechanical 36, cells 5, other 153. Environment is 24% of those with a cause, 8% in low orbit, 27% in geostationary orbit. Impact by a meteoroid: 10 of 1,174. Of 600 array anomalies 55 ended the satellite. Half occur in the first two years."
+
+  - id: "NTRS 20210020397"
+    url: "https://ntrs.nasa.gov/citations/20210020397"
+    title: "Study of Spacecraft Deployables Failures"
+    authors: ["Alejandro Rivera", "Alphonso Stewart"]
+    year: 2021
+    venue: "NASA Goddard Space Flight Center"
+    relevance: high
+    access: full-text
+    counted: "53 spacecraft with a deployment anomaly, 1961-2020; number of deployments not given"
+    summary: "29 with solar arrays, 20 antennas, 9 booms. About one a year, one per two years since 2000. Friction, blankets and harnesses lead. 68% lost performance, six lost the mission. The authors say many cases go unreported."
+
+  - id: "ATR-2011(5389)-1"
+    url: "https://discovery.larc.nasa.gov/PDF_FILES/ATR-2011(5389)-1_ReactionWheelProcurementRecommendations.pdf"
+    title: "Reaction wheel procurement recommendations"
+    year: 2011
+    venue: "The Aerospace Corporation"
+    relevance: medium
+    access: full-text
+    counted: "over 200 anomalies of wheels on satellites launched 1980-2010, about 60 with a probable cause; number of wheels not given"
+    summary: "Bearings and lubricant caused twice as many major in-flight anomalies as all other causes together. No rate can be drawn from it."
+
+  - id: "Langer thesis"
+    url: "https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/document.pdf"
+    title: "Reliability Assessment and Reliability Prediction of CubeSats through System Level Testing and Reliability Growth Modelling"
+    authors: ["Martin Langer"]
+    venue: "Technical University of Munich, doctoral thesis"
+    relevance: critical
+    access: full-text
+    read: "section 2.1.3, a review of reliability studies"
+    summary: "Gives the results of studies we could not open: Castet and Saleh (98 failures among 1,584 satellites 1990-2008, Weibull 0.4521 and 2,607 years), Dubos et al. by mass (small 0.3224, 21,414 y; medium 0.5973, 1,469 y; large 0.6794, 291 y), Fox et al. (722 spacecraft, 0.65 and 166 y, or 1.7% a year), Monas et al. (small satellites, 0.3134 and 3,062 days), Sullivan and Akin (3-4% total failure in 30 days), Tafazoli (129 failed spacecraft of over 4,000 launched 1980-2005, 41% in the first year), and Hiriart et al. (70 failures in 882 low-orbit, 22 in 495 geostationary satellites). Nearly all find a falling failure rate."
+
+  - id: "10.1016/j.ress.2009.05.004"
+    url: "https://ideas.repec.org/a/eee/reensy/v94y2009i11p1718-1728.html"
+    title: "Satellite and satellite subsystems reliability: Statistical data analysis and modeling"
+    authors: ["Jean-Francois Castet", "Joseph H. Saleh"]
+    year: 2009
+    venue: "Reliability Engineering and System Safety 94(11)"
+    relevance: high
+    access: abstract-only
+    counted: "1,584 Earth-orbiting satellites launched January 1990 to October 2008"
+    summary: "Survival curves for satellites and subsystems with Weibull fits. The numbers we use come from the Langer thesis."
+
+  - id: "NTRS 20190002705"
+    url: "https://ntrs.nasa.gov/citations/20190002705"
+    title: "Small-Satellite Mission Failure Rates"
+    authors: ["Stephen A. Jacklin"]
+    year: 2019
+    venue: "NASA/TM-2018-220034"
+    relevance: medium
+    access: full-text
+    counted: "small satellites launched 2000-2016"
+    summary: "24.2% total failures, 11% partial, 6.1% launch failures. Mostly early and mostly first units of their kind."
+
+  - id: "arXiv:2411.12492"
+    url: "https://arxiv.org/abs/2411.12492"
+    title: "Recent advances in space sailing missions and technology: review of the 6th International Symposium on Space Sailing (ISSS 2023)"
+    year: 2024
+    venue: "arXiv preprint"
+    relevance: critical
+    access: full-text
+    counted: "ten sail or mirror missions 1999-2024"
+    summary: "Seven reached the point of opening a sheet: six worked (IKAROS 200 m2, NanoSail-D2, LightSail 1 and 2, Gama Alpha, ACS3 80 m2), one tore on an antenna (Znamya 2.5, 25 m). Two were lost at launch, one never answered. The largest sail flown is 200 m2, 250 times smaller than ours."
+
+  - id: "NTRS 20260004973"
+    url: "https://ntrs.nasa.gov/citations/20260004973"
+    title: "ACS3 Mission Results and Lessons Learned"
+    year: 2026
+    venue: "Small Satellite Conference, SSC26-I-06"
+    relevance: medium
+    access: abstract-only
+    summary: "80 m2 sail opened four months after launch; 'challenges throughout all phases'. Attitude control was the extended goal."
+
+  - id: "eoPortal IKAROS"
+    url: "https://www.eoportal.org/satellite-missions/ikaros"
+    title: "IKAROS"
+    venue: "eoPortal"
+    relevance: medium
+    access: full-text
+    summary: "Opened June 2010, flew past Venus, first went silent for lack of power before January 2012, woke up several times until May 2015. The only sheet we found that spent years between Venus and the Earth. No figure for the state of the film."
+
+  - id: "Planetary Society, LightSail 2"
+    url: "https://planetary.org/articles/lightsail-2-completes-mission"
+    title: "LightSail 2 completes mission"
+    authors: ["Jason Davis"]
+    year: 2022
+    relevance: low
+    access: full-text
+    summary: "32 m2 sail, nearly three and a half years in low orbit, ended by drag."
+
+  - id: "10.1017/S0074180900066912"
+    url: "https://doi.org/10.1017/S0074180900066912"
+    title: "Dynamics of Micrometeoroids"
+    authors: ["E. Grun", "H. A. Zook"]
+    year: 1980
+    venue: "IAU Symposium 90"
+    relevance: high
+    access: full-text
+    summary: "Density of dust goes with distance to the power -1.3 between 0.08 and 1 AU (zodiacal light, Helios), -1.5 outside. With orbital speed -0.5, hits go with -1.8."
+
+  - id: "arXiv:2104.09974"
+    url: "https://arxiv.org/abs/2104.09974"
+    title: "First dust measurements with the Solar Orbiter Radio and Plasma Wave instrument"
+    year: 2021
+    venue: "Astronomy and Astrophysics"
+    relevance: medium
+    access: full-text
+    summary: "Grains of about 0.1 micrometre stream outward; 8e-5 per m2 per s at 1 AU, with distance to the power -2 and a term for speed. Too small to pierce film of 12.7 micrometres (arXiv 2204.08361)."
+
+  - id: "arXiv:2204.08361"
+    url: "https://arxiv.org/abs/2204.08361"
+    title: "Predictive model for micrometeoroid damage to gossamer structures"
+    authors: ["Villarreal", "Arenberg", "Harris"]
+    year: 2022
+    venue: "Journal of Astronomical Telescopes, Instruments, and Systems 8(4)"
+    relevance: high
+    access: full-text
+    summary: "Shots of 0.2 mm ruby at 7 km/s through two sheets of 12.7 micrometre Kapton; no tear growth is reported for impacts on such reflectors. States a hole area of 1.3e-6 cm2 per m2 per year near 1 AU. That does not fit the flux law in the same paper: the bare cross-section of the particles from 1e-12 to 1 g alone is about 8e-4 cm2 per m2 per year. We do not use it."
+
+  - id: "arXiv:1905.01052"
+    url: "https://arxiv.org/abs/1905.01052"
+    title: "Galactic cosmic ray hydrogen spectra and radial gradients in the inner heliosphere measured by the HELIOS Experiment 6"
+    authors: ["J. Marquardt", "B. Heber"]
+    year: 2019
+    venue: "Astronomy and Astrophysics"
+    relevance: high
+    access: full-text
+    summary: "Cosmic protons rise outward by 2 +/- 2.5% per AU (250-600 MeV) to 6.6 +/- 4% (above 50 MeV) between 0.3 and 1 AU. Upsets by cosmic rays therefore hardly depend on distance here."
