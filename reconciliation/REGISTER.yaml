@@ -473,37 +473,95 @@ actions:
 
   # ── From the fifth batch of studies, 2026-12-26 ──
   - id: A-054
-    title: 'It is known whether the growth rate from input-output tables is new, and whether it holds for 1940-45'
+    title: 'It is known that the growth rate from input-output tables is not new, and how it compares with 1939-44 and 1973-2023'
     sources: [P2-F15, CI-103]
     route: literature
-    state: todo
+    state: done
     rq: [rq-2-38]
-    next: 'Search von Neumann growth, dynamic Leontief and turnpike studies, then self-replicating factories; then run own_growth_model.py on the US tables of 1939 and 1947 against what the machine tool industry did'
+    evidence: [research/rq-2-38-prior-work/README.md, publications/data/growth-history/SUMMARY.md]
     updated: '2026-12-26'
   - id: A-055
-    title: 'It is known how much robot it takes to replace the people in a factory'
+    title: 'It is known how much robot replaces a worker, for jobs robots do now'
     sources: [P2-F15, CI-103]
     route: literature
-    state: todo
+    state: done
     rq: [rq-2-38, rq-2-34]
     items: [bom-2-3]
-    next: 'Robot stock, price and hours against jobs replaced, from unmanned factories and robot statistics; share of tasks no robot does'
+    evidence: [publications/data/robots-per-job/SUMMARY.md]
     updated: '2026-12-26'
   - id: A-056
-    title: 'The self-copying factory has a list of machines with weights, and its yearly output of machinery follows from it'
+    title: 'The self-copying factory has a first list of steps with weights, and its yearly output follows from it'
     sources: [P2-F14, P2-F15, CI-94]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34]
     items: [bom-2-3]
-    next: 'One real machine with weight, power and output per process step from data sheets, rock to finished machine; what it cannot make; letters to a machine tool builder, a foundry and a steel works for their weights'
+    evidence: [publications/data/factory-machine-list/SUMMARY.md]
     updated: '2026-12-26'
   - id: A-057
-    title: 'A collector that fails keeps facing the Sun by its shape, and the force to hold a rope of orbits is known'
+    title: 'A dead collector can keep facing the Sun by its shape, and the force to hold a rope of orbits is known'
+    sources: [CI-102]
+    route: simulation
+    state: done
+    rq: [rq-2-30, rq-1-41]
+    items: [bom-2-1]
+    evidence: [publications/data/fail-facing-sun/SUMMARY.md]
+    updated: '2026-12-26'
+
+  # ── From the sixth batch of studies, 2026-12-26 ──
+  - id: A-058
+    title: 'The weight of a refinery per tonne of metal a year has a source, for lunar rock and for a metal asteroid'
+    sources: [P2-F14, P2-F15, CI-94, CI-103]
+    route: simulation
+    state: done
+    rq: [rq-2-34, rq-1-44]
+    items: [bom-2-3, bom-1-8]
+    evidence: [publications/data/refinery-weight/SUMMARY.md]
+    updated: '2026-12-26'
+  - id: A-059
+    title: 'It was searched which real plants can be counted: one steel mill with a weight, no second machine tool plant'
+    sources: [P2-F15, CI-103]
+    route: literature
+    state: done
+    rq: [rq-2-38]
+    items: [bom-2-3]
+    evidence: [publications/data/plant-counts/SUMMARY.md]
+    updated: '2026-12-26'
+  - id: A-060
+    title: 'The swing of a dead collector dies out, with a film that bends'
+    sources: [CI-102]
+    route: simulation
+    state: done
+    rq: [rq-2-30, rq-1-41]
+    items: [bom-2-1]
+    evidence: [publications/data/damped-swing/SUMMARY.md]
+    updated: '2026-12-26'
+
+  # ── From the seventh batch of studies, 2026-12-26 ──
+  - id: A-061
+    title: 'The site of the first factory follows from ore, night, power and hauling'
+    sources: [P2-F14, P2-F15, CI-94, CI-104]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-1-44]
+    items: [bom-2-3]
+    next: 'Poles, mare and metal asteroid with the ore figures of A-058; full text of Guerrero-Gonzalez and Zabel 2023 first'
+    updated: '2026-12-26'
+  - id: A-062
+    title: 'It is known whether a few large sites copy themselves faster than many small factories'
+    sources: [P2-F15, CI-103]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-2-38]
+    items: [bom-2-3]
+    next: 'Scale rule per line of the list, against longer building time and one site to lose'
+    updated: '2026-12-26'
+  - id: A-063
+    title: 'The spacing of a small swarm gives a dead unit enough time'
     sources: [CI-102]
     route: simulation
     state: todo
-    rq: [rq-2-30, rq-1-41]
+    rq: [rq-2-30, rq-1-6]
     items: [bom-2-1]
-    next: 'Shape of a collector that turns itself to the Sun without power, against the edge-on safe state of rq-1-41; force budget of a rope over 25 years against 3.3 um/s2'
+    next: 'Rope of A-045 at 0.01-1% of the Sun with a wider spacing than the rule; time for a dead unit and cost in steering'
     updated: '2026-12-26'

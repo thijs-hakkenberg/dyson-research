@@ -65,14 +65,30 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | One ring, stacked rings or crossing orbits | A-045 | One line holds 30 million units; a rope that never crosses reaches 1% of the Sun |
 | Launch price per date | A-052 | One table; the lunar trigger moves with the price |
 
-## Sixth batch: proposed
+## Sixth batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| Earlier work and a test on history | A-054 | Published already in May 2026; the tables are no ceiling |
+| Robots per job | A-055 | 0.85 dollars per dollar of yearly pay (0.57–1.28) |
+| A list of machines with weights | A-056 | 0.74 kg per kg a year (0.50–1.02), decided by the refinery |
+| A collector that fails while facing the Sun; force of a rope | A-057 | Works on paper with a 20 m boom, if the swing is damped |
+
+## Seventh batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| Weight of a refinery | A-058 | 0.5 / 0.2 / 0.1 t per t for highland, mare, metal asteroid |
+| More plants counted | A-059 | One steel mill with a weight; no second machine tool plant |
+| Damper for a dead collector | A-060 | Swing gone in one to two days; uneven ageing is the limit |
+
+## Eighth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Earlier work on the growth rate of self-copying industry, and a test on the US tables of 1939 and 1947 | A-054 | rq-2-38 | the method fails on 1940–45: the Earth yardstick falls, and the paper with it |
-| Robots per job: what it takes to replace the people in a factory | A-055 | rq-2-38, rq-2-34 | more than 5 dollars of robot per dollar of yearly wage: a doubling takes over 4 years |
-| A list of machines with weights for one factory that copies itself | A-056 | rq-2-34 | under 0.5 kg of machinery per kg a year: the factory bet stops |
-| A collector that fails while facing the Sun, and the force to hold a rope | A-057 | rq-2-30, rq-1-41 | no passive shape does it: growth beyond ~0.01% needs a fleet of catchers |
+| Where to put the first factory: poles, mare or metal asteroid, with night, power and hauling | A-061 | rq-2-34, rq-1-44 | mare or asteroid copies more than a third faster after hauling: the site moves |
+| A few large sites against many small factories | A-062 | rq-2-34, rq-2-38 | a site of 20,000 t copies more than a fifth faster: the unit of the plan changes |
+| Spacing and dead units while the swarm is still small | A-063 | rq-2-30, rq-1-6 | no spacing at 0.1% of the Sun gives a dead unit 100 days |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
