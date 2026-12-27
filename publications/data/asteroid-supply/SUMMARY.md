@@ -1,5 +1,7 @@
 # Does a factory at an asteroid survive on parts that come every four to six years? (A-068; rq-2-34, rq-0-89)
 
+> **27 December 2026 (A-072, A-073):** the 10 t per tug was our own choice, not a limit: 100 t costs no time for three of four asteroids. And imports can be about 3%. With 25 tugs of 225 t at one asteroid the factory there is then faster than at the pole. The first factory still goes to the pole: no asteroid with much metal is known, and there are 14 tugs.
+
 **Answer.** **Not with the tugs we planned.** A factory imports about 6% of itself. At an asteroid that must come in one large delivery every four to six years: over 100 tug loads of 225 t in the biggest window. Our tugs carry 10 t out, about 250 t per window for the whole fleet.
 With 25 full loads per window, a fleet we do not have, the asteroid only draws level with the pole. **So the first factory belongs at a lunar pole.** An asteroid comes later, once there are freighters for it.
 
