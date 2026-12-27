@@ -1,5 +1,7 @@
 # How many factories, how fast do they copy, and what limits them? (A-015; rq-2-34, rq-1-44, rq-0-45; P2-F03, CI-39, CI-49, CI-85)
 
+> **27 December 2026 (A-078):** the machine shop on Earth named here as the test that settles the copy time does not. It explains 4% of the uncertainty; a refinery test 53%.
+
 Screening model, 26 December 2026. Middle values with P10-P90 in brackets. No machine has shown the number that decides the copy time, so read the years as a test of the plan, not as a forecast.
 
 ## Short answer

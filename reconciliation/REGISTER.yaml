@@ -696,26 +696,55 @@ actions:
     title: 'The first factory has a price, small and large, with what a year of waiting costs'
     sources: [CI-108]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-0-45]
     items: [bom-2-3]
-    next: '500 t that grows against 2,400 t: development, machines, launches, operation; the price of a year at which they draw level'
+    evidence: [publications/data/first-factory-cost/SUMMARY.md]
     updated: '2026-12-27'
   - id: A-078
-    title: 'The test on Earth that measures the copy time has a design'
+    title: 'It is known which test on Earth measures the copy time: the refinery, not the machine shop'
     sources: [P2-F15]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-0-45]
     items: [bom-2-3]
-    next: 'A small machine shop without people for a year: which machines, how many of its own parts, how sure the copy time is afterwards, cost'
+    evidence: [publications/data/earth-test/SUMMARY.md]
     updated: '2026-12-27'
   - id: A-079
     title: 'The power to hold a closed furnace through a lunar night has a source'
     sources: [CI-104]
     route: literature
-    state: todo
+    state: done
     rq: [rq-2-34]
     items: [bom-2-3]
-    next: 'Holding power of electric steel, glass and aluminium furnaces against working power, cold restarts and wear of linings; then A-074 again'
+    evidence: [publications/data/furnace-hold/SUMMARY.md]
+    updated: '2026-12-27'
+
+  # ── From the thirteenth batch of studies, 2026-12-27 ──
+  - id: A-080
+    title: 'The weight of a factory has a second estimate that does not use our list of machines'
+    sources: [P2-F15, CI-103]
+    route: literature
+    state: todo
+    rq: [rq-2-34, rq-2-38]
+    items: [bom-2-3]
+    next: 'Whole plants on Earth: weight of steel works, foundries and machine factories per tonne made a year; compare with 0.64 kg per kg a year'
+    updated: '2026-12-27'
+  - id: A-081
+    title: 'The refinery test on Earth has a design and a price'
+    sources: [P2-F15]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-0-45]
+    items: [bom-2-3]
+    next: 'Unit of 7 t on imitation lunar rock: size, months, what is weighed, error of scale, cost; what is left of the range of the copy time'
+    updated: '2026-12-27'
+  - id: A-082
+    title: 'The best order in which to ship a small first factory is known'
+    sources: [CI-108]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-0-45]
+    items: [bom-2-3]
+    next: 'Start of 200 to 500 t with the missing machines sent later, line by line; tonnes, dollars and years against 500 t at once'
     updated: '2026-12-27'

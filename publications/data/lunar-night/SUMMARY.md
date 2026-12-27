@@ -1,5 +1,7 @@
 # Can a factory stop for the lunar night? (A-074; rq-2-34)
 
+> **27 December 2026 (A-079):** closed furnaces need about 40% of their working power, not the 10% assumed here. With molten rock the factory reaches 76% of the pole, not 86%, and needs 3,500 to 4,000 t of rock; with a small reactor (1.2-1.4 MW) 87%.
+
 **Answer.** **Yes, if its furnaces stay hot.** Kept hot by heat stored in molten rock, a factory on the plains of the Moon copies at 0.55 kg per kg a year, 86% of one at the pole.
 If the furnaces freeze, everything hangs on how fast they can be melted again. Up to about a week still works; from nine or ten days more than half the output is gone. On Earth a frozen line of aluminium cells took 44 days.
 
