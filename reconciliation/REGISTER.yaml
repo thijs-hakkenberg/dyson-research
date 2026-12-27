@@ -580,26 +580,55 @@ actions:
     title: 'It is known which reachable asteroids may hold much metal, and what it takes to find out'
     sources: [CI-104, CI-105]
     route: literature
-    state: todo
+    state: done
     rq: [rq-0-52, rq-2-34]
     items: [bom-0-1]
-    next: 'Type, albedo and radar data of every asteroid that closes from one station; years per delivery for those that may be of kind H or metal; what a telescope night or a small probe would settle'
+    evidence: [publications/data/metal-asteroids/SUMMARY.md]
     updated: '2026-12-27'
   - id: A-066
     title: 'There is an order in which a factory can be built so that it works while it grows'
     sources: [P2-F15, CI-103]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-2-38]
     items: [bom-2-3]
-    next: 'Machine list of A-056 with whole machines of a smallest size; which line is short at which moment; compare with 8.5 and 13.8 years of A-062'
+    evidence: [publications/data/building-order/SUMMARY.md]
     updated: '2026-12-27'
   - id: A-067
-    title: 'The weight of a plant that sorts metal grains from asteroid rock without gravity has a source'
+    title: 'The weight of a plant that sorts metal grains from asteroid rock has a source on Earth; without gravity it is still assumed'
     sources: [CI-104]
     route: literature
-    state: todo
+    state: done
     rq: [rq-2-34]
     items: [bom-2-3]
-    next: 'Weights of real crushers, mills and magnetic separators per tonne an hour; what is published on sorting in microgravity. Three times our figure takes the lead of the asteroid away'
+    evidence: [publications/data/metal-sorting/SUMMARY.md]
+    updated: '2026-12-27'
+
+  # ── From the ninth batch of studies, 2026-12-27 ──
+  - id: A-068
+    title: 'A factory at an asteroid gets its imported parts and sends its products with the windows tugs have'
+    sources: [CI-104, CI-105]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-0-89]
+    items: [bom-2-3, bom-0-4]
+    next: 'Growth model of A-066 with imported parts that arrive every 4 to 6 years: how large a store, how much growth is lost, against a pole with monthly supply'
+    updated: '2026-12-27'
+  - id: A-069
+    title: 'The smallest first factory that can grow by itself is known, with what it brings from Earth'
+    sources: [P2-F15]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-0-45]
+    items: [bom-2-3]
+    next: 'A-066 from a start of 50 to 2,400 t, with smallest real machines per line; mass from Earth and years against each other'
+    updated: '2026-12-27'
+  - id: A-070
+    title: 'The time from finished parts to a machine at work has a source'
+    sources: [CI-103]
+    route: literature
+    state: todo
+    rq: [rq-2-38]
+    items: [bom-2-3]
+    next: 'Delivery and start-up times of machine tools, furnaces and rolling mills; war-time plants of A-054'
     updated: '2026-12-27'
