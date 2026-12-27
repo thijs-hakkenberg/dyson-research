@@ -1,5 +1,7 @@
 # How heavy is a refinery per tonne of metal? (A-058; rq-2-34, rq-1-44)
 
+> **Corrected 27 December 2026 by A-061 (`../factory-site/`).** The full text of the source was found. It denies a gain from size, and night, distance and hauling were missing here. Factory output is 0.64 kg per kg a year at a lunar pole, 0.71 on the mare, 0.97 on solid metal, 1.06 on a stony asteroid with much metal and 0.57 with little.
+
 **Answer.** The refinery does not stop the factory bet, but **the kind of rock decides how fast a factory copies itself.** Per tonne of metal a year it weighs about 0.5 t on highland rock, 0.2 t on mare rock and 0.1 t with a metal asteroid.
 The factory then makes 0.74, 1.13 or 1.34 kg of machinery per kg a year.
 
