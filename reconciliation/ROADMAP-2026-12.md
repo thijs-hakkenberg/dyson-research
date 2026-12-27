@@ -163,13 +163,22 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | A lunar package that survives | A-014 | as drawn it breaks; a dense brick survives launch but not the heat; a bag is proposed |
 | A throw from the pole | A-014 | a level track at a pole cannot reach the catcher at L2 (CI-109) |
 
-## Eighteenth batch: next
+## Eighteenth batch: done 2026-12-28
+
+| Study | Action | Result |
+|---|---|---|
+| Launcher and catcher that fit together | A-089 | launcher near the equator; no way at the pole passes; a factory that feeds one goes there too |
+| Simulators found wrong | A-039, A-041 | eight pages now show the newer results instead; the February tables are gone |
+| The met falsifier of D-02 | A-026 | reading proposed, waits for the owner (A-091) |
+
+## Nineteenth batch: next
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Launcher and catcher that fit together | A-089 | rq-1-25, rq-2-34 | the first factory cannot stay at the pole if it has to feed a launcher |
-| Simulators found wrong are repaired or taken off | A-039, A-041 | | none: errors on live pages |
-| The met falsifier of D-02 | A-026 | | none: wording for the owner |
+| Moon gravity on the tug trips, solved from scratch | A-008 | rq-0-52 | fewer targets than 24 |
+| Clouds, eclipses and the Sun in view on the laser link | A-011 | rq-2-36 | less than half of the planned hours |
+| Brief on the beam limit on the ground | A-016 | | none: text for an outside expert |
+| Citations checked, tests on the server | A-028, A-027 | | errors above 5% |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 

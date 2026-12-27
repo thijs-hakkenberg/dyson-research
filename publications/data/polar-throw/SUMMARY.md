@@ -1,5 +1,7 @@
 # Can a launcher at a lunar pole throw to the catcher? (A-014, second half; rq-1-25, rq-1-54)
 
+> **28 December 2026 (A-089):** the three ways out are worked out. The launcher goes near the equator; no way at the pole passes. Shackleton's walls slope 30.5 degrees on average, 35 at most.
+
 **Answer.** **No, not with a level track.** From within 5 degrees of a pole the track must rise 32 to 46 degrees to reach Earth-Moon L2. A level track works from the equator to about 20-30 degrees of latitude.
 The plan has the launcher at a pole, the catcher at L2 and a level track. **The three do not go together.**
 

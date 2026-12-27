@@ -56,7 +56,7 @@ actions:
     waits_on: panel
     items: [bom-2-4, bom-2-5, bom-2-1, bom-2-2, bom-2-3]
     next: 'On the Databricks machine: node scripts/run-reassessment.js --phase=phase-2 --panel=latest, then --synthesize'
-    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83, P2-F14, P2-F15, CI-94, CI-96, CI-97, CI-99, CI-108]
+    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83, P2-F14, P2-F15, CI-94, CI-96, CI-97, CI-99, CI-108, CI-109]
     updated: '2026-12-26'
   - id: A-006
     title: 'Phase 3a and 3b re-assessed: thrust, power balance, unit counts, costs and sizes agree'
@@ -241,9 +241,9 @@ actions:
     title: 'It is written down whether the met falsifier of D-02 changes anything'
     sources: [AUDIT, CI-50]
     route: edit
-    state: todo
-    next: 'Add a dated note under D-02 with the technologies that meet it and what the present gates already do about them; propose the wording to the owner'
-    updated: '2026-12-23'
+    state: done
+    evidence: [reconciliation/phase-0/decisions.md]
+    updated: '2026-12-28'
   - id: A-027
     title: 'Automatic tests run on the server, there is a tagged release and a second administrator'
     sources: [AUDIT]
@@ -341,9 +341,9 @@ actions:
     title: 'Site simulators found wrong in A-024 are repaired or taken off the site'
     sources: [CI-51, CI-63, CI-64]
     route: edit
-    state: doing
-    next: 'Orbital trade and the timing check of the coordination simulator are repaired, seven pages carry a notice. Left: depots as a ring, collisions and station-keeping from swarm-debris and steering-swarm, coordination past the event limit; then remove the February tables'
-    updated: '2026-12-24'
+    state: done
+    evidence: [publications/data/steering-swarm/SUMMARY.md, publications/data/swarm-debris/SUMMARY.md]
+    updated: '2026-12-28'
 
   # ── From the second batch of studies, 2026-12-24 ──
   - id: A-040
@@ -359,9 +359,9 @@ actions:
     title: 'The local-production simulator compares like with like, or is off the site'
     sources: [CI-73]
     route: edit
-    state: todo
-    next: 'Same yearly output and dates for both routes, compare at the same unit count, truss price selectable; check against publications/data/paper01-recheck'
-    updated: '2026-12-24'
+    state: done
+    evidence: [publications/data/paper01-recheck/SUMMARY.md]
+    updated: '2026-12-28'
   - id: A-042
     title: 'The water comparison uses tug trips that fit in the programme, and ore grade'
     sources: [CI-74]
@@ -813,10 +813,10 @@ actions:
     title: 'Launcher and catcher fit together: which latitude, which track, which orbit'
     sources: [CI-109, CI-37]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-1-25, rq-2-34]
     items: [bom-1-5, bom-1-9]
-    next: 'Compare a level track near the equator with a haul from the pole, a track up a crater wall, and a catcher in a near-rectilinear halo orbit: share of time open, miss, speed on arrival, mass'
+    evidence: [publications/data/launcher-catcher/SUMMARY.md]
     updated: '2026-12-28'
   - id: A-090
     title: 'The owner has ruled on the figure of assumption A4 and the calendar start of Phase 0'
@@ -826,4 +826,12 @@ actions:
     waits_on: owner
     items: [bom-0-17]
     next: 'Read the proposed wording in publications/data/phase0a-cost/SUMMARY.md; accept, change or refuse'
+    updated: '2026-12-28'
+  - id: A-091
+    title: 'The owner has ruled on the reading of the met falsifier of D-02'
+    sources: [CI-50]
+    route: external
+    state: waiting
+    waits_on: owner
+    next: 'Accept, change or refuse the note of 28 December under D-02 in reconciliation/phase-0/decisions.md'
     updated: '2026-12-28'
