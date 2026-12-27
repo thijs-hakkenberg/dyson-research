@@ -107,13 +107,21 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | The smallest first factory | A-069 | 500 t grows to 2,400 t in 4.4 years with 770 t from Earth in all; under 300 t often not at all. Rule missed |
 | Time from finished parts to work | A-070 | About 7 months by mass, the refinery 12. The bet on copying time holds |
 
-## Eleventh batch: proposed
+## Eleventh batch: done 2026-12-27
+
+| Study | Action | Result |
+|---|---|---|
+| Room at a lunar pole | A-071 | About 30 factories with towers of 100 m (18-53). Growth beyond that needs another place, first of all the mare |
+| What the imported 6% is | A-072 | 1% must come from Earth, 3% without extra plants on site, 5.4% with nothing replaced |
+| A tug that carries a load out | A-073 | 100 t costs no time for three of four asteroids. With 3% imports and 25 tugs of 225 t an asteroid beats the pole on paper |
+
+## Twelfth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Room, light and ore for factories at a lunar pole | A-071 | rq-2-34, rq-1-44 | fewer than 40 fit: the bet of up to 320 factories needs another place |
-| What the imported 6% consists of | A-072 | rq-0-45, rq-2-34 | 2% is within reach: an asteroid becomes possible with fewer tugs |
-| A tug that carries a full load out | A-073 | rq-0-89, rq-0-52 | 100 t or more per trip within the present fleet: the asteroid is back in the race |
+| A factory that stops for the lunar night | A-074 | rq-2-34 | it loses more than half its output: growth past 30 factories needs a line, reactors or an asteroid |
+| Landers for the supply of the pole | A-075 | rq-2-34, rq-0-45 | more than about 100 landings a year within ten years: the pole is no easy start |
+| Extra plants for linings, bearings, cells | A-076 | rq-0-45, rq-2-34 | they weigh more than 5% of a factory: imports stay at 3% |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 

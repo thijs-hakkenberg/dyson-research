@@ -638,26 +638,55 @@ actions:
     title: 'It is known how many factories a lunar pole has room, light and ore for'
     sources: [CI-104]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-1-44]
     items: [bom-2-3]
-    next: 'Published maps of light at the poles, panels on masts, shade of one factory on the next, power by cable; how many of 2,400 t and at what growth'
+    evidence: [publications/data/pole-room/SUMMARY.md]
     updated: '2026-12-27'
   - id: A-072
     title: 'The imported share of a factory is a list of parts, and it is known which can be made on site'
     sources: [P2-F15, CI-107]
     route: literature
+    state: done
+    rq: [rq-0-45, rq-2-34]
+    items: [bom-2-3]
+    evidence: [publications/data/import-list/SUMMARY.md]
+    updated: '2026-12-27'
+  - id: A-073
+    title: 'A tug that carries a full load out has solved legs (a price is still missing)'
+    sources: [CI-107, CI-106]
+    route: simulation
+    state: done
+    rq: [rq-0-89, rq-0-52]
+    items: [bom-0-4]
+    evidence: [publications/data/loaded-tug/SUMMARY.md]
+    updated: '2026-12-27'
+
+  # ── From the eleventh batch of studies, 2026-12-27 ──
+  - id: A-074
+    title: 'It is known whether a factory on the lunar plains can stop for the night of two weeks'
+    sources: [CI-104]
+    route: simulation
+    state: todo
+    rq: [rq-2-34]
+    items: [bom-2-3]
+    next: 'Furnaces that cool and heat again every month, cold machines, heat kept in rock; a line to a lit place as the other way; yearly output with these'
+    updated: '2026-12-27'
+  - id: A-075
+    title: 'The supply of a lunar pole has a lander, a rate and a price'
+    sources: [CI-104, CI-107]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-0-45]
+    items: [bom-2-3]
+    next: 'First factory of 500 to 2,400 t, then 3 to 6% of growth a month: landings a year, propellant from the Moon or not, dollars per tonne'
+    updated: '2026-12-27'
+  - id: A-076
+    title: 'The extra plants for furnace linings, bearings and solar cells have a weight'
+    sources: [P2-F15]
+    route: literature
     state: todo
     rq: [rq-0-45, rq-2-34]
     items: [bom-2-3]
-    next: 'Chips, bearings, seals, lubricants, copper, carbon and reagents per tonne of factory; what 2% instead of 6% would take'
-    updated: '2026-12-27'
-  - id: A-073
-    title: 'A tug that carries a full load out has solved legs and a price'
-    sources: [CI-107, CI-106]
-    route: simulation
-    state: todo
-    rq: [rq-0-89, rq-0-52]
-    items: [bom-0-4]
-    next: 'Legs of A-064 with 100 to 225 t on the way out; loads per window for a fleet of 25; cost per tonne at the asteroid'
+    next: 'Machines and power for each per t a year, against the imports they save (2.1% of what is made); order in which to build them'
     updated: '2026-12-27'
