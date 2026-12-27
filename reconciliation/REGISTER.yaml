@@ -56,7 +56,7 @@ actions:
     waits_on: panel
     items: [bom-2-4, bom-2-5, bom-2-1, bom-2-2, bom-2-3]
     next: 'On the Databricks machine: node scripts/run-reassessment.js --phase=phase-2 --panel=latest, then --synthesize'
-    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83, P2-F14, P2-F15, CI-94, CI-96, CI-97, CI-99]
+    sources: [P2-F01, P2-F02, P2-F03, P2-F04, P2-F05, P2-F06, CI-13, CI-21, CI-33, CI-34, CI-36, CI-39, CI-41, CI-42, P2-F07, P2-F08, P2-F09, P2-F10, CI-44, CI-46, CI-48, CI-49, CI-62, CI-66, CI-67, CI-68, P2-F11, P2-F12, CI-76, CI-77, P2-F13, CI-81, CI-83, P2-F14, P2-F15, CI-94, CI-96, CI-97, CI-99, CI-108]
     updated: '2026-12-26'
   - id: A-006
     title: 'Phase 3a and 3b re-assessed: thrust, power balance, unit counts, costs and sizes agree'
@@ -783,26 +783,27 @@ actions:
     title: 'The growth model knows that small machines weigh more and large ones less for what they make'
     sources: [P2-F15, CI-103]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-2-38]
     items: [bom-2-3]
-    next: 'Exponent per line in the growth model, from the smallest start to factories of 24,000 t; then the smallest start and the time to the full fleet again'
-    updated: '2026-12-27'
+    evidence: [publications/data/size-growth/SUMMARY.md]
+    updated: '2026-12-28'
   - id: A-087
     title: 'It is known what finishing a year earlier is worth'
     sources: [CI-108]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-0-45]
     items: [bom-2-3]
-    next: 'Value of a year at each step: collectors earlier, running costs saved, interest; against the 5 billion a year at which a full factory wins'
-    updated: '2026-12-27'
+    evidence: [publications/data/year-value/SUMMARY.md]
+    updated: '2026-12-28'
   - id: A-088
     title: 'The test on history is set beside what economists did in the 1950s'
     sources: [P2-F15]
     route: literature
-    state: todo
+    state: waiting
+    waits_on: external
     rq: [rq-2-38]
     items: [bom-2-3]
-    next: 'NBER 1957 p. 287-310 and 347-374, Leontief 1953, from copies that can be opened, reviews and later citations; what remains goes to a person with a library'
-    updated: '2026-12-27'
+    next: 'A person reads the chapter named in publications/data/history-literature/SUMMARY.md; the publisher refuses automatic reading'
+    updated: '2026-12-28'
