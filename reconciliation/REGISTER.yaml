@@ -402,10 +402,10 @@ actions:
     title: 'The tug fleet is sized on regular service, with waits for windows from a dense search'
     sources: [CI-89, CI-90]
     route: simulation
-    state: doing
+    state: done
     rq: [rq-0-52, rq-0-89]
     items: [bom-0-4]
-    next: 'Dense search of departures for the ten best metal targets over one full repeat period; then schedule tugs with water_trips.py, also with two targets in turn, and correct the thrust rule in phase0_chain_model.py'
+    evidence: [publications/data/tug-windows/SUMMARY.md]
     updated: '2026-12-26'
   - id: A-047
     title: 'Conclusions that a bet leans on are written from all three proposals, and the script records ties'
@@ -564,4 +564,13 @@ actions:
     rq: [rq-2-30, rq-1-6]
     items: [bom-2-1]
     next: 'Rope of A-045 at 0.01-1% of the Sun with a wider spacing than the rule; time for a dead unit and cost in steering'
+    updated: '2026-12-26'
+  - id: A-064
+    title: 'The best asteroids for regular service hold up on legs solved from the station, and their metal is known'
+    sources: [CI-105, CI-106]
+    route: simulation
+    state: todo
+    rq: [rq-0-52, rq-0-89]
+    items: [bom-0-4]
+    next: 'Solve the scheduled legs of Apophis (orbit after April 2029), 2025 VD24, 350523 and 401954 directly from the node; look up what is known of their make-up; repeat the rq-0-52 count with the later Apophis orbit'
     updated: '2026-12-26'
