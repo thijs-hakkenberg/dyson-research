@@ -65,14 +65,22 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | One ring, stacked rings or crossing orbits | A-045 | One line holds 30 million units; a rope that never crosses reaches 1% of the Sun |
 | Launch price per date | A-052 | One table; the lunar trigger moves with the price |
 
-## Sixth batch: proposed
+## Sixth batch: done 2026-12-26
+
+| Study | Action | Result |
+|---|---|---|
+| Earlier work and a test on history | A-054 | Published already in May 2026; the tables are no ceiling |
+| Robots per job | A-055 | 0.85 dollars per dollar of yearly pay (0.57–1.28) |
+| A list of machines with weights | A-056 | 0.74 kg per kg a year (0.50–1.02), decided by the refinery |
+| A collector that fails while facing the Sun; force of a rope | A-057 | Works on paper with a 20 m boom, if the swing is damped |
+
+## Seventh batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Earlier work on the growth rate of self-copying industry, and a test on the US tables of 1939 and 1947 | A-054 | rq-2-38 | the method fails on 1940–45: the Earth yardstick falls, and the paper with it |
-| Robots per job: what it takes to replace the people in a factory | A-055 | rq-2-38, rq-2-34 | more than 5 dollars of robot per dollar of yearly wage: a doubling takes over 4 years |
-| A list of machines with weights for one factory that copies itself | A-056 | rq-2-34 | under 0.5 kg of machinery per kg a year: the factory bet stops |
-| A collector that fails while facing the Sun, and the force to hold a rope | A-057 | rq-2-30, rq-1-41 | no passive shape does it: growth beyond ~0.01% needs a fleet of catchers |
+| Weight of a refinery per tonne of metal, from lunar rock and from a metal asteroid | A-058 | rq-2-34, rq-1-44 | over 1 t per t a year for both: the factory bet stops |
+| More plants counted: machine tools, castings, steel, motors | A-059 | rq-2-38 | plants need ten times what Minokamo needed: the list falls |
+| Damper and bending film for the collector that faces the Sun | A-060 | rq-2-30, rq-1-41 | no damping within a year: dead units must be collected within weeks |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
