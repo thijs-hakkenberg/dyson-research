@@ -22,6 +22,21 @@ def test_schedule_without_failures_is_that_of_a046(name):
     assert all(0 <= t[3] - e.back <= S.BIN * (k + 1) for k, (t, e) in enumerate(zip(lazy, exact)))      # within the same 30 days the likeliest leg goes first
 
 
+@pytest.mark.parametrize('name', S.TARGETS)
+def test_archived_schedule_makes_as_many_deliveries_as_its_legs_allow(name):
+    """Second method: the longest chain of trips among the solved legs, without the scheduler."""
+    s, e = 33 * S.YEAR, 53 * S.YEAR
+    legs = [r for r in S.Solver(name, 0).done.values() if float(r['dv_eff']) <= S.CAP]
+    out = [(float(r['node_day']), float(r['depart_day']) + float(r['tof_days'])) for r in legs if r['leg'] == 'out']
+    back = [(float(r['depart_day']), float(r['node_day'])) for r in legs if r['leg'] == 'in']
+    trips, best = sorted((h, l) for l, a in out if l >= s for d, h in back if d >= a + S.STAY and h <= e), []
+    for h, l in trips:
+        best.append(1 + max([b for b, (hh, _) in zip(best, trips) if hh <= l], default=0))
+    run = S.replay(name, 0, 2033.0)
+    assert len(run) == max(best)
+    assert all(t[2] - t[1] >= S.STAY for t in run) and all(b[0] >= a[3] for a, b in zip(run, run[1:]))
+
+
 def test_a_failed_leg_is_never_flown():
     rng, bad = np.random.default_rng(1), {}
     def solve(r):

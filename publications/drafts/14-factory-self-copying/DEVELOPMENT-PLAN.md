@@ -15,10 +15,10 @@ At 17 years it takes nearly five. No other number in our plan moves the end date
 
 1. **The method is tested on history, and it is no ceiling.** In fast growth US factories needed about half as many extra machines as the tables say; with idle machines taken out 0.65 to 0.93 times as many (A-054). We found no such test elsewhere. It does not reach the speeds that matter: the war saw machines grow 14% a year, a two-year doubling is 35%.
 2. **A real plant can be counted.** At Mazak's Minokamo plant in 1986 each machine tool made about 50 machine tools a year (A-056). Machining is quick; material is slow.
-3. **In space the ore decides.** A list of steps from rock to machine gives 0.74 kg per kg a year on lunar highland rock, 1.1 on mare rock and 1.3 with a metal asteroid (A-056, A-058). The lunar plant in the literature makes an alloy that is four fifths silicon; per tonne of iron it is nearly five times as heavy as it looks.
+3. **In space the ore decides.** A list of steps from rock to machine gives 0.64 kg per kg a year at a lunar pole, 0.71 on the mare with a reactor for its night, 1.06 on a stony asteroid with much metal and 0.57 on one with little (A-056, A-061, which corrects A-058). The lunar plant in the literature makes an alloy rich in silicon; we work out four fifths from its oxygen, the authors give no share.
 4. **Real robot systems cost about six times what the earlier work assumes**: 0.85 dollars per dollar of yearly pay (0.57-1.28) for jobs robots do now (A-055).
 
-**Is there a paper? Yes, but a smaller and different one:** not "we computed how fast", but "what history, one real plant and a list of machines say about how fast". Claim 2 rests on one visit and claim 3 on one abstract; both need more before it can be written.
+**Is there a paper? Yes, but a smaller and different one:** not "we computed how fast", but "what history, one real plant and a list of machines say about how fast". Claim 2 rests on one visit and claim 3 on one published plant design and our own estimate for asteroids; both need more before it can be written.
 
 ## What we have
 
@@ -78,13 +78,13 @@ At 17 years it takes nearly five. No other number in our plan moves the end date
 
 1. ~~Literature search~~ done: not new, see above. A person repeats it in economics journals before anything is sent.
 2. ~~Test on history~~ done for the war and for 1973-2023. Still to do: open Field 2023 and Gordon 1969 for the plants of the state.
-3. ~~Weight of a refinery~~ first version done (A-058), from an abstract. **The full text of Guerrero-Gonzalez and Zabel 2023 must be read, or the authors asked,** before the silicon point is published.
+3. ~~Weight of a refinery~~ done from the full text (A-061). It confirms much silicon and almost no gain from size. **Ask the authors for the make-up of their alloy** before the silicon point is published.
 4. **More plants.** Geneva Steel's mill has a weight (A-059). Steel plants sold and moved are the best source of weights; machine tool plants need letters.
 5. The list with real machines line by line, checked by a production engineer.
 6. The first stage of the weighing experiment, alongside.
 7. Write; review by models with `run-peer-review.js`; then an input-output economist and a production engineer. **No draft goes out before a person from each field has read it.**
 
-From here most steps need people: the full text, letters to plants, a production engineer.
+From here most steps need people: a question to the authors, letters to plants, a production engineer.
 
 **Where it could go:** a journal of industrial ecology or economic systems for claims 1 to 3; a space journal such as Acta Astronautica for the whole. To choose after step 1.
 

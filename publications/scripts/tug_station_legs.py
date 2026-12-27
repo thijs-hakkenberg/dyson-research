@@ -171,13 +171,66 @@ def job(a):
 
 def run(workers, moon):
     from multiprocessing import Pool
-    jobs = [(n, p, moon, STARTS) for p in (0, 4, 2, 6, 1, 5, 3, 7) for n in TARGETS]
+    jobs = [(n, p, moon, STARTS[:1]) for p in (0, 4, 2, 6, 1, 5, 3, 7) for n in TARGETS]           # the second start costs as much and mostly joins the first: done for some places only
     with Pool(workers, maxtasksperchild=8) as pool:
         for _ in pool.imap_unordered(job, jobs, chunksize=1):
             pass
+
+
+class Missing(Exception):
+    pass
+
+
+def replay(name, place, start, moon=0.0):
+    """The schedule again from legs already solved; None if it asks for one that is not there."""
+    s = Solver(name, place)
+
+    def cached(r):
+        k = key(r['leg'], r['depart_day'], r['tof_days'], r['burn_ms'], r['allowance_days'])
+        if k not in s.done:
+            raise Missing
+        return s.done[k]
+    z = Lazy(table(name), cached, moon)
+    try:
+        for st in STARTS[:STARTS.index(start) + 1]:                                      # same order as in the run: what fails first shuts a window for the next
+            trips = z.run(st)
+        return trips
+    except Missing:
+        return None
+
+
+A046 = {'99942': 4.3, '2025 VD24': 4.8, '350523': 4.9, '401954': 5.5}                       # years per delivery, one station, legs struck out at random
+
+
+def summary(moon=0.0):
+    pct = lambda x: [round(float(v), 2) for v in np.percentile(x, [10, 50, 90])] if len(x) else None
+    res = {}
+    for n in TARGETS:
+        runs = {(p, st): replay(n, p, st, moon) for p in range(8) for st in STARTS}
+        done = {k: t for k, t in runs.items() if t is not None}
+        y = {k: per_delivery(t) for k, t in done.items()}
+        ok = np.array([v for v in y.values() if np.isfinite(v)])
+        rounds = [(t[3] - t[0]) / YEAR for v in done.values() for t in v]
+        legs = [r for p in range(8) for r in Solver(n, p).done.values()]
+        res[n] = dict(schedules=len(done), years_per_delivery=pct(ok), a046=A046[n], per_place={p: [round(y[p, st], 2) if (p, st) in y else None for st in STARTS] for p in range(8)},
+                      over_five=round(float((ok > 5).mean()), 2) if len(ok) else None, over_six=round(float((ok > 6).mean()), 2) if len(ok) else None,
+                      first_delivery_years=pct([t[0][3] / YEAR + 2000 - st for (p, st), t in done.items() if t]), deliveries=pct([len(t) for t in done.values()]),
+                      round_trip_years=pct(rounds), places_with_a_round_trip_in_five_years=len({p for (p, st), v in done.items() if any((t[3] - t[0]) / YEAR <= 5 for t in v)}),
+                      fleet=[round(1150 / 225 * v + 2) for v in pct(ok)] if len(ok) else None, legs_solved=len(legs), legs_that_fly=round(float(np.mean([float(r['dv_eff']) <= CAP for r in legs])), 2) if legs else None,
+                      timed_out=sum(r['timed_out'] == 'True' for r in legs))
+    return res
 
 
 if __name__ == '__main__':
     if '--run' in sys.argv:
         w = next((int(a.split('=')[1]) for a in sys.argv if a.startswith('--workers=')), 7)
         run(w, 0.135 if '--moon' in sys.argv else 0.0)
+    else:
+        r = {'legs as solved': summary()}
+        m = summary(0.135)
+        r['with 135 m/s for the pull of the Moon'] = {k: v for k, v in m.items() if v['schedules']}
+        json.dump(r, open(os.path.join(OUT, 'results.json'), 'w'), indent=1)
+        for lab, x in r.items():
+            print(lab)
+            for n, v in x.items():
+                print(n, json.dumps(v))

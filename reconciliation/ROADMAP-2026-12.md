@@ -1,4 +1,4 @@
-# Simulation and research roadmap (2026-12-23, updated 2026-12-26)
+# Simulation and research roadmap (2026-12-23, updated 2026-12-27)
 
 Of 191 research questions, 24 are answered and 167 are open or under investigation. Ten went back from answered
 to investigating on 23 and 24 December 2026, because their simulator does not produce their tables (CI-51), or their comparison was not on equal terms (rq-1-12).
@@ -82,14 +82,22 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | More plants counted | A-059 | One steel mill with a weight; no second machine tool plant |
 | Damper for a dead collector | A-060 | Swing gone in one to two days; uneven ageing is the limit |
 
-## Eighth batch: proposed
+## Eighth batch: done 2026-12-27
+
+| Study | Action | Result |
+|---|---|---|
+| Site of the first factory | A-061 | Pole 0.64, mare 0.71, stony asteroid with much metal 1.06, with little 0.57 kg per kg a year. An asteroid only if it holds much metal |
+| Large sites or many factories | A-062 | 20,000 t is 13% faster; growing in parts matters more: 8.5 years instead of 13.8 |
+| Spacing of a small swarm | A-063 | About 60 km at every size gives 100 days |
+| Tug legs solved from the station | A-064 | 4.0 to 4.8 years per delivery for the four best asteroids: the bet stands. The best one, Apophis, holds little metal |
+
+## Ninth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Where to put the first factory: poles, mare or metal asteroid, with night, power and hauling | A-061 | rq-2-34, rq-1-44 | mare or asteroid copies more than a third faster after hauling: the site moves |
-| A few large sites against many small factories | A-062 | rq-2-34, rq-2-38 | a site of 20,000 t copies more than a fifth faster: the unit of the plan changes |
-| Scheduled tug legs solved from the station, for the three or four best asteroids | A-064 | rq-0-52, rq-0-89 | the best asteroid needs more than five years per delivery |
-| Spacing and dead units while the swarm is still small | A-063 | rq-2-30, rq-1-6 | no spacing at 0.1% of the Sun gives a dead unit 100 days |
+| Which reachable asteroids may hold much metal | A-065 | rq-0-52, rq-2-34 | none within five years per delivery: metal from space starts on the Moon or not at all |
+| Building order of a factory that works while it grows | A-066 | rq-2-34, rq-2-38 | less than half of the gain of A-062 is left with whole machines: back to whole copies |
+| Weight of a plant that sorts metal grains | A-067 | rq-2-34 | three times our figure: the asteroid is no faster than the pole |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
