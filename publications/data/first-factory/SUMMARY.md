@@ -1,5 +1,7 @@
 # How small can the first factory be? (A-069; rq-2-34, rq-0-45)
 
+> **27 December 2026 (A-077):** with prices the 500 t start costs $25 billion against $58 billion. It is now proposed as the reference, if a small factory is also cheaper to develop.
+
 **Answer.** **A first factory of about 500 t can grow to a full one of 2,400 t by itself in four to five years.** With the parts it imports on the way that takes about 770 t from Earth, a third of what we planned to launch.
 Below about 300 t it often does not grow at all: the smallest useful machines already weigh 170 to 310 t together.
 

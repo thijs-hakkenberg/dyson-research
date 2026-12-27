@@ -123,13 +123,21 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | Landers for the supply of the pole | A-075 | 16 landings in year ten, but eight launches each; the first 2,400 t take some 209 launches |
 | Extra plants for linings, bearings, cells | A-076 | together 9.6% of a factory, too heavy; the lining plant alone 1.3%, and imports fall to 1.8% |
 
-## Thirteenth batch: proposed
+## Thirteenth batch: done 2026-12-27
+
+| Study | Action | Result |
+|---|---|---|
+| What the first factory costs | A-077 | 500 t $25 billion, 2,400 t $58 billion; equal if a year is worth $7 billion. Fails if development costs the same for both |
+| The test on Earth that measures the copy time | A-078 | the machine shop explains 4% of the uncertainty, the refinery 53% |
+| Furnaces through the lunar night | A-079 | closed furnaces need about 40% of their working power; the plains still give 76-87% of the pole |
+
+## Fourteenth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| What the first factory costs, small and large | A-077 | rq-2-34, rq-0-45 | the small one costs less than half and four years are worth less than that: it becomes the reference |
-| The test on Earth that measures the copy time | A-078 | rq-2-34, rq-0-45 | a year of testing cannot tell a doubling in 1.5 years from one in 3: another test is needed |
-| Furnaces through the lunar night | A-079 | rq-2-34 | closed furnaces need more than half their working power: growth past 30 factories needs a line or reactors |
+| The weight of a factory from whole plants on Earth | A-080 | rq-2-34, rq-2-38 | more than a factor of two from our list: every growth time since A-056 is redone |
+| A design for the refinery test | A-081 | rq-2-34, rq-0-45 | it costs over $1 billion or leaves an error above 40%: the test goes to the Moon |
+| The order in which to ship a small first factory | A-082 | rq-2-34, rq-0-45 | sending machines one after the other saves over a fifth: no factory is sent whole |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
