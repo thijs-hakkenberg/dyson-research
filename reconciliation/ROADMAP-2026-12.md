@@ -155,14 +155,21 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | What is a year worth? | A-087 | the buyer decides: -1, 2 or 11 billion dollars; small start stays until buyers have signed |
 | The test on history against the 1950s | A-088 | cannot be read automatically; waits for a person |
 
-## Seventeenth batch: next
+## Seventeenth batch: done 2026-12-28
 
-The questions on the first factory that a desk can answer are answered. Next come older open actions.
+| Study | Action | Result |
+|---|---|---|
+| Phase 0A in years and money on one basis | A-009 | $16 billion, $21 billion at 80%, over 14 years; new wording for A4 waits for the owner (A-090) |
+| A lunar package that survives | A-014 | as drawn it breaks; a dense brick survives launch but not the heat; a bag is proposed |
+| A throw from the pole | A-014 | a level track at a pole cannot reach the catcher at L2 (CI-109) |
+
+## Eighteenth batch: next
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Phase 0A in years and money on one basis | A-009 | rq-0-84, rq-0-87 | the 80% cost breaks assumption A4 |
-| A lunar package that survives launch, and a catcher for its scatter | A-014 | rq-1-54, rq-1-25 | the package breaks at the planned acceleration, or the catcher outweighs its use |
+| Launcher and catcher that fit together | A-089 | rq-1-25, rq-2-34 | the first factory cannot stay at the pole if it has to feed a launcher |
+| Simulators found wrong are repaired or taken off | A-039, A-041 | | none: errors on live pages |
+| The met falsifier of D-02 | A-026 | | none: wording for the owner |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
