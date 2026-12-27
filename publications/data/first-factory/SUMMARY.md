@@ -1,5 +1,7 @@
 # How small can the first factory be? (A-069; rq-2-34, rq-0-45)
 
+> **27 December 2026 (A-083, A-084):** small machines weigh more for what they make. Counted, 500 t needs 5.9 years instead of 4.4 and fails to grow in 9% of draws; 700 t needs 4.3 years.
+
 > **27 December 2026 (A-077):** with prices the 500 t start costs $25 billion against $58 billion. It is now proposed as the reference, if a small factory is also cheaper to develop.
 
 **Answer.** **A first factory of about 500 t can grow to a full one of 2,400 t by itself in four to five years.** With the parts it imports on the way that takes about 770 t from Earth, a third of what we planned to launch.

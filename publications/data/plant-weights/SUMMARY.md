@@ -1,5 +1,7 @@
 # Do whole plants on Earth weigh what our list says? (A-080; rq-2-34, rq-2-38)
 
+> **27 December 2026 (A-084):** the rule for size now rests on five kinds of real machines, middle 0.75 as assumed here. With their spread, and machines side by side, the ratios are 0.57 and 0.88 instead of 0.75 and 1.15.
+
 **Answer.** **Within a factor of two. The growth times stand.** Built up from real steel works or from aluminium works, a factory weighs 0.75 or 1.15 times what our list says.
 This is the first check that does not use the list for its heaviest parts. It leans on a rule for size, and that rule could move it from 0.4 to 2.4 times.
 
