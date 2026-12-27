@@ -91,13 +91,21 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | Spacing of a small swarm | A-063 | About 60 km at every size gives 100 days |
 | Tug legs solved from the station | A-064 | 4.0 to 4.8 years per delivery for the four best asteroids: the bet stands. The best one, Apophis, holds little metal |
 
-## Ninth batch: proposed
+## Ninth batch: done 2026-12-27
+
+| Study | Action | Result |
+|---|---|---|
+| Reachable asteroids with much metal | A-065 | 46 of 58 have no usable type. 38% chance of one within five years per delivery, 96% for a factory at the ore |
+| A factory that works while it grows | A-066 | Works on paper. The time to get a machine to work adds a third: 10.6 years instead of 7.9 |
+| Weight of a sorting plant | A-067 | Our figure is 17 times machines on Earth. Ordinary stony asteroids are useful too |
+
+## Tenth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Which reachable asteroids may hold much metal | A-065 | rq-0-52, rq-2-34 | none within five years per delivery: metal from space starts on the Moon or not at all |
-| Building order of a factory that works while it grows | A-066 | rq-2-34, rq-2-38 | less than half of the gain of A-062 is left with whole machines: back to whole copies |
-| Weight of a plant that sorts metal grains | A-067 | rq-2-34 | three times our figure: the asteroid is no faster than the pole |
+| Imported parts for a factory at an asteroid, with tugs every 4 to 6 years | A-068 | rq-2-34, rq-0-89 | the lead over the pole is gone after supply: the first factory goes to the Moon |
+| The smallest first factory that grows by itself | A-069 | rq-2-34, rq-0-45 | under 500 t from Earth for less than five extra years: five full factories need not be launched |
+| Real time from finished parts to a machine at work | A-070 | rq-2-38 | over a year: the bet on copying time falls |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 

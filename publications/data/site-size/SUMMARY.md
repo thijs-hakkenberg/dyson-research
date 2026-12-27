@@ -1,5 +1,7 @@
 # A few large sites or many small factories? (A-062; rq-2-34, rq-2-38)
 
+> **27 December 2026 (A-066):** the years below leave out the time between making a machine and having it at work. With 3 to 12 months of it growing in parts takes 10.6 years instead of 7.9, whole copies 18.9 instead of 12.5. The ranking stays.
+
 **Answer.** **Large sites help a little, not enough to change the plan.** A site of 20,000 t copies 13% faster than one of 2,400 t (8-18%) at a lunar pole, and about 20% faster on ore with much metal. The rule asked for more than a fifth.
 **Growing in parts matters far more than size:** if every new machine works at once, instead of waiting for a whole factory to be finished, the way from five factories to the mass of 320 takes 8.5 years instead of 13.8.
 
