@@ -542,35 +542,64 @@ actions:
     title: 'The site of the first factory follows from ore, night, power and hauling'
     sources: [P2-F14, P2-F15, CI-94, CI-104]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-1-44]
     items: [bom-2-3]
-    next: 'Poles, mare and metal asteroid with the ore figures of A-058; full text of Guerrero-Gonzalez and Zabel 2023 first'
-    updated: '2026-12-26'
+    evidence: [publications/data/factory-site/SUMMARY.md]
+    updated: '2026-12-27'
   - id: A-062
     title: 'It is known whether a few large sites copy themselves faster than many small factories'
+    sources: [P2-F15, CI-103]
+    route: simulation
+    state: done
+    rq: [rq-2-34, rq-2-38]
+    items: [bom-2-3]
+    evidence: [publications/data/site-size/SUMMARY.md]
+    updated: '2026-12-27'
+  - id: A-063
+    title: 'The spacing of a small swarm gives a dead unit enough time'
+    sources: [CI-102]
+    route: simulation
+    state: done
+    rq: [rq-2-30, rq-1-6]
+    items: [bom-2-1]
+    evidence: [publications/data/small-swarm/SUMMARY.md]
+    updated: '2026-12-27'
+  - id: A-064
+    title: 'The best asteroids for regular service hold up on legs solved from the station, and their metal is known'
+    sources: [CI-105, CI-106]
+    route: simulation
+    state: done
+    rq: [rq-0-52, rq-0-89]
+    items: [bom-0-4]
+    evidence: [publications/data/tug-station-legs/SUMMARY.md]
+    updated: '2026-12-27'
+
+  # ── From the eighth batch of studies, 2026-12-27 ──
+  - id: A-065
+    title: 'It is known which reachable asteroids may hold much metal, and what it takes to find out'
+    sources: [CI-104, CI-105]
+    route: literature
+    state: todo
+    rq: [rq-0-52, rq-2-34]
+    items: [bom-0-1]
+    next: 'Type, albedo and radar data of every asteroid that closes from one station; years per delivery for those that may be of kind H or metal; what a telescope night or a small probe would settle'
+    updated: '2026-12-27'
+  - id: A-066
+    title: 'There is an order in which a factory can be built so that it works while it grows'
     sources: [P2-F15, CI-103]
     route: simulation
     state: todo
     rq: [rq-2-34, rq-2-38]
     items: [bom-2-3]
-    next: 'Scale rule per line of the list, against longer building time and one site to lose'
-    updated: '2026-12-26'
-  - id: A-063
-    title: 'The spacing of a small swarm gives a dead unit enough time'
-    sources: [CI-102]
-    route: simulation
+    next: 'Machine list of A-056 with whole machines of a smallest size; which line is short at which moment; compare with 8.5 and 13.8 years of A-062'
+    updated: '2026-12-27'
+  - id: A-067
+    title: 'The weight of a plant that sorts metal grains from asteroid rock without gravity has a source'
+    sources: [CI-104]
+    route: literature
     state: todo
-    rq: [rq-2-30, rq-1-6]
-    items: [bom-2-1]
-    next: 'Rope of A-045 at 0.01-1% of the Sun with a wider spacing than the rule; time for a dead unit and cost in steering'
-    updated: '2026-12-26'
-  - id: A-064
-    title: 'The best asteroids for regular service hold up on legs solved from the station, and their metal is known'
-    sources: [CI-105, CI-106]
-    route: simulation
-    state: todo
-    rq: [rq-0-52, rq-0-89]
-    items: [bom-0-4]
-    next: 'Solve the scheduled legs of Apophis (orbit after April 2029), 2025 VD24, 350523 and 401954 directly from the node; look up what is known of their make-up; repeat the rq-0-52 count with the later Apophis orbit'
-    updated: '2026-12-26'
+    rq: [rq-2-34]
+    items: [bom-2-3]
+    next: 'Weights of real crushers, mills and magnetic separators per tonne an hour; what is published on sorting in microgravity. Three times our figure takes the lead of the asteroid away'
+    updated: '2026-12-27'
