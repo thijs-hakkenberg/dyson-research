@@ -1,5 +1,7 @@
 # Which test on Earth measures the copy time? (A-078; rq-2-34, rq-0-45)
 
+> **27 December 2026 (A-081):** "53%" is for a perfect refinery test. With the errors of a real one, about 25%, some 30% of the uncertainty goes and the range falls from 1.80 to 1.63. A unit of 1 t for a year would cost some $140 million.
+
 **Answer.** **Not the machine shop.** Our study of the fleet (26 December) said that a small machine shop running for a year without people "measures the number that decides the copy time". It does not: even a perfect test explains 4% of our uncertainty, because machining and robots are only a tenth of a factory.
 **The refinery is the test to do.** It explains 53%, and tells a fast factory from a slow one in 92% of cases.
 
