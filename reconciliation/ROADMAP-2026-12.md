@@ -99,13 +99,21 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | A factory that works while it grows | A-066 | Works on paper. The time to get a machine to work adds a third: 10.6 years instead of 7.9 |
 | Weight of a sorting plant | A-067 | Our figure is 17 times machines on Earth. Ordinary stony asteroids are useful too |
 
-## Tenth batch: proposed
+## Tenth batch: done 2026-12-27
+
+| Study | Action | Result |
+|---|---|---|
+| Imported parts for a factory at an asteroid | A-068 | Starves with the tugs of the plan (10 t out). Level with the pole at 25 full loads a window. First factory: lunar pole |
+| The smallest first factory | A-069 | 500 t grows to 2,400 t in 4.4 years with 770 t from Earth in all; under 300 t often not at all. Rule missed |
+| Time from finished parts to work | A-070 | About 7 months by mass, the refinery 12. The bet on copying time holds |
+
+## Eleventh batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Imported parts for a factory at an asteroid, with tugs every 4 to 6 years | A-068 | rq-2-34, rq-0-89 | the lead over the pole is gone after supply: the first factory goes to the Moon |
-| The smallest first factory that grows by itself | A-069 | rq-2-34, rq-0-45 | under 500 t from Earth for less than five extra years: five full factories need not be launched |
-| Real time from finished parts to a machine at work | A-070 | rq-2-38 | over a year: the bet on copying time falls |
+| Room, light and ore for factories at a lunar pole | A-071 | rq-2-34, rq-1-44 | fewer than 40 fit: the bet of up to 320 factories needs another place |
+| What the imported 6% consists of | A-072 | rq-0-45, rq-2-34 | 2% is within reach: an asteroid becomes possible with fewer tugs |
+| A tug that carries a full load out | A-073 | rq-0-89, rq-0-52 | 100 t or more per trip within the present fleet: the asteroid is back in the race |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 

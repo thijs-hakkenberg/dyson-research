@@ -606,29 +606,58 @@ actions:
 
   # ── From the ninth batch of studies, 2026-12-27 ──
   - id: A-068
-    title: 'A factory at an asteroid gets its imported parts and sends its products with the windows tugs have'
+    title: 'It is known whether a factory at an asteroid can live on parts that come with the windows of the tugs'
     sources: [CI-104, CI-105]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-0-89]
     items: [bom-2-3, bom-0-4]
-    next: 'Growth model of A-066 with imported parts that arrive every 4 to 6 years: how large a store, how much growth is lost, against a pole with monthly supply'
+    evidence: [publications/data/asteroid-supply/SUMMARY.md]
     updated: '2026-12-27'
   - id: A-069
     title: 'The smallest first factory that can grow by itself is known, with what it brings from Earth'
     sources: [P2-F15]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-0-45]
     items: [bom-2-3]
-    next: 'A-066 from a start of 50 to 2,400 t, with smallest real machines per line; mass from Earth and years against each other'
+    evidence: [publications/data/first-factory/SUMMARY.md]
     updated: '2026-12-27'
   - id: A-070
-    title: 'The time from finished parts to a machine at work has a source'
+    title: 'The time from finished parts to a machine at work has a source for the refinery and for single machine tools'
     sources: [CI-103]
     route: literature
-    state: todo
+    state: done
     rq: [rq-2-38]
     items: [bom-2-3]
-    next: 'Delivery and start-up times of machine tools, furnaces and rolling mills; war-time plants of A-054'
+    evidence: [publications/data/machine-start-up/SUMMARY.md]
+    updated: '2026-12-27'
+
+  # ── From the tenth batch of studies, 2026-12-27 ──
+  - id: A-071
+    title: 'It is known how many factories a lunar pole has room, light and ore for'
+    sources: [CI-104]
+    route: simulation
+    state: todo
+    rq: [rq-2-34, rq-1-44]
+    items: [bom-2-3]
+    next: 'Published maps of light at the poles, panels on masts, shade of one factory on the next, power by cable; how many of 2,400 t and at what growth'
+    updated: '2026-12-27'
+  - id: A-072
+    title: 'The imported share of a factory is a list of parts, and it is known which can be made on site'
+    sources: [P2-F15, CI-107]
+    route: literature
+    state: todo
+    rq: [rq-0-45, rq-2-34]
+    items: [bom-2-3]
+    next: 'Chips, bearings, seals, lubricants, copper, carbon and reagents per tonne of factory; what 2% instead of 6% would take'
+    updated: '2026-12-27'
+  - id: A-073
+    title: 'A tug that carries a full load out has solved legs and a price'
+    sources: [CI-107, CI-106]
+    route: simulation
+    state: todo
+    rq: [rq-0-89, rq-0-52]
+    items: [bom-0-4]
+    next: 'Legs of A-064 with 100 to 225 t on the way out; loads per window for a fleet of 25; cost per tonne at the asteroid'
     updated: '2026-12-27'
