@@ -115,13 +115,21 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | What the imported 6% is | A-072 | 1% must come from Earth, 3% without extra plants on site, 5.4% with nothing replaced |
 | A tug that carries a load out | A-073 | 100 t costs no time for three of four asteroids. With 3% imports and 25 tugs of 225 t an asteroid beats the pole on paper |
 
-## Twelfth batch: proposed
+## Twelfth batch: done 2026-12-27
+
+| Study | Action | Result |
+|---|---|---|
+| A factory that stops for the lunar night | A-074 | 86% of the pole's output if the furnaces are kept hot; frozen furnaces must be back within about nine days |
+| Landers for the supply of the pole | A-075 | 16 landings in year ten, but eight launches each; the first 2,400 t take some 209 launches |
+| Extra plants for linings, bearings, cells | A-076 | together 9.6% of a factory, too heavy; the lining plant alone 1.3%, and imports fall to 1.8% |
+
+## Thirteenth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| A factory that stops for the lunar night | A-074 | rq-2-34 | it loses more than half its output: growth past 30 factories needs a line, reactors or an asteroid |
-| Landers for the supply of the pole | A-075 | rq-2-34, rq-0-45 | more than about 100 landings a year within ten years: the pole is no easy start |
-| Extra plants for linings, bearings, cells | A-076 | rq-0-45, rq-2-34 | they weigh more than 5% of a factory: imports stay at 3% |
+| What the first factory costs, small and large | A-077 | rq-2-34, rq-0-45 | the small one costs less than half and four years are worth less than that: it becomes the reference |
+| The test on Earth that measures the copy time | A-078 | rq-2-34, rq-0-45 | a year of testing cannot tell a doubling in 1.5 years from one in 3: another test is needed |
+| Furnaces through the lunar night | A-079 | rq-2-34 | closed furnaces need more than half their working power: growth past 30 factories needs a line or reactors |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
