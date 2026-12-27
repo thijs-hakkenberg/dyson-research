@@ -139,13 +139,21 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | A design for the refinery test | A-081 | 1 t for a year, some $140 million, error 25%; removes about a third of the uncertainty |
 | The order in which to ship a small first factory | A-082 | rolling mill later lets 200 t grow; the saving rests on cheaper development, so 500 t stays |
 
-## Fifteenth batch: proposed
+## Fifteenth batch: done 2026-12-27
+
+| Study | Action | Result |
+|---|---|---|
+| Is a small factory cheaper to develop? | A-083 | yes, but on equal terms it costs 0.50-0.66 of a full one, not 0.44; about 700 t looks safer than 500 t |
+| The rule for size from real machines | A-084 | exponent about 0.75 from five kinds; growth times stand |
+| Outline of the paper on copying | A-085 | no draft yet: our best claim may have been made in 1957 |
+
+## Sixteenth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Is a small factory cheaper to develop? | A-083 | rq-2-34, rq-0-45 | development hardly depends on size: the small start saves a third, not more than half, and the proposal is weighed again |
-| The rule for size from pairs of real plants | A-084 | rq-2-34, rq-2-38 | an exponent of 0.6 or less: factories of 2,400 t are twice as heavy as we think, and larger ones are needed |
-| Outline of the paper on copying | A-085 | rq-2-38 | no claim is both new and supported: no paper yet |
+| Growth with the rule for size in it | A-086 | rq-2-34, rq-2-38 | 500 t fails to grow in over a tenth of draws: the start becomes 700 t; large factories copy over a third faster: fewer and larger ones |
+| What is a year worth? | A-087 | rq-2-34, rq-0-45 | over $5 billion: the full factory is sent at once |
+| The test on history against the work of the 1950s | A-088 | rq-2-38 | it was done then: the paper keeps only the weight of plants |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 

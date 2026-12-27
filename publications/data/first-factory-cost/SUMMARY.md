@@ -1,5 +1,7 @@
 # What does the first factory cost, small and large? (A-077; rq-2-34, rq-0-45)
 
+> **27 December 2026 (A-083):** the comparison below is unfair to the full factory, which paid for large machines while the small one copied small ones. On equal terms the ratio is 0.50-0.66 instead of 0.44, and a year must be worth some $5 billion instead of 7.
+
 **Answer.** **A first factory of 500 t costs less than half of one of 2,400 t:** $25 billion (20-32) against $58 billion (42-76), until a full factory works. It takes 4.4 years longer.
 The large one only wins if a year is worth more than about $7 billion (4.5-12). We know no reason for such a figure, so **we propose the small start as the reference.** That holds only if a small factory is also cheaper to develop.
 

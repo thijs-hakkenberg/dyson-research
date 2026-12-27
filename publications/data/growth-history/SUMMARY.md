@@ -1,5 +1,7 @@
 # Is the growth rate from input-output tables new, and does history agree? (A-054; rq-2-38)
 
+> **27 December 2026 (A-085):** "seems to be new" is open again. *Problems of Capital Formation* (NBER 1957, p. 287-310) has a chapter on whether these coefficients are stable. We could not open it.
+
 **Answer.** The calculation behind our two-year yardstick **is not new**, so a paper cannot claim it. The test on history seems to be new, and it gives no clean yes: in fast growth, factories needed **fewer** extra machines than the tables say, so the tables are no ceiling.
 Nothing in history shows that the yardstick is too fast; nothing shows machines growing at that pace either.
 

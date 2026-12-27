@@ -1,5 +1,7 @@
 # Paper 14: how fast can a factory copy itself?
 
+> **27 December 2026:** the state of each claim is now in `OUTLINE.md`. Claim 1 below may not be new: NBER 1957 has a chapter on the same question, not yet read.
+
 Plan of 26 December 2026. Nothing of the paper is written. This lists what we have, what we must dive into, and what could sink it.
 
 **Working title:** *How fast can a factory copy itself? What history, one real plant and a list of machines say.*
