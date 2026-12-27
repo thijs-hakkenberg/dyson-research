@@ -1,5 +1,7 @@
 # A factory as a list of machines with weights (A-056; rq-2-34)
 
+> **27 December 2026 (A-080):** whole plants on Earth give 0.75 (steel) and 1.15 (aluminium) times the weight of this list. The refinery may be too light, the halls too heavy.
+
 **Answer.** The list gives **0.74 kg of machinery per kg of factory a year (0.50-1.02)**. That fits the 0.66 (0.34-1.25) we assumed, and lies above the stop rule of 0.5 in 90% of draws. **It is not yet a measured number:** every line still holds at least one assumption.
 And we found a first real count: in a Japanese plant in 1986 **each machine tool made about 50 machine tools a year**.
 

@@ -725,26 +725,55 @@ actions:
     title: 'The weight of a factory has a second estimate that does not use our list of machines'
     sources: [P2-F15, CI-103]
     route: literature
-    state: todo
+    state: done
     rq: [rq-2-34, rq-2-38]
     items: [bom-2-3]
-    next: 'Whole plants on Earth: weight of steel works, foundries and machine factories per tonne made a year; compare with 0.64 kg per kg a year'
+    evidence: [publications/data/plant-weights/SUMMARY.md]
     updated: '2026-12-27'
   - id: A-081
     title: 'The refinery test on Earth has a design and a price'
     sources: [P2-F15]
     route: simulation
-    state: todo
+    state: done
     rq: [rq-2-34, rq-0-45]
     items: [bom-2-3]
-    next: 'Unit of 7 t on imitation lunar rock: size, months, what is weighed, error of scale, cost; what is left of the range of the copy time'
+    evidence: [publications/data/refinery-test/SUMMARY.md]
     updated: '2026-12-27'
   - id: A-082
     title: 'The best order in which to ship a small first factory is known'
     sources: [CI-108]
     route: simulation
+    state: done
+    rq: [rq-2-34, rq-0-45]
+    items: [bom-2-3]
+    evidence: [publications/data/shipping-order/SUMMARY.md]
+    updated: '2026-12-27'
+
+  # ── From the fourteenth batch of studies, 2026-12-27 ──
+  - id: A-083
+    title: 'It is known whether a small factory is cheaper to develop than a large one'
+    sources: [CI-108]
+    route: literature
     state: todo
     rq: [rq-2-34, rq-0-45]
     items: [bom-2-3]
-    next: 'Start of 200 to 500 t with the missing machines sent later, line by line; tonnes, dollars and years against 500 t at once'
+    next: 'Development cost against mass and number of kinds of machine: space programmes, process plants, first of a kind; then A-077 and A-082 again'
+    updated: '2026-12-27'
+  - id: A-084
+    title: 'The rule for size has pairs of real plants behind it'
+    sources: [P2-F15, CI-103]
+    route: literature
+    state: todo
+    rq: [rq-2-34, rq-2-38]
+    items: [bom-2-3]
+    next: 'Weights of small and large plants of the same kind: rolling mills, furnaces, alumina and steel works; exponent and its range; then A-080 again'
+    updated: '2026-12-27'
+  - id: A-085
+    title: 'The results on how fast a factory copies itself stand in one outline of a paper, with what is proven and what is not'
+    sources: [P2-F15]
+    route: edit
+    state: todo
+    rq: [rq-2-38, rq-2-34]
+    items: [bom-2-3]
+    next: 'History, national tables, list of machines, whole plants, start-up times; which claims are new; what a reviewer will attack; gaps to close before a draft'
     updated: '2026-12-27'

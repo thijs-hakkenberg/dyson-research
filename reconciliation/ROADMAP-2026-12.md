@@ -131,13 +131,21 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | The test on Earth that measures the copy time | A-078 | the machine shop explains 4% of the uncertainty, the refinery 53% |
 | Furnaces through the lunar night | A-079 | closed furnaces need about 40% of their working power; the plains still give 76-87% of the pole |
 
-## Fourteenth batch: proposed
+## Fourteenth batch: done 2026-12-27
+
+| Study | Action | Result |
+|---|---|---|
+| The weight of a factory from whole plants on Earth | A-080 | 0.75 (steel) and 1.15 (aluminium) times our list; within a factor of two, with the rule for size as the weak point |
+| A design for the refinery test | A-081 | 1 t for a year, some $140 million, error 25%; removes about a third of the uncertainty |
+| The order in which to ship a small first factory | A-082 | rolling mill later lets 200 t grow; the saving rests on cheaper development, so 500 t stays |
+
+## Fifteenth batch: proposed
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| The weight of a factory from whole plants on Earth | A-080 | rq-2-34, rq-2-38 | more than a factor of two from our list: every growth time since A-056 is redone |
-| A design for the refinery test | A-081 | rq-2-34, rq-0-45 | it costs over $1 billion or leaves an error above 40%: the test goes to the Moon |
-| The order in which to ship a small first factory | A-082 | rq-2-34, rq-0-45 | sending machines one after the other saves over a fifth: no factory is sent whole |
+| Is a small factory cheaper to develop? | A-083 | rq-2-34, rq-0-45 | development hardly depends on size: the small start saves a third, not more than half, and the proposal is weighed again |
+| The rule for size from pairs of real plants | A-084 | rq-2-34, rq-2-38 | an exponent of 0.6 or less: factories of 2,400 t are twice as heavy as we think, and larger ones are needed |
+| Outline of the paper on copying | A-085 | rq-2-38 | no claim is both new and supported: no paper yet |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
