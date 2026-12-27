@@ -1,5 +1,7 @@
 # Is a small factory cheaper to develop than a large one? (A-083; rq-2-34, rq-0-45)
 
+> **28 December 2026 (A-086, A-087):** the years with heavier small machines are 6.5 and 4.9 instead of 5.9 and 4.3, and 0.5% of the 500 t starts fail instead of 9%. With the chance that copying fails, a year must be worth $7-9 billion before a full factory wins.
+
 **Answer.** **Yes, but our earlier comparison was unfair, and the saving is smaller.** On equal terms a start of 500 t costs 0.50 to 0.66 of a full factory, not 0.44.
 A year of delay then only has to be worth some **$5 billion**, not 7, before the full factory wins. The small start stays our proposal, for its lower risk, and **about 700 t looks safer than 500 t.**
 

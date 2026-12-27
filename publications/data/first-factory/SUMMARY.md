@@ -1,5 +1,7 @@
 # How small can the first factory be? (A-069; rq-2-34, rq-0-45)
 
+> **28 December 2026 (A-086):** computed line by line instead of by a rough factor: 500 t needs 6.5 years and fails in 0.5% of draws, 700 t needs 4.9 years. This replaces the figures of the note below.
+
 > **27 December 2026 (A-083, A-084):** small machines weigh more for what they make. Counted, 500 t needs 5.9 years instead of 4.4 and fails to grow in 9% of draws; 700 t needs 4.3 years.
 
 > **27 December 2026 (A-077):** with prices the 500 t start costs $25 billion against $58 billion. It is now proposed as the reference, if a small factory is also cheaper to develop.

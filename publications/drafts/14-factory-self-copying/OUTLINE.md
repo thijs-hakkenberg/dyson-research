@@ -9,7 +9,7 @@ One author, no outside reader. "New" means: not found in some fifteen web search
 
 | Claim | Supported? | New? | Verdict |
 |---|---|---|---|
-| **1. In fast growth, industry needs 0.65-0.93 times the extra machines that national tables say** (`growth-history`) | **Yes**, for 1939-44 and 1973-2023. Slower than what matters: 14% a year against 35% | **Open.** "Capital Coefficients as Economic Parameters: The Problem of Instability", in *Problems of Capital Formation*, NBER 1957, p. 287-310 | **read it first** |
+| **1. In fast growth, industry needs 0.65-0.93 times the extra machines that national tables say** (`growth-history`) | **Yes**, for 1939-44 and 1973-2023. Slower than what matters: 14% a year against 35% | **Open.** "Capital Coefficients as Economic Parameters: The Problem of Instability", in *Problems of Capital Formation*, NBER 1957, p. 287-310 | **read it first** (28 December: publisher refuses automatic reading; expect the comparison to be old, see `history-literature`) |
 | **2. A factory weighs 1 to 2.5 t per t of machines a year, by a list of machines and by whole plants** (`factory-machine-list`, `plant-weights`, `size-rule`) | **Mostly.** Two routes within a factor of two; the rule for size from five kinds of machine. No machine works has a weight | Likely. One search found material stocks of machinery (Leiden), no weight per output | second leg |
 | 3. In space the refinery decides: over half of the weight and of the uncertainty (`first-step`, `refinery-test`) | **No.** One paper design, never built | Likely | a section, as a question |
 | 4. Copying takes a third longer when start-up time is counted (`machine-start-up`) | Partly: few cases | No: the work of May 2026 counts delays | one paragraph |
