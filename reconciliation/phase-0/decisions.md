@@ -305,6 +305,13 @@ Why TRL alone (GC) is not enough:
 - Produce an integrated 0A/gate/0B schedule (rq-0-63); no model gave one.
 - Pipeline fix: include the TRL table and the gates in future re-assessment prompts.
 
+> **Note, 28 December 2026 (A-026). Proposed by Claude, not decided; the owner rules (A-091).**
+> The falsifier of A2 is met. Four project-ending technologies have no model above TRL 3: excavation (T04), particle containment (T08), site power (T15) and bulk-solids handling (T19), with AD² of 5 to 7.
+> D-02 says the gate "then becomes a research-only programme". The gates adopted since already do most of that: TRL 6 without waiver at KDP-0B, TRL 4-5 only for reversible money (G-1.4), and an automatic end at month 180 (G-1.6).
+>
+> *Proposed reading:* **0A is the research programme.** No 0B hardware, site or long-lead order is paid for while any of the four is below TRL 6. If one of them is below TRL 5 at the pathfinder's mid-term review, 0B is not prepared and the project goes on with 0A only.
+> *What it changes:* one new stop, at the mid-term review. *What it does not change:* the choice of GD, the TRL targets, the budget.
+
 ---
 
 ## D-03 · Escaped-debris and containment limit

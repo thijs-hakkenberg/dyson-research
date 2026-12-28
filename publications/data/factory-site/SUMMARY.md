@@ -1,5 +1,7 @@
 # Where should the first factory stand? (A-061; rq-2-34, rq-1-44)
 
+> **28 December 2026 (A-089):** if the factory has to feed a launcher, it belongs on the mare near the equator, with a reactor. A launcher at a pole does not work with any catcher we tried.
+
 > **27 December 2026 (A-068):** this study counted the weight of imported parts, not their timing. At an asteroid they come every four to six years; with the tugs of the plan the factory there starves. The first factory belongs at a lunar pole.
 
 > **27 December 2026 (A-067):** the sorting plant used here is about 17 times as heavy as machines on Earth. With lighter ones ordinary stony asteroids (L, LL) are also faster than the pole: 1.6 and 1.3 times. "Only with much metal" was too strict.
