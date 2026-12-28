@@ -190,6 +190,8 @@ class Check:
     flight_days: float = np.nan
     lowest_km: float = np.nan  # height of the lowest pass over the Moon
     iterations: int = 0
+    depart_shift_days: float = 0.0  # departure date less the patched model's (FreeLeg only)
+    perilune_shift_days: float = 0.0  # perilune date less the patched model's (FreeLeg only)
     seconds: float = 0.0
 
 
@@ -234,6 +236,7 @@ class FullLeg:
         self.n = 3 + 6 * (self.N - 1)
         self.patched_escape_T = T + te * c.TU_DAYS
         self._z = None
+        self.max_evals, self.max_seconds = MAX_EVALS, MAX_SECONDS
 
     # --- unknowns
     def _cols(self, i):
@@ -359,12 +362,21 @@ class FullLeg:
         tcms = [float(np.linalg.norm(b)) for b in bt]
         tot = float(np.linalg.norm(b0) + sum(tcms))
         esc = self.moon.T0 + self.te * c.TU_DAYS
+        shifts = self._shifts(z)
         ch = Check(False, converged, float(jk), float(jv), float(np.linalg.norm(b0)), sum(tcms), sum(t > 1.0 for t in tcms), tot, tot - self.burn_patched,
                    float(np.linalg.norm(_w(self.ye) - self.w_target) * 1e3) if self.escaped else np.inf, esc - self.patched_escape_T,
-                   esc - self.moon.T0, float(low), iterations)
+                   esc - self.moon.T0 - shifts[0], float(low), iterations, *shifts)
         ch.ok = bool(self.escaped and jk < TOL['join_km'] and jv < TOL['join_ms'] and ch.direction_ms < TOL['direction_ms'] and low >= TOL['lowest_km']
                      and abs(esc - self.escape_T) <= self.window + 0.5 and ch.flight_days <= self.budget + 0.5)
         return ch
+
+    def _shifts(self, z):
+        """Departure and perilune dates less the patched model's, days (fixed here)."""
+        return 0.0, 0.0
+
+    def _box(self, z):
+        lo = z - np.r_[[BOX[1]] * 3, np.tile([BOX[0]] * 3 + [BOX[1]] * 3, self.N - 1)]
+        return lo, 2 * z - lo
 
     def _stage(self, z, maxiter, max_evals=MAX_EVALS, max_seconds=MAX_SECONDS):
         """One SLSQP solve at the current Moon mass, kept within a box around its start (the
@@ -383,8 +395,7 @@ class FullLeg:
             if viol < best[1]:
                 best[0], best[1] = v.copy(), viol
             return out
-        lo = z - np.r_[[BOX[1]] * 3, np.tile([BOX[0]] * 3 + [BOX[1]] * 3, self.N - 1)]
-        hi = 2 * z - lo
+        lo, hi = self._box(z)
         try:
             r = minimize(cost, z, jac=True, method='SLSQP', bounds=list(zip(lo, hi)), options={'maxiter': maxiter, 'ftol': 1e-6},
                          constraints=[{'type': 'eq', 'fun': self.eq, 'jac': self.eq_jac}, {'type': 'ineq', 'fun': self.ineq, 'jac': self.ineq_jac}])
@@ -401,7 +412,7 @@ class FullLeg:
         first = self.report(np.zeros(self.n))
         z, its, r = np.zeros(self.n), 0, None
         for _ in range(restarts):
-            r, ok = self._stage(z, maxiter)
+            r, ok = self._stage(z, maxiter, self.max_evals, self.max_seconds)
             its += r.nit
             z = r.x
             if ok and r.success:
@@ -409,3 +420,104 @@ class FullLeg:
         out = self.report(z, bool(r.success), its)
         out.seconds = time.time() - t0
         return first, out, z
+
+
+class FreeLeg(FullLeg):
+    """FullLeg with the departure date and the perilune date free as well, and no box round
+    the patched path: the leg re-optimised in the full model rather than repaired. It still
+    starts from the patched path (some start is needed) and keeps its node count.
+
+    Two more unknowns, in days: the departure shift (the tug leaves from wherever the station
+    is on that date) and the perilune shift. Nodes before perilune are spread in proportion
+    between the two dates; nodes after it move with perilune. The escape date and the time
+    budget are held as in FullLeg (the budget is counted from the new departure date)."""
+
+    SHIFT = 20.0  # days either way, as node_leg_direct.solve allows the burn date
+    FAR = (50000.0, 1000.0)  # km, m/s: wide enough not to bind
+    MIN_COAST = 10.0  # days from departure to perilune, at least
+
+    def __init__(self, orbit, clocks, x, *args, **kw):
+        super().__init__(orbit, clocks, x, *args, **kw)
+        self.orbit, self.clocks, self.T = orbit, clocks, float(x[0])
+        self.times0 = np.array(self.times)
+        self.bp = self.guess[0][3:] - self.node[3:]  # the patched departure burn
+        self.n = 3 + 6 * (self.N - 1) + 2
+        self.tau = slice(self.n - 2, self.n)
+        self.max_evals, self.max_seconds = 3000, 4 * 3600.0
+
+    def _timing(self, z):
+        T, tc0 = self.times0, self.times0[self.peri]
+        a = T / tc0
+        pre = np.arange(self.N) <= self.peri
+        d0, dc = z[-2] / c.TU_DAYS, z[-1] / c.TU_DAYS
+        times = np.where(pre, T + d0 * (1 - a) + dc * a, T + dc)
+        dt = np.zeros((self.N, 2))  # d(node time, time units)/d(shifts, days)
+        dt[pre, 0], dt[pre, 1] = (1 - a[pre]) / c.TU_DAYS, a[pre] / c.TU_DAYS
+        dt[~pre, 1] = 1 / c.TU_DAYS
+        return list(times), dt
+
+    def _shifts(self, z):
+        return float(z[-2]), float(z[-1])
+
+    def states(self, z):
+        self.node = self.orbit.at(float(self.clocks.place(self.T + z[-2])))
+        s = [np.concatenate([self.node[:3], self.node[3:] + self.bp + z[:3] / MS])]
+        for i in range(1, self.N):
+            s.append(self.guess[i] + z[self._cols(i)] * np.array([1.0 / KM] * 3 + [1.0 / MS] * 3))
+        return s
+
+    def _eval(self, z):
+        if self._z is not None and np.array_equal(z, self._z):
+            return
+        self.times, self.dt = self._timing(z)
+        super()._eval(z)
+        self.de = []  # d(end state of coast i)/d(shifts)
+        for i in range(self.N - 1):
+            fs, fe = rhs(self.times[i], self.s[i], self.moon), rhs(self.times[i + 1], self.e[i], self.moon)
+            D = np.outer(fe, self.dt[i + 1]) - np.outer(self.phi[i] @ fs, self.dt[i])
+            if i == 0:  # the departure point moves along the node orbit
+                D[:, 0] += self.phi[0] @ (c._f1(0.0, self.node) / c.TU_DAYS)
+            self.de.append(D)
+        dl = -np.outer(rhs(self.times[-1], self.s[-1], self.moon), self.dt[-1])  # a later last node is as if its state were moved back along the flow
+        self.dte_tau = self.dte @ dl
+        self.dw_tau = self.dw @ dl
+
+    def cost(self, z):
+        f, g = super().cost(z)
+        _, bt = self.burns(z)
+        for i, b in zip(self.free, bt):
+            g[self.tau] -= (b / np.sqrt(b @ b + pm.EPS**2)) @ (self.de[i - 1][3:] * MS)
+        return f, g
+
+    def eq_jac(self, z):
+        J = super().eq_jac(z)
+        r = 0
+        for i in range(self.N - 1):
+            J[r:r + 3, self.tau] = KM * self.de[i][:3]
+            r += 3
+            if i + 1 not in self.free:
+                J[r:r + 3, self.tau] = MS * self.de[i][3:]
+                r += 3
+        J[r:r + 3, self.tau] = 1e3 * self.dw_tau
+        return J
+
+    def ineq(self, z):
+        g = super().ineq(z)
+        g[3] += z[-2]
+        return np.r_[g, (self.times[self.peri] - self.times[0]) * c.TU_DAYS - self.MIN_COAST]
+
+    def ineq_jac(self, z):
+        J = np.vstack([super().ineq_jac(z), np.zeros(self.n)])
+        rp = self.s[self.peri][:3] - self.moon.pos(self.times[self.peri])
+        J[0, self.tau] = -KM * (rp / np.linalg.norm(rp)) @ self.moon.vel(self.times[self.peri]) * self.dt[self.peri]
+        dte = self.dte_tau * c.TU_DAYS
+        J[1, self.tau], J[2, self.tau], J[3, self.tau] = -dte, dte, -dte
+        J[3, -2] += 1.0
+        J[4, -2], J[4, -1] = -1.0, 1.0
+        return J
+
+    def _box(self, z):
+        lo = z - np.r_[[self.FAR[1]] * 3, np.tile([self.FAR[0]] * 3 + [self.FAR[1]] * 3, self.N - 1), 0.0, 0.0]
+        hi = 2 * z - lo
+        lo[-2:], hi[-2:] = -self.SHIFT, self.SHIFT
+        return lo, hi

@@ -3,7 +3,7 @@ rq-0-52: the target count with several stations on the node orbit, or with tugs 
 on it, solved directly.
 
     python run_node_legs_direct.py --orbit=halo-120 --phase0=0,1,2,3,4,5,6,7
-    python run_node_stations_direct.py [--orbit=halo-120] [--cap=5.0] [--cycle=4.0]
+    python run_node_stations_direct.py [--orbit=halo-120] [--cap=5.0] [--cycle=4.0] [--extra=0]
 
 With one station its place on the node orbit is fixed by the date, and most tug legs can't
 be flown from where it is (node-legs-direct-*.json). Here every tug leg has been solved
@@ -43,7 +43,8 @@ CYCLE = float(arg('cycle', '4.0'))
 MIN_STAY = 60.0
 PLACES = 8
 COUNTS = (1, 2, 4, 8)
-TAG = '' if (CAP, CYCLE) == (5.0, 4.0) else f'-c{CAP:g}-y{CYCLE:g}'
+EXTRA = float(arg('extra', '0'))  # legs solved with run_node_legs_direct.py --extra=<days>
+TAG = ('' if (CAP, CYCLE) == (5.0, 4.0) else f'-c{CAP:g}-y{CYCLE:g}') + (f'-x{EXTRA:g}' if EXTRA else '')
 
 
 def load():
