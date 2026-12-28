@@ -68,23 +68,23 @@ actions:
     updated: '2026-12-28'
   - id: A-007
     title: 'Phase 0 items re-assessed with the trajectory results: Δv, cycle, propellant, launch floor, double-counted robots'
-    sources: [CI-26, CI-28, CI-30, CI-31]
+    sources: [CI-26, CI-28, CI-30, CI-31, P0-F20, P0-F21, P0-F22, P0-F23]
     route: panel
     state: waiting
-    waits_on: A-008
+    waits_on: panel
     items: [bom-0-1, bom-0-2, bom-0-4, bom-0-8, bom-0-14, bom-0-16]
-    next: 'Add findings P0-F20 onwards from CI-26, 28, 30 and 31 to reconciliation/phase-0/findings.yaml as a new round'
-    updated: '2026-12-23'
+    next: 'Run the re-assessment on findings P0-F20 to F23 in reconciliation/phase-0/findings.yaml, on the machine with model access'
+    updated: '2026-12-28'
 
   # ── Simulation and analysis, this machine ──
   - id: A-008
     title: 'Target count known with full Moon gravity, for the five-year, one-station bet'
     sources: [CI-30, CI-31, AUDIT]
     route: simulation
-    state: doing
+    state: done
     rq: [rq-0-52, rq-0-89, rq-0-88]
-    next: 'Finish the from-scratch legs and halo waiting on branch sync/2026-12-moon-gravity-scratch; count the falsifier of 20 for metal-plausible targets only, with the unclassified ones apart'
-    updated: '2026-12-23'
+    evidence: [publications/data/moon-gravity-scratch/SUMMARY.md]
+    updated: '2026-12-28'
   - id: A-009
     title: '0A length and cost stated on one basis, at 80% confidence, against assumption A4'
     sources: [CI-27, CI-29, CI-15]
