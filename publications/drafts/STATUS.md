@@ -4,9 +4,9 @@
 
 | Paper | Open point | Checked by us? | Action |
 |---|---|---|---|
-| 01 ISRU economic crossover | The 85% reproduces but falls on equal terms: 54% with equal delivery dates, 26% at the truss price, 3.5% with both (24 December 2026). See below | Yes | A-029 |
-| 02 Swarm coordination scaling | Version DS (24 December 2026): channel and slot models repaired. 35 kbps with one retry round holds, but only up to 10 ms acquisition time, not 19. Several supplement parts not checked. See below | Partly | A-030, A-034 |
-| 03 Multi-model AI consensus | Printed vote counts differ from the archive (audit: 162 votes with 13 rejections, against 207 with none) | Not yet | A-031 |
+| 01 ISRU economic crossover | **Version AQ (28 December 2026)**: a new, short paper on equal terms. The plant wins in 3.5% of runs, not 85%. No outside reader yet | Yes | A-029, A-043 |
+| 02 Swarm coordination scaling | Version DS (24 December 2026): channel and slot models repaired. 35 kbps with one retry round holds, but only up to 10 ms acquisition time, not 19. Several supplement parts not checked. See below | Partly | A-030, A-034, A-093 |
+| 03 Multi-model AI consensus | **Version O (28 December 2026)**: rewritten around the recount. 207 votes and no rejection; 70% of rounds tied; most conclusions rest on one model. It no longer claims that the method works. No outside reader yet | Yes | A-031, A-043 |
 | 04 Microgravity metallurgy | **Version C (28 December 2026)**: four references that could not be found are out, eight statements corrected, threshold tied to droplet size, "lowest mass" withdrawn. Masses, power and cost are still estimates by hand. No outside reader yet | Yes | A-032, A-043 |
 | 05 ISRU water extraction | **Version C (28 December 2026) replaces the model and withdraws the 90.4%.** Earth is cheapest up to about 3,000 t a year; no choice between asteroid and Moon. No outside reader yet. See below | Yes | A-033, A-043 |
 
@@ -27,7 +27,7 @@ Checked on 24 December 2026 against version AP. The code gives the printed numbe
 
 The plant capital and both prices are assumptions. A much larger plant can still win if its capital grows slower than its output (44% at 100 times the output, truss price).
 
-Open (A-029): a new version has to choose one product and one set of dates. The hybrid strategy and the revenue limit of $0.94M were not rerun. Details: [`data/paper01-recheck/SUMMARY.md`](../data/paper01-recheck/SUMMARY.md).
+Version AQ (28 December 2026) does this. It withdraws the hybrid strategy and the revenue limit, which were not rerun. `REVISION-PLAN-AQ.md` is an older plan for the same letter and is overtaken. Details: [`data/paper01-recheck/SUMMARY.md`](../data/paper01-recheck/SUMMARY.md).
 
 ## Paper 02: the NS-3 comparison
 

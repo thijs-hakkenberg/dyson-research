@@ -21,6 +21,8 @@ Screening study, one author, no outside reader. **Nearly all plant weights are a
 
 **Against the rule set beforehand** (together over 5% of one factory: imports stay at 3%): **met in every draw.** The rule looked at the three as one; taken apart, the linings pass easily.
 
+**Added 28 December 2026 (A-092).** The solar cell plant is probably heavier and needs more energy than assumed here: purifying the silicon alone takes 270 GJ per tonne (170 to 430), and 550 from rock to pure silicon, of the 600 assumed for all steps. This strengthens the order below. See `../silicon-purity/SUMMARY.md`.
+
 **Order:** linings with the first factory, bearings at about five factories, solar cells last or not at all.
 
 | What could make this wrong | |

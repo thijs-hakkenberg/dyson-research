@@ -1,0 +1,73 @@
+% Paper 01, version AQ, 28 December 2026. Numbers come from tables/aq_*.tex (scripts/build_paper01_03_tables.py).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,booktabs,hyperref}
+\makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother
+\input{tables/aq_numbers}
+\sloppy
+\title{Does making trusses in space cost less than launching them?\\ A comparison on equal terms}
+\author{Thijs Hakkenberg\thanks{Project Dyson. thijs@hakkenberg.com. Text, code and checks were made with AI models (Claude, GPT, Gemini). No outside expert has reviewed this paper. Do not cite it as established.}}
+\date{Version AQ, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A plant on the Moon could make structural parts that would otherwise be launched from Earth. An earlier version of this paper found that the plant becomes the cheaper route in \Oldpct\% of model runs, after about 4,300 units of 1,850~kg. That result does not hold. It let the Earth route pay about five years earlier, and it priced a truss as a spacecraft module. With the same delivery dates for both routes and the price of a truss, the plant becomes cheaper in \Hpct\% of \Draws{} runs within 40,000 units. At 20,000 units it costs \Hratio{} times as much as launch (P10--P90 \Hlo--\Hhi). Each change alone gives \Datespct\% (equal dates) and \Trusspct\% (truss price). The capital cost of the plant decides the outcome most. A plant that costs a tenth of what we assume, or one that is a hundred times larger with capital that grows slower than its output, can still win. Most inputs are assumptions, so the paper supports a condition to test and no date or unit count for a switch.
+\end{abstract}
+
+\section{Question}
+A builder needs $N$ identical structural units of 1,850~kg in high orbit. They can be made on Earth and launched, or made by a plant on the Moon that must first be paid for. For which $N$, if any, is the total cost of the second route lower? Unit costs fall with experience on both routes, as Wright described for aircraft \cite{wright1936}. The idea that industry in space can pay back a small start is older than this project \cite{metzger2013}.
+
+\section{Model}
+\textbf{Earth.} Unit $n$ costs $C_E(n)=C_{\mathrm{mat}}+(C_1-C_{\mathrm{mat}})\,f(n)+m\,[p_{\mathrm{fuel}}+(p-p_{\mathrm{fuel}})\,n^{b_L}]$. Here $C_1$ is the cost of the first unit, $f(n)$ a learning curve that flattens after 200--1,000 units, $m$ the mass and $p$ the launch price of \$500--2,000 per kg.
+
+\textbf{Moon.} Unit $n$ costs $C_I(n)=(1-v(n))\,\alpha\,[C_f+(C_{o}-C_f)\,n^{b_I}+m\,p_t]+v(n)\,m\,[p_L(n)+c_v]$. The share $v$ still comes from Earth and falls towards 1--3\%. The plant costs $K$, with a median of \$65B for about 925~t a year, paid in five yearly parts before production starts.
+
+\textbf{Comparison.} Costs are discounted at $r=5\%$ a year:
+\begin{equation}
+ K_{\mathrm{eff}}+\sum_{n=1}^{N}\frac{C_I(n)}{(1+r)^{t(n)}}\;\le\;\sum_{n=1}^{N}\frac{C_E(n)}{(1+r)^{t(n)}} .
+\end{equation}
+Both sums use the same date $t(n)$, that of the lunar unit. Earth can wait, while a plant that does not exist cannot deliver earlier. Leaving out the value of earlier delivery from Earth favours the Moon. The earlier version used an earlier date on the right-hand side only.
+
+\textbf{Price.} The first truss from Earth costs \$15--30M. This is the range that the earlier version itself gave for ``simpler commodity structures (beams, trusses)''. Its model used \$50--100M, the price of a spacecraft module. Both ranges are assumptions, not quotes.
+
+All ranges are in Appendix tables of version AP and in \path{publications/scripts/isru_mc.py}. We draw \Draws{} sets of inputs. Every case below uses the same draws.
+
+\section{Results}
+\begin{table}[ht]\centering
+\caption{Share of runs in which the plant becomes cheaper, and its cost relative to Earth at 20,000 units (median, P10--P90). $r=5\%$ unless stated.}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Case & by 40,000 units, \% & by 20,000, \% & Moon / Earth \\ \midrule
+\rows{tables/aq_cases}
+\bottomrule\end{tabular}\end{table}
+
+The cost of the plant ranks first (rank correlation \RankK{} with the cost ratio) and learning on Earth second (\RankL). Half of the runs cross at a plant cost of about \$12B, or roughly \$13M per tonne of yearly output.
+
+\begin{table}[ht]\centering
+\caption{Share of runs (\%) in which a larger plant becomes cheaper within the same number of years of output. Capital grows as output to the power shown. The power 0.6 is assumed.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Spacecraft price} & \multicolumn{2}{c}{Truss price} \\
+Output & power 0.6 & power 1.0 & power 0.6 & power 1.0 \\ \midrule
+\rows{tables/aq_plant}
+\bottomrule\end{tabular}\end{table}
+
+\section{What could make this wrong}
+\begin{itemize}
+\item \textbf{Plant cost.} The \$65B is an order-of-magnitude assumption. A design with a lower cost per tonne changes the answer.
+\item \textbf{Product.} A costly product from Earth favours the plant. If both routes make the costly product, the first lunar unit costs more too (we assume 3.3 times).
+\item \textbf{Left out, in favour of the Moon.} The plant never fails, rejects no units and earns nothing for early delivery from Earth.
+\item \textbf{Left out, against the Moon.} The model has no limit on the number of launches. If launch capacity runs out, cost no longer decides.
+\end{itemize}
+
+\section{What this version withdraws}
+The \Oldpct\% and the switch at about 4,300 units; the statement that three factors alone prevent the crossover; the claim that launch learning is negligible (it lowers the learnable part by 31\% at 4,400 units, not 0.3\%); the mixed strategy from 20,000 units; and the revenue limit of \$0.94M per unit a year. The last two rest on the old dates and price and were not run again. A second version of the equations, written apart from the first, gave the same crossover on all 40 draws that were compared.
+
+\section{Conclusion}
+On equal terms and at these assumed costs, a first lunar plant does not make trusses for less than launch does. A plan should not set a switch at a number of units. It should ask for a plant design below about \$13M per tonne of yearly output, or evidence that launch capacity runs out first.
+
+\paragraph{Data and code.} \path{publications/data/paper01-recheck} and \path{publications/scripts/isru_recheck.py} in \url{https://github.com/thijs-hakkenberg/dyson-research}.
+
+\begin{thebibliography}{9}
+\bibitem{wright1936} T.\,P. Wright, Factors affecting the cost of airplanes, \emph{Journal of the Aeronautical Sciences} 3(4), 122--128, 1936.
+\bibitem{metzger2013} P.\,T. Metzger, A. Muscatello, R.\,P. Mueller, J. Mantovani, Affordable, rapid bootstrapping of the space industry and solar system civilization, \emph{Journal of Aerospace Engineering} 26(1), 18--29, 2013.
+\end{thebibliography}
+\end{document}
