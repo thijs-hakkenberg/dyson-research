@@ -1,3 +1,5 @@
+> **28 December 2026: overtaken.** Version AQ became a new, short paper on equal terms (A-043). This plan was not carried out.
+
 # Paper 01 — Version AQ Detailed Plan
 
 **Cycle:** First simulation/MC re-run cycle (AQ).

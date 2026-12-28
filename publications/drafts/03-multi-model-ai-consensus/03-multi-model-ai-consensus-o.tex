@@ -1,0 +1,91 @@
+% Paper 03, version O, 28 December 2026. Numbers come from tables-o/ (scripts/build_paper01_03_tables.py).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,booktabs,hyperref}
+\makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother
+\input{tables-o/numbers}
+\sloppy
+\title{Three language models vote on engineering questions:\\ what the archive of 16 discussions shows}
+\author{Thijs Hakkenberg\thanks{Project Dyson. thijs@hakkenberg.com. Text, code and checks were made with AI models, including models of the kind studied here. No outside expert has reviewed this paper. Do not cite it as established.}}
+\date{Version O, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We let three language models propose answers to engineering questions, vote on each other's proposals and repeat until they agree. Earlier versions of this paper reported that the method works. We recounted the stored record of its 16 discussions and found that it does not show this. The record holds \Votes{} votes: \App{} approve, \Neu{} neutral and \Rej{} reject. In \Tied{} of \Rounds{} rounds the best proposals had equal scores, and the program then took the first model in a fixed list. In \OnlyClaude{} of 16 discussions the conclusion was written from the proposals of one model only, by that same model. The experiments that were meant to test for flattery cannot do so. We describe the method, the faults and the changes a test of it would need.
+\end{abstract}
+
+\section{Why this version exists}
+Debate between models can improve answers on tasks with a known solution \cite{du2023debate}. Models also tend to agree with what they are shown \cite{sharma2024sycophancy}. Engineering trade-offs have no answer key, so a report of agreement needs a sound record behind it. Version M of this paper printed 162 votes with 13 rejections and 36 rounds. The archive holds other numbers, and we found no source for the printed ones.
+
+\section{Method as it was run}
+\textbf{Models.} Claude Opus 4.6, Gemini 3 Pro and GPT-5.2, temperature 0.7, February 2026.
+
+\textbf{Round.} Each model writes a proposal. Each then votes on all three: approve (2 points), neutral (1) or reject (0). A vote for one's own proposal counts half. The highest score wins. Equal scores are settled by the number of approvals, then by place in the list Claude, Gemini, GPT. Later rounds show the earlier proposals, cut to 1,000 characters, and name the winner.
+
+\textbf{End.} The discussion stops when all three vote to conclude, when two do so twice in a row, when one proposal wins three rounds with at least 5 points, or after five rounds.
+
+\textbf{Conclusion.} Claude writes the conclusion from the winning proposal of each round. The other proposals and the votes were not passed on. Version M said that the full record was used.
+
+\section{What the record shows}
+\begin{table}[ht]\centering
+\caption{Votes by voter, and rounds won. ``Listed first'' is the rule used. The last two columns leave tied rounds out, or read the list backwards.}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+ & \multicolumn{4}{c}{Votes cast} & \multicolumn{3}{c}{Approved, \%} & \multicolumn{3}{c}{Rounds won} \\
+Voter & all & appr. & neutr. & rej. & all & own & others' & listed first & no ties & reversed \\ \midrule
+\rows{tables-o/votes}
+\bottomrule\end{tabular}\end{table}
+
+\textbf{The votes hardly separate proposals.} Nobody rejected anything. Models approved their own proposals in \SelfPct\% of cases and those of others in \PeerPct\%. The two are not related ($r=\Corr$, $p=\CorrP$).
+
+\textbf{The winner is mostly an effect of the list.} \Tied{} of \Rounds{} rounds (\TiedPct\%) were tied at the top. Read backwards, the same votes give GPT 13 wins instead of none.
+
+\textbf{Discussions were short.} The mean is \MeanRounds{} rounds: ten took one round, five took two and one took three. Fourteen ended with all three in favour of concluding. \BadBallots{} ballots of Gemini could not be read. In four of the six longer discussions an unreadable ballot alone caused the second round.
+
+\textbf{Conclusions rest on one model.} In \OnlyClaude{} of 16 discussions the writer saw only proposals by Claude. The last round was tied in \LastTied{} of 16.
+
+\section{What the experiments show}
+\begin{table}[ht]\centering
+\caption{Four questions, each run five times. The order of the models was never changed, so a stable winner may only show a stable list.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Question & Mean rounds & Same winner, & Same winner, & All conclude & Approved, \% \\
+ & & round 1, \% & last round, \% & & \\ \midrule
+\rows{tables-o/trials}
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[ht]\centering
+\caption{Change in similarity between proposals from round 1 to round 2. Version M compared 16 questions with 6. The right-hand columns use the same six questions, with 95\% intervals.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Measure & Version M's way & Same six & Interval \\ \midrule
+\rows{tables-o/similarity}
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Similarity.} On equal sets no measure shows a clear fall. The data do not tell whether the models refine their ideas or drift towards the winner.
+
+\textbf{Hidden winner.} In four runs the winner's name was hidden. Gemini failed in all four, so none could end in round 1. The pilot says nothing about anchoring.
+
+\textbf{Baselines.} The prompt fixed the number of points per conclusion, so counting points carries no information. Conclusions after a discussion were \FewerWords\% shorter than those from a simple merge of the first proposals, on the same 15 questions. A model that judged both without knowing which was which preferred the merge in all six cases it saw.
+
+\section{What a fair test would need}
+\begin{enumerate}
+\item Change the order of the models at random and report ties as ties.
+\item Give the writer all proposals and votes, and let another model or a person write.
+\item Count an unreadable ballot as missing, not as neutral.
+\item Use questions with a known answer beside the open ones, so that agreement can be compared with being right.
+\item Let people who do not know the source judge the results.
+\end{enumerate}
+Since October 2026 the program passes all proposals to the writer in its newer mode. The other points are open.
+
+\section{What this version withdraws}
+All counts of version M that differ from Table~1; the 13 rejections and the review of them; the pattern by subject; the reading of the similarity and hidden-winner results as evidence against flattery; the 6\% richer conclusions; and the count of 47 lasting disagreements, 12 of them confirmed, because the list of topics was not kept.
+
+\section{Limits}
+One project, 16 questions, one version of each model. The record was read by a program written with one of the models. It matched an older count in all \Votes{} votes. For February the raw replies were not kept, so an error made at that time would not show. We did not check whether the conclusions themselves are right.
+
+\paragraph{Data and code.} \path{publications/data/paper03-recount} and \path{publications/scripts/paper03_recount.py} in \url{https://github.com/thijs-hakkenberg/dyson-research}.
+
+\begin{thebibliography}{9}
+\bibitem{du2023debate} Y. Du, S. Li, A. Torralba, J.\,B. Tenenbaum, I. Mordatch, Improving factuality and reasoning in language models through multiagent debate, arXiv:2305.14325, 2023.
+\bibitem{sharma2024sycophancy} M. Sharma et al., Towards understanding sycophancy in language models, arXiv:2310.13548, 2023.
+\end{thebibliography}
+\end{document}

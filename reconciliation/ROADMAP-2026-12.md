@@ -181,12 +181,23 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | Phases 0, 3a and 3b for the panel | A-006, A-007 | findings written; they wait for a run with model access |
 | Clouds and eclipses on the laser link, beam limit | A-011, A-016 | not done: no result can change the plan while the laser route loses to the ground |
 
-## Twentieth batch: next
+## Twentieth batch: done 2026-12-28
 
-| Study | Action | Question | The result that would change the plan |
-|---|---|---|---|
-| How pure must lunar silicon be, and what does the purifier weigh? | A-092 | rq-0-15, rq-1-45, rq-2-14 | 99.99% is refused, or the purifier weighs over 6 t per t |
-| The papers rewritten to what their checks found | A-043 | | a headline that does not survive |
+| Study | Action | Result |
+|---|---|---|
+| Silicon purity | A-092 | 99.99% refused; 99.9999% with titanium under 0.1 parts per million; purifier 1.8 t per t a year, half of the silicon lost |
+| Papers 01, 03, 04, 05 | A-043 | rewritten or corrected; three headlines withdrawn; paper 02 waits for a reader (A-093) |
+
+## After the twentieth batch: what is left waits for someone
+
+No desk study is open that could change the plan. Each open action names what it waits for in `REGISTER.yaml`:
+
+| Waits for | Actions |
+|---|---|
+| A run with model access (the panel, and rewriting conclusions) | A-004, A-005, A-006, A-007, A-020, A-047 |
+| A decision of the owner | A-044, A-090, A-091, A-093, the rest of A-027 |
+| Someone outside | A-017 (laboratory), A-023 (power engineer), A-035 (GitHub), A-088 (a reader for the 1957 chapter) |
+| The laser route | A-011, A-016, A-025 |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 

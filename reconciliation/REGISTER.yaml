@@ -376,12 +376,12 @@ actions:
     evidence: [publications/data/water-trips/SUMMARY.md]
     updated: '2026-12-25'
   - id: A-043
-    title: 'All five papers are revised to what their checks found, or withdrawn'
+    title: 'Papers 01, 03, 04 and 05 are revised to what their checks found'
     sources: [AUDIT, CI-72, CI-74, CI-88]
     route: edit
-    state: todo
-    next: 'Paper 05 first: one set of equations in paper and code. Paper 01: equal dates and one price in the headline. Paper 02: supplement parts E to H and an independent run of claims.md. Paper 03: the vote table, and who wrote the conclusions. Paper 04: four missing sources, gravity by droplet size, station mass'
-    updated: '2026-12-25'
+    state: done
+    evidence: [publications/drafts/STATUS.md]
+    updated: '2026-12-28'
   - id: A-044
     title: 'The month of the automatic stop and the rule for a second pathfinder are ruled on with the schedule evidence'
     sources: [CI-70, CI-53]
@@ -845,8 +845,18 @@ actions:
     title: 'It is known how pure silicon from lunar soil must be for solar cells, and what the purifier weighs'
     sources: [CI-110]
     route: literature
-    state: todo
+    state: done
     rq: [rq-0-15, rq-1-45, rq-2-14]
     items: [bom-0-3, bom-2-1]
-    next: 'Impurity limits per metal from cell tests, what refining regolith leaves in the silicon, and the weight and energy of the steps between'
+    evidence: [publications/data/silicon-purity/SUMMARY.md]
+    updated: '2026-12-28'
+
+  # ── From the twentieth batch of studies, 2026-12-28 ──
+  - id: A-093
+    title: 'Paper 02: someone who did not write it reproduces claims.md, and supplement parts E to H are run again'
+    sources: [AUDIT]
+    route: external
+    state: waiting
+    waits_on: owner
+    next: 'Name a reader who did not write the paper'
     updated: '2026-12-28'
