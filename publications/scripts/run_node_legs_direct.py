@@ -3,7 +3,7 @@ rq-0-52: settle the target count with the station's place fixed, by solving the 
 between the node and the edge of the Earth's sphere of influence for each tug leg.
 
     python run_cislunar_flyby_3d.py --station        # the sample of escapes used as seeds
-    python run_node_legs_direct.py --orbit=halo-120 --phase0=0[,1,...] [--legs=pooled|station] [--window=10] [--cap=5.0] [--cycle=4.0] [--seconds=900]
+    python run_node_legs_direct.py --orbit=halo-120 --phase0=0[,1,...] [--legs=pooled|station] [--window=10] [--cap=5.0] [--cycle=4.0] [--seconds=900] [--extra=0]
 
 Takes tug legs already solved against a reach table: the pooled halo table
 (legs-flyby-3d-halo.csv; only targets that close there can close with the station's place
@@ -21,6 +21,12 @@ kept and the leg is marked timed_out.
 
 Legs already solved for this place under other caps are reused (the solve does not depend
 on the caps).
+
+--extra=<days> gives every leg that many more days between the station and the edge of the
+sphere of influence than its heliocentric leg allowed (the tug leaves the station earlier, or
+reaches it later, and spends the time on a longer path to or from the swingby). The escape
+date stays where the heliocentric leg put it, so the extra days lengthen the cycle; the
+count uses the node dates found. Files are tagged -x<days>.
 
 Writes publications/data/nea-trajectories/node-legs-direct-<orbit>-p<k>[-w<window>][-c<cap>-y<cycle>].json
 (caps other than 5 km/s and 4 yr are tagged) and, per leg, node-legs-direct-<orbit>-p<k>[...]-legs.csv
@@ -53,6 +59,7 @@ MIN_STAY = 60.0
 LEGS = arg('legs', 'pooled')  # pooled: legs solved against the pooled halo table; station: against this station's own table
 SEEDS = int(arg('seeds', '3'))
 SECONDS = float(arg('seconds', '900'))
+EXTRA = float(arg('extra', '0'))  # days added to every leg's node-phase budget: the tug leaves the station earlier and spends them before escape
 LEG_COLUMNS = ('target', 'leg', 'burn_ms', 'budget', 'depart', 'tof', 'dv', 'vinf', 'lon', 'lat', 'allowance', 'delivered', 'dv_eff', 'node_T',
                'flight_days', 'burn_frac', 'escape_shift_days', 'runs', 'timed_out', 'seconds')
 _ctx = {}
@@ -71,7 +78,7 @@ def load_legs(phase0):
 
 def caps_tag(cap=None, cycle=None):
     cap, cycle = CAP if cap is None else cap, CYCLE if cycle is None else cycle
-    return '' if (cap, cycle) == (5.0, 4.0) else f'-c{cap:g}-y{cycle:g}'
+    return ('' if (cap, cycle) == (5.0, 4.0) else f'-c{cap:g}-y{cycle:g}') + (f'-x{EXTRA:g}' if EXTRA else '')
 
 
 def pairs(outs, ins, cap, cycle, direct=False):
@@ -101,7 +108,8 @@ def reuse(phase0):
     import glob
     done = {}
     for path in glob.glob(os.path.join(OUT, f'node-legs-direct-{ORBIT}-p{phase0}*-legs.csv')):
-        if '-station-legs' in path or (WINDOW != 10) != ('-w' in os.path.basename(path)):
+        name = os.path.basename(path)
+        if '-station-legs' in name or (WINDOW != 10) != ('-w' in name) or not (f'-x{EXTRA:g}-' in name if EXTRA else '-x' not in name):
             continue
         for r in csv.DictReader(open(path)):
             row = {}
@@ -142,7 +150,7 @@ def solve_leg(job):
     clocks = clocks if out else clocks.mirrored()
     t0 = time.time()
     v, sol, runs, timed_out = d.reachable(ctx['orbit'], ctx['clouds'][leg['burn_ms']], clocks, leg['lon'], leg['lat'], leg['vinf'], float(leg['burn_ms']),
-                                          T_earth if out else -T_earth, WINDOW, leg['budget'], n_seeds=SEEDS, seconds=SECONDS)
+                                          T_earth if out else -T_earth, WINDOW, leg['budget'] + EXTRA, n_seeds=SEEDS, seconds=SECONDS)
     res = dict(leg, phase0=phase0, delivered=v, runs=runs, timed_out=timed_out, seconds=round(time.time() - t0, 1))
     if sol is not None:
         f = sol.flown
@@ -199,7 +207,7 @@ def write(phase0, base, solved, seconds):
                       'direct_cycle_yr': round(min(p[0] for p in ps), 3) if ps else None}
     closing = [n for n, t in targets.items() if t['direct_cycle_yr'] is not None]
     ok = [l for l in solved if l['delivered'] > 0]
-    summary = {'legs_from': LEGS, 'orbit': ORBIT, 'phase0_eighths': phase0, 'window_days': WINDOW, 'leg_cap_kms': CAP, 'cycle_cap_yr': CYCLE, 'seeds_per_leg': SEEDS,
+    summary = {'legs_from': LEGS, 'orbit': ORBIT, 'phase0_eighths': phase0, 'window_days': WINDOW, 'leg_cap_kms': CAP, 'cycle_cap_yr': CYCLE, 'seeds_per_leg': SEEDS, 'extra_days': EXTRA,
                'seconds_per_leg_limit': SECONDS, 'tolerances': d.TOL, 'targets_closing_on_table': len(base), 'targets_closing_direct': len(closing), 'closing': closing,
                'legs_tried': len(solved), 'legs_delivered_in_full': sum(l['delivered'] >= l['vinf'] - 0.005 for l in solved),
                'legs_delivered_in_part': sum(0 < l['delivered'] < l['vinf'] - 0.005 for l in solved),

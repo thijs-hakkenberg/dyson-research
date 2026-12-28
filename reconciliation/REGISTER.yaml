@@ -60,30 +60,31 @@ actions:
     updated: '2026-12-26'
   - id: A-006
     title: 'Phase 3a and 3b re-assessed: thrust, power balance, unit counts, costs and sizes agree'
-    sources: [CI-01, CI-02, CI-03, CI-04, CI-05, CI-06, CI-07, CI-09, CI-11, CI-13, CI-14, CI-23, CI-24, CI-25, CI-52, CI-54, CI-55, CI-56, CI-57, CI-58, CI-60]
-    route: panel
-    state: todo
-    next: 'Write reconciliation/phase-3a/findings.yaml and phase-3b/findings.yaml from these issues; run after phases 1 and 2'
-    updated: '2026-12-23'
-  - id: A-007
-    title: 'Phase 0 items re-assessed with the trajectory results: Δv, cycle, propellant, launch floor, double-counted robots'
-    sources: [CI-26, CI-28, CI-30, CI-31]
+    sources: [CI-01, CI-02, CI-03, CI-04, CI-05, CI-06, CI-07, CI-09, CI-11, CI-13, CI-14, CI-23, CI-24, CI-25, CI-52, CI-54, CI-55, CI-56, CI-57, CI-58, CI-60, P3A-F01, P3A-F02, P3A-F03, P3A-F04, P3A-F05, P3A-F06, P3A-F07, P3A-F08, P3B-F01, P3B-F02, P3B-F03, P3B-F04, P3B-F05, P3B-F06]
     route: panel
     state: waiting
-    waits_on: A-008
+    waits_on: panel
+    next: 'Findings are written. On the Databricks machine, after phases 1 and 2: node scripts/run-reassessment.js --phase=phase-3a --panel=latest, then --synthesize; the same for phase-3b'
+    updated: '2026-12-28'
+  - id: A-007
+    title: 'Phase 0 items re-assessed with the trajectory results: Δv, cycle, propellant, launch floor, double-counted robots'
+    sources: [CI-26, CI-28, CI-30, CI-31, P0-F20, P0-F21, P0-F22, P0-F23]
+    route: panel
+    state: waiting
+    waits_on: panel
     items: [bom-0-1, bom-0-2, bom-0-4, bom-0-8, bom-0-14, bom-0-16]
-    next: 'Add findings P0-F20 onwards from CI-26, 28, 30 and 31 to reconciliation/phase-0/findings.yaml as a new round'
-    updated: '2026-12-23'
+    next: 'Run the re-assessment on findings P0-F20 to F23 in reconciliation/phase-0/findings.yaml, on the machine with model access'
+    updated: '2026-12-28'
 
   # ── Simulation and analysis, this machine ──
   - id: A-008
     title: 'Target count known with full Moon gravity, for the five-year, one-station bet'
     sources: [CI-30, CI-31, AUDIT]
     route: simulation
-    state: doing
+    state: done
     rq: [rq-0-52, rq-0-89, rq-0-88]
-    next: 'Finish the from-scratch legs and halo waiting on branch sync/2026-12-moon-gravity-scratch; count the falsifier of 20 for metal-plausible targets only, with the unclassified ones apart'
-    updated: '2026-12-23'
+    evidence: [publications/data/moon-gravity-scratch/SUMMARY.md]
+    updated: '2026-12-28'
   - id: A-009
     title: '0A length and cost stated on one basis, at 80% confidence, against assumption A4'
     sources: [CI-27, CI-29, CI-15]
@@ -106,11 +107,12 @@ actions:
     title: 'Relay mass, relay size and every link stage rest on cited inputs'
     sources: [P2-F01, P2-F02, CI-33, CI-36, CI-45]
     route: literature
-    state: doing
     rq: [rq-2-33, rq-2-23]
     items: [bom-2-4]
-    next: 'Masses and link stages are sourced. Left: eclipses, Sun blocking the view, cloud data, a cell test at 0.2 W/cm2, mass of a laser receiver'
-    updated: '2026-12-24'
+    state: waiting
+    waits_on: A-025
+    next: 'Masses and link stages are sourced. The laser route loses to the ground in every draw without the losses that are left (A-023); go on with eclipses, clouds and the Sun in view only if the emitter design brings the route back'
+    updated: '2026-12-28'
   - id: A-012
     title: 'Start date of Phase 1 and calendar start of Phase 0, with yearly spend'
     sources: [P1-F04, CI-35, CI-15, CI-53]
@@ -152,11 +154,12 @@ actions:
     title: 'Ground pilot prepared: beam limit, spectrum and siting known for a 10-100 MW station'
     sources: [P2-F02, CI-33, CI-47]
     route: external
-    state: todo
     rq: [rq-2-35]
     items: [bom-2-5]
-    next: 'Draft a two-page brief on beam limit, spectrum, site needs and misuse of the lasers, for the owner to send to authorities or partners'
-    updated: '2026-12-23'
+    state: waiting
+    waits_on: A-025
+    next: 'Draft a two-page brief on beam limit, spectrum, site needs and misuse of the lasers, once the laser route is back in the plan'
+    updated: '2026-12-28'
   - id: A-017
     title: 'Collector life measured, because it sets the factory number'
     sources: [P2-F03, CI-39, CI-92, CI-93]
@@ -248,16 +251,17 @@ actions:
     title: 'Automatic tests run on the server, there is a tagged release and a second administrator'
     sources: [AUDIT]
     route: edit
-    state: todo
-    next: 'Add a workflow that runs svelte-check, vitest, build and pm-status on each pull request; tag a release. A second administrator is for the owner to find'
-    updated: '2026-12-23'
+    state: waiting
+    waits_on: owner
+    next: 'The tests run on GitHub since 28 December. Left for the owner: a tagged release and a second administrator'
+    updated: '2026-12-28'
   - id: A-028
     title: 'Citations on the site support their sentences'
     sources: [AUDIT]
     route: edit
-    state: todo
-    next: 'Get the audit folder with the list of failing citations (about one in eight); without it, sample 50 and correct what fails'
-    updated: '2026-12-23'
+    state: done
+    evidence: [publications/data/citation-check/SUMMARY.md]
+    updated: '2026-12-28'
   - id: A-029
     title: 'Paper 01: crossover rate known with equal delivery dates and one truss price'
     sources: [AUDIT, CI-72]
@@ -834,4 +838,15 @@ actions:
     state: waiting
     waits_on: owner
     next: 'Accept, change or refuse the note of 28 December under D-02 in reconciliation/phase-0/decisions.md'
+    updated: '2026-12-28'
+
+  # ── From the nineteenth batch of studies, 2026-12-28 ──
+  - id: A-092
+    title: 'It is known how pure silicon from lunar soil must be for solar cells, and what the purifier weighs'
+    sources: [CI-110]
+    route: literature
+    state: todo
+    rq: [rq-0-15, rq-1-45, rq-2-14]
+    items: [bom-0-3, bom-2-1]
+    next: 'Impurity limits per metal from cell tests, what refining regolith leaves in the silicon, and the weight and energy of the steps between'
     updated: '2026-12-28'
