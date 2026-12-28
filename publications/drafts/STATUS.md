@@ -7,7 +7,7 @@
 | 01 ISRU economic crossover | The 85% reproduces but falls on equal terms: 54% with equal delivery dates, 26% at the truss price, 3.5% with both (24 December 2026). See below | Yes | A-029 |
 | 02 Swarm coordination scaling | Version DS (24 December 2026): channel and slot models repaired. 35 kbps with one retry round holds, but only up to 10 ms acquisition time, not 19. Several supplement parts not checked. See below | Partly | A-030, A-034 |
 | 03 Multi-model AI consensus | Printed vote counts differ from the archive (audit: 162 votes with 13 rejections, against 207 with none) | Not yet | A-031 |
-| 04 Microgravity metallurgy | Two sources could not be found, four have wrong details (audit) | Not yet | A-032 |
+| 04 Microgravity metallurgy | **Version C (28 December 2026)**: four references that could not be found are out, eight statements corrected, threshold tied to droplet size, "lowest mass" withdrawn. Masses, power and cost are still estimates by hand. No outside reader yet | Yes | A-032, A-043 |
 | 05 ISRU water extraction | **Version C (28 December 2026) replaces the model and withdraws the 90.4%.** Earth is cheapest up to about 3,000 t a year; no choice between asteroid and Moon. No outside reader yet. See below | Yes | A-033, A-043 |
 
 The actions are in [`reconciliation/REGISTER.yaml`](../../reconciliation/REGISTER.yaml).
