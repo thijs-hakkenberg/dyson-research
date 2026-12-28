@@ -1,0 +1,141 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb,booktabs,longtable,hyperref}
+\newcommand{\pct}{\,\%}
+\makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother  % \input inside a table breaks \bottomrule
+\journal{(draft, not submitted)}
+\begin{document}
+\sloppy
+\begin{frontmatter}
+\title{Water for a node at Sun--Earth L1: asteroid, Moon or Earth? A cost model with dated spending, tug windows and one set of inputs}
+\author[dyson]{Thijs Hakkenberg}
+\address[dyson]{Project Dyson. Written with AI models; no outside expert has reviewed it.}
+\begin{abstract}
+Water made in space is often taken to be cheaper than water launched from Earth. We compare three sources for a node at the Sun--Earth L1 point: a hydrated near-Earth asteroid, ice at the lunar poles, and Earth. All three use the same demand, dates, discount rate, launch price and hardware price in each of 20,000 random draws. Tugs wait for departure windows taken from solved trajectories, fleets are paid for once, and mining equipment grows with the rock that has to be treated. At 20~t a year Earth is cheapest in every draw: \$4,100 per kg (2,900--5,700, 10th to 90th percentile) against \$23,100 for the asteroid and \$27,200 for the Moon. At 500~t a year Earth is cheapest in 97\pct{} of draws and at 10,000~t in 68\pct{}. Between asteroid and Moon the model gives no choice: the asteroid is cheaper in 71\pct{} of draws at 500~t a year, but in 11 to 99\pct{} depending on how much ice the lunar ground holds, which has been measured at one place. A tug delivers once in about 6 years, because it waits for windows, not because its thrust is low. Many inputs are assumptions and are marked as such. This version withdraws the result of version B (asteroid cheaper in 90.4\pct{} of draws).
+\end{abstract}
+\begin{keyword}
+water \sep in-situ resource utilization \sep near-Earth asteroids \sep lunar ice \sep cost model \sep Monte Carlo
+\end{keyword}
+\end{frontmatter}
+
+\section{What this version replaces}
+Version B of this paper stated that asteroid water is cheaper than lunar water in 90.4\pct{} of draws. A check found that the code ran other equations and inputs than the paper printed. With the printed ones the figure lay between 27 and 72\pct{}. A tug was also allowed 10 round trips of 10.7 years in a programme of 30 years, the fleet was paid for twice, and the amount of water in the rock had no influence on the cost. Earth was not a competitor in the draws. We withdraw the result and its recommendation to put asteroids first.
+
+The model below is new. Every table of inputs and results in this paper is written by a program from the code and its stored results.
+
+\section{Question}
+A node at Sun--Earth L1 needs $Q$ tonnes of clean water a year for 20 years. Which source is cheapest, for $Q$ from 10 to 10,000~t a year? Two answers would settle a plan: one source that is cheapest in at least 80\pct{} of draws under every defensible reading, or Earth being cheapest at the demand the plan really has. The criterion was written down before the first run.
+
+\section{Model}
+\subsection{Cost per kilogram}
+All spending and all deliveries are discounted at the rate $r$ to the day of the first delivery:
+\begin{equation}
+c=\frac{\sum_i S_i\,(1+r)^{-t_i}}{\sum_j K_j\,(1+r)^{-t_j}},
+\end{equation}
+with $S_i$ dollars spent at time $t_i$ and $K_j$ kilograms arriving at $t_j$. Money is dated when it is spent and water when it arrives, so delay needs no term of its own and costs the same in every route.
+
+\subsection{How much has to be mined}
+Per tonne shipped, $g$ tonnes of water are mined. The tug from the asteroid flies on iodine from Earth: $g=1$. The lunar lander burns hydrogen and oxygen made from the same water, at a mixture of 6:1, so that 9/7~t of water is needed per tonne of propellant:
+\begin{gather}
+g_M=1+\tfrac{9}{7}\,\frac{m_\mathrm{prop}}{P_M}\,(1+\beta),\quad R=e^{\Delta v_M/(g_0 I_{\mathrm{sp},M})},\\
+m_0=\frac{P_M R}{1-fR^2},\quad m_\mathrm{prop}=m_0(1-f)-P_M .
+\end{gather}
+Here $f$ is the dry share of the start mass $m_0$. The lander carries the propellant for its flight back. With the inputs below $g_M$ is 3.4 (2.9--4.3): of each 3.4~t mined, one is delivered.
+
+\subsection{Tug}
+With dry mass $D$, cargo $P$ and $R_{\mathrm{in}}$, $R_{\mathrm{out}}$ the mass ratios of the two legs,
+\begin{equation}
+p_{\mathrm{in}}=(D+P)(R_{\mathrm{in}}-1),\qquad p_{\mathrm{out}}=(D+p_{\mathrm{in}})(R_{\mathrm{out}}-1).
+\end{equation}
+The number of vehicles, with $T$ years per delivery, is
+\begin{equation}
+n=\left\lceil Q\,T\,(1+s)/\bigl(P(1-\lambda)\bigr)\right\rceil .
+\end{equation}
+The fleet is bought once, and again after each vehicle life; the last life is charged for the part that is used. When one vehicle is too large for the demand, a smaller one is used whose price falls with size to the power 0.6.
+
+\subsection{Plant}
+Rock treated each year is $B=W/(wy)$, with $W$ the water to mine, $w$ the water share and $y$ the recovery. On the Moon it is multiplied by $o_M$ for the dry layer on top. Heat per kilogram of water:
+\begin{equation}
+e=\frac{1}{3.6\,\eta}\left[\frac{c_p\Delta T\,(1-\rho)}{wy}+h\right]+e_\mathrm{pur},
+\end{equation}
+with $h=4.4$~MJ/kg to free water from clay and 2.84 to turn ice into vapour, $c_p=1.0$ and 0.45~kJ/(kg\,K) for asteroid rock and cold lunar soil, and $\rho=0$ on the Moon. The Moon adds $e_\mathrm{prop}$ for each kilogram of water that becomes propellant. The mass of the plant is
+\begin{equation}
+M=\max\bigl(M_\mathrm{min},\;a_\mathrm{rock}\,e^{\epsilon}B+a_\mathrm{water}W+a_\mathrm{prop}W_\mathrm{prop}+s_\mathrm{pow}\phi\,E\bigr),
+\end{equation}
+with $E$ the installed power. The water share and the rock treated therefore drive the cost, which they did not in version B.
+
+\subsection{Prices}
+Hardware follows a learning curve, $z\,u^{\log_2 L}$, with $u$ the number of 20~t units or of vehicles ever bought. Development of a plant is $D_0(M/25\,\mathrm{t})^{0.5}$, limited to 0.3 to 3 times $D_0$; vehicle development is added. Both sources share the same draw. Launch to the asteroid costs $\ell R_\mathrm{out}$, since the freight rides out with the empty tug, and to the lunar surface $k_M\ell$. Water from Earth pays launch, tanks, operations and a small development.
+
+\subsection{Years per delivery}
+Legs were solved for seven targets for departures from 2030 to 2051, and one tug was sent to one target again and again, leaving when a window opens. Three of the targets are known to carry water: Bennu and Ryugu from samples, and 1996~FG3 from its spectrum. One, 1989~UQ, is dark and its water is not measured. A round trip takes 4.1 to 7.2 years; with waiting, a tug delivers every 6.0 years at Bennu, 6.4--6.6 at Ryugu, 8.8--13 at 1996~FG3 and 5.2--5.3 at 1989~UQ. Thrust does not set this time. A tug of 1.5~MW needs 7 to 10 months of thrust for the leg home; the windows return only every 6 to 13 years. Each draw takes one of these four targets and the cheapest of three limits on velocity change.
+
+\subsection{Inputs}
+\begin{small}
+\begin{longtable}{p{4.4cm}lp{1.9cm}p{3.5cm}c}
+\caption{Inputs: low / most likely / high. T triangular, L triangular in the logarithm, U uniform, N normal. $^\dagger$: the range comes from a published source or from the project's plan; the others are, in whole or in part, assumptions of ours. The source of each input stands beside it in the code.}\\
+\toprule Input & Symbol & Unit & Range & \\ \midrule \endfirsthead
+\toprule Input & Symbol & Unit & Range & \\ \midrule \endhead
+\bottomrule \endfoot
+\rows{tables/inputs.tex}
+\end{longtable}
+\end{small}
+The inputs that matter most have these sources. Water in the asteroid: 6.84\pct{} in the Ryugu sample \cite{yokoyama}; 0.90--0.93\pct{} hydrogen in Bennu \cite{lauretta}, about 6.7\pct{} water if the share bound in water is as in Ryugu, which is our step; 5.5--13.9\pct{} in CM meteorites \cite{mahan}; how many near-Earth objects are hydrated \cite{rivkin}. Clays give up their water at 400--770\,\textdegree C \cite{king}. Ice in the lunar ground: $5.6\pm2.9$\pct{} at the one place that was hit \cite{colaprete}; 0.28\pct{} on average in shadow as neutrons see it \cite{mcclanahan}. The middle of our range, 3\pct{}, is a judgement. Plant mass and price, operations and spares: the studies compared by Metzger \cite{metzger}, whose figures for mass per tonne of rock differ thirtyfold. Lander: \cite{jones}.
+
+\section{Results}
+\begin{table}[ht]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Cost of water at the node in dollars per kg (10th / 50th / 90th percentile), share of draws in which Earth is cheapest, and in which the asteroid is cheaper than the Moon. 20,000 draws, 20 years of delivery.}
+\begin{tabular}{rcccrr}\toprule
+t a year & Asteroid & Moon & Earth & Earth, \% & A $<$ M, \% \\ \midrule
+\rows{tables/demand.tex}\bottomrule\end{tabular}\end{table}
+
+\paragraph{Small demand} Up to 100~t a year Earth wins in all but one in a thousand draws. Development and staff are spread over too little water.
+
+\paragraph{Large demand} Earth remains cheapest in most draws up to 10,000~t a year. The best local source reaches even odds with Earth at a launch price of about \$8,000 per kg to L1 at 500~t a year, \$4,000 at 3,000~t and \$3,000 at 10,000~t. Our range for launch is \$600--4,700.
+
+\paragraph{Asteroid or Moon} The model does not choose. The asteroid is cheaper in 47 to 80\pct{} of draws, depending on demand. The even point in years per delivery lies at 8 to 11 with our range for lunar ice, and at 4 to 7 with the ice of the one measured place.
+
+\begin{table}[ht]\centering
+\caption{Where the money goes at 500~t a year, medians in dollars per kg. Medians do not add up to the median total.}
+\begin{tabular}{lrrr}\toprule & Asteroid & Moon & Earth \\ \midrule
+\rows{tables/parts.tex}\bottomrule\end{tabular}\end{table}
+
+\begin{table}[ht]\centering
+\caption{Other readings of the inputs: share of draws, in \%.}
+\small\begin{tabular}{lrrr}\toprule & A $<$ M & Earth cheapest & Earth cheapest \\ & 500~t & 500~t & 10,000~t \\ \midrule
+\rows{tables/readings.tex}\bottomrule\end{tabular}\end{table}
+
+\paragraph{What decides it} Rank correlations at 500~t a year. Asteroid against Moon: ice in the lunar ground $+0.55$, plant mass per rock $-0.46$, the extra spread for lunar gear $-0.33$ (assumed), years per delivery $+0.22$. Local against Earth: launch price $-0.69$, plant mass per rock $+0.33$, discount rate $+0.20$.
+
+\paragraph{Water used where it is made} If the water is needed at the asteroid itself, making it there is cheaper than sending it in 4\pct{} of draws at 20~t a year, 61\pct{} at 100 and 85\pct{} at 300. With launch at \$200--900 per kg it is 8\pct{} at 300~t.
+
+\section{Checks}
+The asteroid route was also written as a list of dated payments and deliveries, without the closed forms, for 200 draws; it gives the same cost. This checks the bookkeeping, not the inputs. Twice the draws with another seed move no share by more than 0.3 points. A calculation by hand before the first run gave \$5,800 per kg for the asteroid at 500~t a year, above \$8,000 for the Moon and \$3,300 for Earth; the model gives 5,200, 6,800 and 2,400. The order is the same.
+
+\section{Limits}
+\begin{itemize}
+\item About half of the inputs are assumptions. The ranges are wide, but nothing guarantees that they hold the truth.
+\item No route can fail as a whole. That flatters the two local routes and so strengthens the result for Earth.
+\item The pull of the Moon on the tug is a flat charge of 0.05--0.30~km/s per leg.
+\item The lunar route has no electric tug from lunar orbit and no launcher on the ground. Both would help the Moon.
+\item A dark asteroid can be dry: heated meteorites hold less than 4\pct{} water.
+\item Windows are assumed to repeat after 6, 7 or 13 years. A denser search may find shorter waits.
+\end{itemize}
+
+\section{Conclusion}
+A node that needs tens to hundreds of tonnes of water a year should have it launched from Earth. Whether an asteroid or the Moon comes second cannot be said before ice in minable lunar ground is measured at more than one place: above about 10\pct{} favours the Moon, below about 2\pct{} the asteroid. Three things would reopen the question: a user of 100~t a year or more at the asteroid itself, a demand of more than about 3,000~t a year at the node, or launch above about \$8,000 per kg.
+
+\section*{Code}
+\url{https://github.com/thijs-hakkenberg/dyson-research}, folder \path{publications/scripts}: \path{water_supply_model.py} (equations and inputs), \path{water_trips.py} (windows), \path{run_water_supply.py} (results), \path{build_paper05_tables.py} (the tables of this paper).
+
+\begin{thebibliography}{9}
+\bibitem{yokoyama} T.~Yokoyama et al., Samples returned from the asteroid Ryugu are similar to Ivuna-type carbonaceous meteorites, Science 379 (2023) eabn7850.
+\bibitem{lauretta} D.S.~Lauretta et al., Asteroid (101955) Bennu in the laboratory: Properties of the sample collected by OSIRIS-REx, Meteoritics \& Planetary Science 59 (2024) 2453--2486.
+\bibitem{mahan} B.~Mahan et al., A history of violence: insights into post-accretionary heating in carbonaceous chondrites from volatile element abundances, Zn isotopes, and water contents, Geochim. Cosmochim. Acta (2018), doi:10.1016/j.gca.2017.09.027.
+\bibitem{rivkin} A.S.~Rivkin, F.E.~DeMeo, How many hydrated NEOs are there?, J. Geophys. Res. Planets (2019), doi:10.1029/2018JE005584.
+\bibitem{king} A.J.~King, P.F.~Schofield, S.S.~Russell, Thermal alteration of CM carbonaceous chondrites: mineralogical changes and metamorphic temperatures, Geochim. Cosmochim. Acta (2021), doi:10.1016/j.gca.2021.02.011.
+\bibitem{colaprete} A.~Colaprete et al., Detection of water in the LCROSS ejecta plume, Science 330 (2010) 463--468.
+\bibitem{mcclanahan} T.P.~McClanahan et al., Evidence for widespread hydrogen sequestration within the Moon's south polar cold traps, arXiv:2303.03911 (2023).
+\bibitem{metzger} P.~Metzger, Economics of in-space industry and competitiveness of lunar-derived rocket propellant, Acta Astronautica (2023), doi:10.1016/j.actaastro.2023.03.014.
+\bibitem{jones} C.A.~Jones et al., Cost breakeven analysis of lunar ISRU for human lunar surface architectures, NASA (2019), ntrs.nasa.gov/citations/20200002704.
+\end{thebibliography}
+\end{document}
