@@ -30,6 +30,10 @@ items:
   bom-0-5: solar-power-arrays
   bom-0-6: ispp-systems
   bom-0-7: organizational-infrastructure
+  # added by the October reconciliation; named by findings P0-F21 to F23
+  bom-0-8: launch-delivery
+  bom-0-14: spares-replacements
+  bom-0-16: ep-propellant-supply
 
 findings:
   # ── Closure: the material chain ──────────────────────────────────────────
@@ -277,6 +281,48 @@ findings:
     question: >
       List what Phase 1 needs from Phase 0 (materials, mass per year, purity, delivery
       point and date) and check the station's product mix and location against it.
+
+  # ── Added 2026-12-28 from the trajectory studies (A-007; CI-26, 28, 30, 31) ──
+  - id: P0-F20
+    kind: contradiction
+    severity: major
+    items: [bom-0-1, bom-0-4]
+    title: The tug's Δv and cycle do not fit the asteroids that exist
+    evidence:
+      - 'consensus: 5 km/s per leg and a named target with a cycle of 3.0 years or less; at those limits, also with a four-year cycle, 3–7 asteroids can be served (rq-0-89)'
+      - 'five-year cycles from one station with the Moon counted in full: 26 asteroids close on a single trip, 21 of them not known to be poor in metal, 18 of those never measured (publications/data/moon-gravity-scratch)'
+      - 'in regular service about 7 stay within five years per delivery (rough estimate, CI-105); 23–27 tugs if the asteroid is chosen on years per delivery'
+    question: >
+      Accept five-year cycles from one station, with the fleet that follows, or name another
+      limit to move (6.5 km/s per leg, or more stations) and its price. State the scout's launch
+      energy and the lunar flyby that the tug depends on.
+  - id: P0-F21
+    kind: contradiction
+    severity: major
+    items: [bom-0-16]
+    title: Propellant demand was planned for lighter legs than the catalogue allows
+    evidence:
+      - 'consensus: 230–400 t of iodine a year and an import ratio of 0.50 or less'
+      - 'with optimised legs and a lunar flyby at each end about 420 t a year and a ratio of 0.41–0.43; with five-year cycles 0.44–0.46; without flybys 0.58 (rq-0-61, rq-0-89, CI-31)'
+    question: Restate the yearly demand and the import gate for five-year cycles, and say whether the lunar flyby is a requirement on the tug.
+  - id: P0-F22
+    kind: closure
+    severity: major
+    items: [bom-0-8, bom-0-16]
+    title: The lowest launch mass is below the propellant it has to carry
+    evidence:
+      - 'bom-0-8 plans 1.3–6 kt and rejects a floor of 2.5 kt; bom-0-16 asks it to carry 250–440 t of propellant a year, 1.25–2.9 kt over 5–6.5 years, before any hardware (CI-28)'
+      - 'chain model of October 2026: 5.3 kt in the middle, 6.4 kt with catalogue trajectories; no draw below 1.3 kt'
+    question: Give one launch envelope that contains the propellant, with the demand it belongs to.
+  - id: P0-F23
+    kind: closure
+    severity: minor
+    items: [bom-0-2, bom-0-14]
+    title: Replacement robots are counted in two items
+    evidence:
+      - 'mining-robots: 10–12 robots including 2–4 replacements; spares-replacements: whole-robot replacements belong to bom-0-14 (CI-26)'
+      - '2–4 robots at $28–65M each are $56–260M in both lines'
+    question: Say which item holds the replacements, and give both items without the overlap.
 
 # Phase-level asks for the re-assessment (in addition to per-finding answers)
 phase_asks:

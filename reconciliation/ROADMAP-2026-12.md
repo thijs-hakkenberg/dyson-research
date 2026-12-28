@@ -171,14 +171,22 @@ A study ends when the reviewer has reproduced it, not when its author reports.
 | Simulators found wrong | A-039, A-041 | eight pages now show the newer results instead; the February tables are gone |
 | The met falsifier of D-02 | A-026 | reading proposed, waits for the owner (A-091) |
 
-## Nineteenth batch: next
+## Nineteenth batch: done 2026-12-28
+
+| Study | Action | Result |
+|---|---|---|
+| Moon gravity on the tug trips | A-008 | 26 asteroids close, 21 not known to be poor in metal; the mark is 20, and 18 of the 21 are unmeasured |
+| Citations checked | A-028 | 57 of 153 places said something the paper does not; all corrected; silicon purity is open again |
+| Tests on the server | A-027 | they run on every pull request; a tagged release waits for the owner |
+| Phases 0, 3a and 3b for the panel | A-006, A-007 | findings written; they wait for a run with model access |
+| Clouds and eclipses on the laser link, beam limit | A-011, A-016 | not done: no result can change the plan while the laser route loses to the ground |
+
+## Twentieth batch: next
 
 | Study | Action | Question | The result that would change the plan |
 |---|---|---|---|
-| Moon gravity on the tug trips, solved from scratch | A-008 | rq-0-52 | fewer targets than 24 |
-| Clouds, eclipses and the Sun in view on the laser link | A-011 | rq-2-36 | less than half of the planned hours |
-| Brief on the beam limit on the ground | A-016 | | none: text for an outside expert |
-| Citations checked, tests on the server | A-028, A-027 | | errors above 5% |
+| How pure must lunar silicon be, and what does the purifier weigh? | A-092 | rq-0-15, rq-1-45, rq-2-14 | 99.99% is refused, or the purifier weighs over 6 t per t |
+| The papers rewritten to what their checks found | A-043 | | a headline that does not survive |
 
 The laser emitter design (A-025) and more link detail wait: no route to Earth needs them now.
 
