@@ -1,0 +1,120 @@
+# Matrioshka brain: findings for the model re-assessment (A-006).
+#
+# Written 2026-12-28 from the open issues in src/lib/explore/CONSENSUS-ISSUES.md; the arithmetic was done again that day.
+# Findings are claims for the models to test, not decisions. Same format as reconciliation/phase-2/findings.yaml.
+
+phase: phase-3a
+title: Matrioshka brain
+spec_generation: Consensus documents dated 2026-02, synthesised from Claude Opus 4.x, Gemini 3 Pro and GPT-5.2
+items:
+  bom-3a-1: computational-substrate-tiles
+  bom-3a-2: inter-layer-optical-backbone
+  bom-3a-3: thermal-management-radiator-systems
+  bom-3a-4: self-replicating-manufacturing-foundries
+  bom-3a-5: distributed-computational-os
+  bom-3a-6: feedstock-supply-chain-pipeline
+  bom-3a-7: inter-layer-power-distribution-network
+  bom-3a-8: shell-construction-maintenance-swarm
+phase_asks:
+- Say first whether this phase is a sparse swarm or a set of closed shells. The parts list and the shell radii describe different things.
+- 'One power table: what each item makes, uses and rejects as heat, and where the power for building comes from.'
+- Where models still disagree, keep both positions with their reasoning; do not force a single answer.
+findings:
+- id: P3A-F01
+  kind: closure
+  severity: blocking
+  items:
+  - bom-3a-3
+  - bom-3a-1
+  title: None of the shell temperatures is possible at its distance
+  evidence:
+  - CI-03, CI-54
+  - 'Specification: shells at 0.5, 1, 2.5, 8, 25 AU with 5800, 800-1200, 200-400, 40-80, 10-20 K'
+  analysis: A closed black shell that sheds all sunlight outward settles at about 557, 394, 249, 139 and 79 K at these distances (CI-54 gives 594 and 410
+    K for the first two; the difference was not traced). 800-1200 K needs 0.11-0.24 AU and 10-20 K hundreds of AU. Moving the list by one row does not repair
+    it.
+  question: Give radii and temperatures that follow from one heat balance, with the heat that shells send back to each other.
+- id: P3A-F02
+  kind: closure
+  severity: blocking
+  items:
+  - bom-3a-1
+  - bom-3a-2
+  title: The tiles cover one part in four billion of the first shell
+  evidence:
+  - CI-55
+  - 'BOM: 10^12 tiles of 16.2 m2; a sphere at 0.5 AU has 7x10^22 m2'
+  analysis: Covering it takes 32 further doublings and some 1.7x10^23 kg at 40 kg a tile, half of Mercury. The outer shells would take from a tenth of an
+    Earth mass to 73.
+  question: Is the parts list a first batch or the whole? Give the number at the end of the phase and the source of the mass.
+- id: P3A-F03
+  kind: contradiction
+  severity: major
+  items:
+  - bom-3a-1
+  title: Closed shells at 0.5 and 1 AU end daylight on Earth
+  evidence:
+  - CI-56
+  - 'A-050: even 1% of the Sun inside the orbit of the Earth takes at least 0.6% of its sunlight, unless units turn edge-on in front of the Sun'
+  analysis: The second shell sits on the orbit of the Earth. No specification mentions either point.
+  question: Which orbits, tilts and gaps keep the sunlight of the Earth within a stated limit?
+- id: P3A-F04
+  kind: closure
+  severity: blocking
+  items:
+  - bom-3a-4
+  - bom-3a-7
+  title: Building this phase has no source of power
+  evidence:
+  - CI-24, CI-25
+  - 'Foundries: 0.5-2 GW each, about 1 TW in all; Phases 1 and 2 leave some 0.4 TW'
+  - 'A-050: 0.01% of the Sun takes one to five centuries'
+  analysis: The tiles feed themselves; the foundries and ships do not. From about 2143 the plan uses more than it makes.
+  question: List the collectors that power construction, with their number and who makes them.
+- id: P3A-F05
+  kind: contradiction
+  severity: major
+  items:
+  - bom-3a-6
+  title: 'Power of the supply line: 10-100 GW or 2-3 TW'
+  evidence:
+  - CI-04
+  - 10,000 ships of 1-10 MW; the consensus gives 2-3 TW in total
+  analysis: The difference of a factor of 20 or more is not itemised.
+  question: Itemise the rest, or correct the total.
+- id: P3A-F06
+  kind: cost
+  severity: major
+  items:
+  - bom-3a-1
+  - bom-3a-3
+  - bom-3a-7
+  title: Unit prices are close to nothing
+  evidence:
+  - CI-09
+  - $1.50 for a tile of 35-45 kg; $0.000008 per m2 of radiator; $0.008 per power unit
+  analysis: These look like the cost of energy for self-made parts. The basis is not stated.
+  question: 'State the basis: energy, mass, wear of factories, and what still comes from Earth.'
+- id: P3A-F07
+  kind: evidence
+  severity: major
+  items:
+  - bom-3a-4
+  title: Copying was simulated with a foundry a thousand times too small
+  evidence:
+  - CI-52
+  - 'simulation: 50 t; specification: 50,000 t'
+  - 'A-015: a factory copies 0.6-0.7 kg per kg a year on the Moon, not in 12-24 months from the start'
+  analysis: The 91,000 t of parts from Earth in rq-3a-2 are therefore far too low for the design.
+  question: Give the size of a foundry, the share it cannot make itself, and the doubling time with the machines that make machines counted.
+- id: P3A-F08
+  kind: gap
+  severity: minor
+  items:
+  - bom-3a-2
+  - bom-3a-8
+  title: No figure for power, throughput or size
+  evidence:
+  - CI-13, CI-23
+  analysis: The optical backbone and the construction swarm have none. Element sizes are given by each model but not agreed.
+  question: Give power, rate and size with a range, or say what must be known first.

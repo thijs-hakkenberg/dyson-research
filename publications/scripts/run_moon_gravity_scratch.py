@@ -49,17 +49,24 @@ LEGS = int(arg('legs', '5'))
 WORKERS = int(arg('workers', '5'))
 STAGE_SECONDS = float(arg('stage-seconds', '9000'))  # wall-clock limit of one SLSQP stage
 STAGES = int(arg('stages', '5'))
+TARGETS = arg('targets', '')  # comma-separated: the legs of these that the check did not solve, instead of the quantiles
 QUANTILES = (0.10, 0.50, 0.75, 0.90, 1.00)
 WINDOW, SEEDS, SECONDS = 10.0, 3, 900.0
 TAG = f'-c{CAP:g}-y{CYCLE:g}'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'nea-trajectories')
 CHECK = os.path.join(OUT, f'node-moon-gravity-{ORBIT}-p{PLACE}{TAG}-legs.csv')
 LEGS_IN = os.path.join(OUT, f'node-legs-direct-{ORBIT}-p{PLACE}{TAG}-legs.csv')
-SUMMARY = os.path.join(OUT, f'node-moon-gravity-scratch-{ORBIT}-p{PLACE}{TAG}.json')
+SUMMARY = os.path.join(OUT, f'node-moon-gravity-scratch-{ORBIT}-p{PLACE}{TAG}{"-unsolved" if TARGETS else ""}.json')
 
 
 def key(r):
     return (r['target'], r['leg'], int(r['burn_ms']), round(float(r['budget']), 3), round(float(r['depart']), 3), round(float(r['tof']), 3))
+
+
+def unsolved():
+    """Legs of TARGETS that the check left unsolved."""
+    by = {key(r): r for r in csv.DictReader(open(LEGS_IN))}
+    return [('unsolved', r, by[key(r)]) for r in csv.DictReader(open(CHECK)) if r['ok'] != 'True' and r['target'] in TARGETS.split(',')]
 
 
 def chosen():
@@ -125,12 +132,12 @@ def run(job):
 
 
 def main():
-    jobs = chosen()
+    jobs = unsolved() if TARGETS else chosen()
     print(f'{len(jobs)} legs:', [(q, r['target'], r['leg'], r['extra_ms']) for q, r, _ in jobs], flush=True)
     with Pool(min(WORKERS, len(jobs))) as pool:
         results = list(pool.imap(run, jobs, chunksize=1))
     rows = [x for x in results if 'free' in x]
-    pick = lambda part, k: [x[part][k] for x in rows if x[part]['ok']] if part != 'check' else [float(x['check'][k]) for x in rows]
+    pick = lambda part, k: [x[part][k] for x in rows if x[part]['ok']] if part != 'check' else [float(x['check'][k]) for x in rows if x['check'][k] not in ('', 'nan')]
     out = {'orbit': ORBIT, 'place': PLACE, 'leg_cap_kms': CAP, 'cycle_cap_yr': CYCLE,
            'method': 'check: patched dates, box 3000 km / 100 m/s per stage, 300 evaluations or 900 s per stage, 3 stages; '
                      f'converged: the same with 3000 evaluations or {STAGE_SECONDS:g} s per stage, {STAGES} stages; '
