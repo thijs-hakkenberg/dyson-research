@@ -860,3 +860,12 @@ actions:
     waits_on: owner
     next: 'Name a reader who did not write the paper'
     updated: '2026-12-28'
+
+  # ── Tidying up, 2026-12-29 ──
+  - id: A-094
+    title: 'No wrong simulator is left on the site, and a page there shows where the project stands and what comes next'
+    sources: [CI-51, AUDIT]
+    route: edit
+    state: done
+    evidence: [publications/scripts/RETIRED-SIMULATORS.md, src/content/status.yaml, src/lib/services/replaced-simulators.ts]
+    updated: '2026-12-29'

@@ -1,13 +1,14 @@
-# Simulation and research roadmap (2026-12-23, updated 2026-12-27)
+# Simulation and research roadmap (2026-12-23, updated 2026-12-29)
 
-Of 191 research questions, 24 are answered and 167 are open or under investigation. Ten went back from answered
+Of 191 research questions, 22 are answered and 169 are open or under investigation. rq-0-19 and rq-3a-2 went back to
+investigating on 29 December, because their simulators were wrong. Ten went back from answered
 to investigating on 23 and 24 December 2026, because their simulator does not produce their tables (CI-51), or their comparison was not on equal terms (rq-1-12).
 Order below is by what unblocks the most, and by what could end the design soonest.
 Work that answers a review finding has an entry in `REGISTER.yaml` (the A-numbers below).
 
 | Group | Questions | What settles them |
 |---|---|---|
-| A. Model can answer | 76 | simulation or analysis on this machine |
+| A. Model can answer | 78 | simulation or analysis on this machine |
 | B. Model first, then a test | 26 | a model gives the limits, a test confirms them |
 | C. Test only | 26 | laboratory, supplier or flight data |
 | D. Literature, panel or people | 39 | literature review, model panel, authorities, partners |
@@ -286,10 +287,10 @@ rq-1-49, rq-2-19, rq-2-26.
 
 1. An outside engineer for the route comparison (A-023); the brief is ready for the owner to send.
 2. A-004 and A-005 the model panel, now also with a node gate, film temperatures and the new prices.
-3. All five papers are checked and all five need a revision (A-043). No paper goes out before that.
-4. A-039 and A-041, simulators on the site: repair or remove.
-5. A-026 the met falsifier of D-02.
-6. A-027 automatic tests, a tagged release, a second administrator. A-028 citations.
+3. Done 28 December: papers 01, 03, 04 and 05 have new versions (A-043). Paper 02 waits for a reader who did not write it (A-093).
+4. Done 29 December: every wrong simulator is off the site (A-039, A-041, A-094).
+5. A-091, the owner's ruling on the met falsifier of D-02.
+6. A-027, a tagged release and a second administrator. The automatic tests run. Citations are done (A-028).
 
 ## Not models: start now because they take longest
 
@@ -321,12 +322,13 @@ rq-1-49, rq-2-19, rq-2-26.
 
 ## All open questions by group
 
-### A. Model can answer (76)
+### A. Model can answer (78)
 
 - rq-0-4 Dedicated launches vs rideshare opportunities
 - rq-0-8 Optimal fleet composition: homogeneous vs specialized
 - rq-0-10 On-board processing cost-effectiveness vs bulk transport
 - rq-0-16 Thruster lifetime vs Isp tradeoff
+- rq-0-19 Fleet size vs vehicle capacity tradeoff
 - rq-0-21 Optimal module size for manufacturing and deployment
 - rq-0-22 Concentrators vs flat-plate for cell area reduction
 - rq-0-30 Cryogenic boiloff management at L4/L5 thermal environment
@@ -394,6 +396,7 @@ rq-1-49, rq-2-19, rq-2-26.
 - rq-2-36 Can a collector membrane send a laser beam across 1.7 AU?
 - rq-2-37 Which route should bring space power to Earth first: swarm, geostationary arrays or ground solar?
 - rq-2-38 What would it take to catch 1% of the Sun's light?
+- rq-3a-2 Self-replication closure threshold for autonomous manufacturing foundries
 - rq-3a-3 Inter-layer latency and consensus protocols for light-hour scale distributed computing
 - rq-3a-5 Gas giant atmospheric mining feasibility for swarm construction
 - rq-3b-3 Thermonuclear jet helium isotope economics and fuel cycle optimization
