@@ -19,7 +19,7 @@ The project is independent and unfunded, has no legal entity, and nobody outside
 
 ```
 publications/
-├── drafts/            # manuscripts (papers 01–11), each with review rounds
+├── drafts/            # manuscripts (papers 01–11 and 14), each with review rounds
 ├── scripts/           # simulation + analysis code (MIT), pinned deps
 │   ├── requirements.txt
 │   └── tests/         # pytest suite
@@ -39,7 +39,9 @@ CITATION.cff           # "Cite this repository"
 
 ## Working with the website repository
 
-Clone both next to each other. Scripts that call the model panel, build site data or check the
+Clone both next to each other. The current state and the open actions are shown at
+https://project-dyson.pages.dev/status; the site's test compares that page with `reconciliation/REGISTER.yaml`.
+Scripts that call the model panel, build site data or check the
 register (`run-reassessment.js`, `build-bom-data.js`, `pm-status.js`, …) are in `dyson/scripts/`
 and read and write `reconciliation/` and `data/` here. Research questions and specifications stay
 there, because the site renders them.
@@ -70,8 +72,12 @@ that reproduce its results (see `publications/zenodo-archival-guide.md`).
 | 04 | Microgravity Metallurgy | Acta Astronautica |
 | 05 | ISRU Water Extraction | Acta Astronautica |
 | 06 | Cryogenic Propellant Architecture | Cryogenics |
+| 07 | Collision Avoidance Certification | open |
+| 08 | Space Solar Power Economics | open |
+| 09 | Multi-Century Governance | open |
 | 10 | Thin-Film Deposition | J. Applied Physics |
 | 11 | High-Voltage Architecture & Arc Management | J. Spacecraft & Rockets |
+| 14 | How Fast a Factory Can Copy Itself (outline) | open |
 
 ## Model provenance
 
